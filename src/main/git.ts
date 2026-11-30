@@ -1,6 +1,7 @@
 import { execFile, spawn } from 'node:child_process'
 import { existsSync, realpathSync } from 'node:fs'
 import { mkdir } from 'node:fs/promises'
+import { basename } from 'node:path'
 import { promisify } from 'node:util'
 import {
   BRANCHES_COMMAND,
@@ -142,10 +143,24 @@ async function repoStatus(dir: string, fetch: boolean): Promise<GitRepoStatus> {
   }
 }
 
-/** 切り離して起動する。見つからなければ false */
-function launch(cmd: string, args: string[], cwd: string, windowsHide = false): Promise<boolean> {
+/**
+ * 切り離して起動する。見つからなければ false。
+ * verbatim は Windows で引数を引用符でくくらずにそのまま渡す（くくるのは呼ぶ側）
+ */
+function launch(
+  cmd: string,
+  args: string[],
+  cwd: string,
+  opts: { windowsHide?: boolean; verbatim?: boolean } = {}
+): Promise<boolean> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { cwd, detached: true, stdio: 'ignore', windowsHide })
+    const child = spawn(cmd, args, {
+      cwd,
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: opts.windowsHide ?? false,
+      windowsVerbatimArguments: opts.verbatim ?? false
+    })
     child.on('error', () => resolve(false))
     child.on('spawn', () => {
       child.unref()
@@ -166,9 +181,12 @@ async function openTerminal(dir: string): Promise<string | undefined> {
   }
   if (process.platform === 'win32') {
     if (await launch('wt.exe', ['-d', dir], dir)) return undefined
-    // cmd.exe を直接 spawn すると標準入力が無くてすぐ終わるので、start で新しいウィンドウに開く
-    const cmd = ['/d', '/c', 'start', '""', '/d', dir, 'cmd.exe']
-    return (await launch('cmd.exe', cmd, dir, true)) ? undefined : t().open.failed('cmd.exe')
+    // cmd.exe を直接 spawn すると標準入力が無くてすぐ終わるので、start で新しいウィンドウに開く。
+    // Node に引用符を任せると、start の最初の引用符（タイトル）が崩れるので、自分でくくる。
+    // タイトルが空だと、開いた cmd が「メモリ リソースが足りません」と出すので、フォルダ名にする
+    const cmd = ['/d', '/c', 'start', `"${basename(dir)}"`, '/d', `"${dir}"`, 'cmd.exe']
+    const opened = await launch('cmd.exe', cmd, dir, { windowsHide: true, verbatim: true })
+    return opened ? undefined : t().open.failed('cmd.exe')
   }
   return (await launch('x-terminal-emulator', [], dir)) ? undefined : t().open.failed('terminal')
 }
