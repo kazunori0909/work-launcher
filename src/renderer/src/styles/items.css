@@ -330,3 +330,60 @@
   margin: 0;
   accent-color: var(--accent);
 }
+
+/* 確認（lib/confirm.ts）。画面に重ねて出す */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.confirm {
+  width: min(520px, 100%);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+}
+
+.confirm p {
+  margin: 0 0 20px;
+  line-height: 1.6;
+  /* 文節で折り、行頭の句読点を防ぐ（→ docs/writing.md「画面での改行」） */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.confirm-line {
+  display: block;
+  min-height: 1lh;
+}
+
+.confirm-sentence {
+  display: inline-block;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-buttons .item {
+  min-width: 96px;
+  justify-content: center;
+}
+
+/* どれが選ばれているか（Enter で押されるか）が見えるよう、マウスで開いたときも枠を出す */
+.confirm-buttons .item:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

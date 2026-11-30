@@ -44,6 +44,9 @@
 - git の履歴の図は、親コミットからレーンを割り当てて SVG で描く。React Flow はノード編集向けで、レーンの割り当ても結局自前になるので入れない。
   `gitk`（Mac の git に付いていないことが多い）とサービスのページ（push していないコミットが見えない）も使わない。
   最初の親は、左のレーンが待っているときだけ寄せる（主な線を左に保つ）（由来: [Phase 40](archive/phase40-git-repos/PLAN.md)）
+- 確認（項目の `confirm`・git の戻す）は、初期のボタンをキャンセルにする。Enter を押し違えたときに、影響の少ない方になるため。
+  画面に重ねるダイアログを自前で出す。ブラウザの `window.confirm` は初期のボタンが OK で変えられない。
+  OS のダイアログ（`dialog.showMessageBox`）は、Mac で初期と Esc の両方をキャンセルにすると、どのボタンも選ばれていない見た目になる（由来: [Phase 41](archive/phase41-confirm-dialog/PLAN.md)）
 
 ## Info
 

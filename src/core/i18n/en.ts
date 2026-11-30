@@ -11,6 +11,7 @@ export const en: Messages = {
   unknown: 'Unknown',
   notSet: '(not set)',
   noProject: 'No project is open',
+  confirmButtons: ['OK', 'Cancel'],
 
   load: {
     noFile: 'File not found',
