@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { itemAt, itemLabel, pathKey, walkItems } from '../../core/items'
 import { NO_DISABLED } from '../../core/itemState'
 import { resolveLink } from '../../core/markdown'
-import { DEFAULT_FETCH_INTERVAL } from '../../core/git'
+import { DEFAULT_FETCH_INTERVAL, scmTools } from '../../core/git'
 import { DEFAULT_OPEN_SCHEMES } from '../../core/schemes'
 import { HELP_ID, INFO_ID, pageLayout } from '../../core/pages'
 import type { Diagnostic, Project } from '../../core/types'
@@ -191,6 +191,7 @@ function App(): React.JSX.Element {
                       value={{
                         pageId: current.id,
                         gitFetch: view.project?.scm?.git.fetch ?? DEFAULT_FETCH_INTERVAL,
+                        gitTools: scmTools(view.project, platform),
                         onError: reportGitError
                       }}
                     >

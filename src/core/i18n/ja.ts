@@ -21,6 +21,7 @@ export const ja = {
     gitRepoUrl: 'repos の各行には url を書いてください',
     gitRepoKey: (key: string) => `repos の行に ${key} は書けません（url・dir・branch・label）`,
     badFetch: 'scm.git.fetch には 0 以上の秒数を書いてください',
+    scmOpenEntry: 'scm.open の各行には label と、sh・bat などのコマンドを書いてください',
     includeNotPath: 'include にはファイルのパスを書いてください',
     includeMissing: (p: string) => `include 先がありません: ${p}`,
     pageNotMap: 'ページはキーと値の組で書いてください',
@@ -156,7 +157,6 @@ export const ja = {
     web: (site: string) => `${site} で開く`,
     folder: 'フォルダを開く',
     terminal: 'ターミナルを開く',
-    vscode: 'VS Code で開く',
     more: 'ほかの操作',
     refresh: '状態を取り直す',
     switchBranch: 'ブランチを切り替える',
@@ -172,7 +172,8 @@ export const ja = {
     alreadyCloned: (dir: string) => `既にフォルダがあります: ${dir}`,
     notCloned: (dir: string) => `まだクローンしていません: ${dir}`,
     noWebPage: 'この URL からはページを作れません',
-    noBranch: 'ブランチを選んでください'
+    noBranch: 'ブランチを選んでください',
+    toolFailed: (code: number) => `失敗しました（コード ${code}）`
   },
 
   open: {

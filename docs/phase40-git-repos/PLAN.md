@@ -20,6 +20,11 @@ scm: # 案件で1つ。config.local.yaml で値ごとに上書きできる
   root: .. # クローンする先の親フォルダ
   git:
     fetch: 300
+  open: # 「…」の一覧に足すコマンド
+    - label: VS Code で開く
+      icon: code
+      sh: command -v code >/dev/null && code . || open -a "Visual Studio Code" . # code が PATH に無ければアプリを開く
+      bat: code .
 pages:
   - id: top
     items:
@@ -48,7 +53,7 @@ pages:
 | ブランチ   | 押したときにローカルのブランチを取り、選択肢に出す           |
 | フォルダ   | OS のファイラーで開く                                        |
 | ターミナル | mac は Terminal、Windows は Windows Terminal（無ければ cmd） |
-| VS Code    | `code` で開く                                                |
+| `scm.open` | 書いたコマンドをリポジトリのフォルダで動かす（VS Code など） |
 
 - 戻す・完全に戻すは必ず確認する。`clean` は `-x` を付けない（node_modules などの無視したファイルは残す）
 
@@ -146,3 +151,11 @@ VS Code の git は、手元の状態をファイルの監視で取り直し、`
 - git の出力を使うのは、OS によらず追加のインストールが要らないため
   （`gitk` は Mac の git に付いていないことが多い。サービスのページは push していないコミットが見えない）
 - ブランチ名は `--decorate=full` で取り、手元・サーバー・タグを見分けて色を変える（`feature/x` をサーバーのものと取り違えないため）
+
+### 2026-11-30: VS Code で開くは組み込みにせず、`scm.open` で一覧に足す
+
+- VS Code を使わない人・案件もあり、組み込みにするほどではない。ほかのツール（Git のクライアントなど）も同じ形で足せるようにする
+- 書き方は実行の項目と同じ `sh`・`bat` など（OS ごとの書き分けと動かし方を新しく決めずに済むため）。作業フォルダはリポジトリ
+- ツールを開くだけなので、コンソールには失敗したときだけ出す
+- 使うツールは人ごとに違うので、`config.local.yaml` の分は置き換えずに後ろに足す
+- サンプルの `config.yaml` に「VS Code で開く」を例として書く

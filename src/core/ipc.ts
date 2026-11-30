@@ -109,13 +109,15 @@ export interface InvokeApi {
     path: number[],
     index: number
   ): Promise<{ commits: GitCommit[] } | { error: string }>
-  /** リポジトリのフォルダを、ファイラー・ターミナル・VS Code で開く */
+  /** リポジトリのフォルダを、ファイラー・ターミナルで開く */
   gitOpen(
     pageId: string,
     path: number[],
     index: number,
     target: GitOpenTarget
   ): Promise<ActionResult>
+  /** scm.open の tool 番目を、リポジトリのフォルダで動かす。失敗したときだけ理由を返す */
+  gitTool(pageId: string, path: number[], index: number, tool: number): Promise<ActionResult>
   /** 開いている案件のテーマを記憶する（画面にはその画面が当てる）。案件を開いていなければ何もしない */
   setTheme(theme: Theme): Promise<void>
 }
@@ -141,7 +143,8 @@ export const INVOKE_CHANNELS = {
   gitRun: 'git:run',
   gitBranches: 'git:branches',
   gitLog: 'git:log',
-  gitOpen: 'git:open'
+  gitOpen: 'git:open',
+  gitTool: 'git:tool'
 } as const satisfies Record<keyof InvokeApi, string>
 
 /** メインから画面への知らせ（チャンネル → 中身） */

@@ -968,6 +968,16 @@ echo %DATE%
     ],
     "scm": {
       "git": {},
+      "open": [
+        {
+          "icon": "code",
+          "label": "VS Code で開く",
+          "scripts": {
+            "bat": "code .",
+            "sh": "command -v code >/dev/null && code . || open -a "Visual Studio Code" .",
+          },
+        },
+      ],
       "root": "repos",
     },
     "scripts": [

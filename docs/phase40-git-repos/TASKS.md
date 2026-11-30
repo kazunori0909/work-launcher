@@ -3,7 +3,8 @@
 - [x] 最上位の `scm`（root・git.fetch）を読み込み・ローカル合成に足す（core とテスト）
 - [x] `git` 項目の読み込み（url・dir・branch・label）とテスト
 - [x] メインで git を呼ぶ（状態・クローン・pull・戻す・完全に戻す・ブランチの一覧と切り替え）
-- [x] フォルダ・ターミナル・VS Code で開く（mac / Windows）
+- [x] フォルダ・ターミナルで開く（mac / Windows）
+- [x] `scm.open` で「…」の一覧にコマンドを足す（VS Code はサンプルに例として書く）
 - [x] 画面: 表の描画と、状態による操作の出し分け
 - [x] 状態の取り直し（ページに移ったとき・操作のあと・表示中の定期）と fetch の間隔の設定
 - [x] docs/config.md・examples/sample に書く

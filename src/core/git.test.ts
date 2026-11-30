@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import type { Project } from './types'
 import {
+  scmTools,
   commandLine,
   gitRunCommands,
   parseBranches,
@@ -169,5 +171,23 @@ describe('repoHostName', () => {
     ['https://git.example.com/org/app', 'git.example.com']
   ])('%s → %s', (url, name) => {
     expect(repoHostName(url)).toBe(name)
+  })
+})
+
+describe('scmTools', () => {
+  const project = {
+    scm: {
+      open: [
+        { label: 'bat だけ', scripts: { bat: 'a' } },
+        { label: 'VS Code', icon: 'code', scripts: { sh: 'code .', bat: 'code .' } }
+      ],
+      git: {}
+    }
+  } as unknown as Project
+
+  it('この OS で動かせるものだけを、scm.open での位置つきで返す', () => {
+    expect(scmTools(project, 'darwin')).toEqual([{ label: 'VS Code', icon: 'code', index: 1 }])
+    expect(scmTools(project, 'win32').map((x) => x.index)).toEqual([0, 1])
+    expect(scmTools(undefined, 'darwin')).toEqual([])
   })
 })

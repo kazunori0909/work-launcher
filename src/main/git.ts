@@ -23,7 +23,10 @@ import {
 } from '../core/git'
 import type { GitOpenTarget, GitRepo, GitRepoStatus, GitRunAction } from '../core/git'
 import { asItemRef, asNumber, asString } from '../core/ipcArgs'
-import type { Item } from '../core/types'
+import { execKindFor } from '../core/items'
+import { prepareScript } from '../core/runner'
+import type { Stream } from '../core/runner'
+import type { Item, Project } from '../core/types'
 import { expandVariables, resolveConfigPath, variableContext } from '../core/variables'
 import { handle } from './ipc'
 import { openAbsolute, openExternal } from './open'
@@ -33,7 +36,7 @@ import type { SessionOf, WindowSession } from './session'
 import { shellPathReady } from './shellPath'
 import { t } from '../core/i18n'
 
-// git 項目の IPC（状態・操作・ブランチ・開く）。仕様は docs/config.md 3.11
+// git 項目の IPC（状態・操作・ブランチ・開く・scm.open）。仕様は docs/config.md 3.11
 
 const run = promisify(execFile)
 
@@ -41,6 +44,7 @@ type GitItem = Extract<Item, { kind: 'git' }>
 
 interface Found {
   session: WindowSession
+  project: Project
   item: GitItem
   launcherDir: string
   pageId: string
@@ -69,7 +73,7 @@ function findGit(
   const dirs = item.repos.map((repo) =>
     resolveConfigPath(expandVariables(repo.dir ?? repoDirName(repo.url), ctx).value, root)
   )
-  return { session, item, launcherDir, pageId: ref.pageId, path: ref.path, dirs }
+  return { session, project, item, launcherDir, pageId: ref.pageId, path: ref.path, dirs }
 }
 
 function repoAt(found: Found, index: unknown): { repo: GitRepo; dir: string } | undefined {
@@ -167,28 +171,31 @@ async function openTerminal(dir: string): Promise<string | undefined> {
   return (await launch('x-terminal-emulator', [], dir)) ? undefined : t().open.failed('terminal')
 }
 
-/** VS Code の code コマンド。Mac で PATH に無ければアプリを直接開く */
-async function openVscode(dir: string): Promise<string | undefined> {
-  await shellPathReady()
-  if (process.platform === 'win32') {
-    // code は code.cmd なので cmd.exe から呼ぶ
-    try {
-      await run('cmd.exe', ['/d', '/c', 'code', dir], { windowsHide: true, timeout: 30_000 })
-      return undefined
-    } catch (e) {
-      return reason(e)
-    }
-  }
-  if (await launch('code', [dir], dir)) return undefined
-  if (process.platform === 'darwin') {
-    try {
-      await run('open', ['-a', 'Visual Studio Code', dir])
-      return undefined
-    } catch (e) {
-      return reason(e)
-    }
-  }
-  return t().open.failed('code')
+/** scm.open のツールが終わるのを待つ時間（ms）。過ぎても動いていれば、開けたものとして待たない */
+const TOOL_WAIT = 30_000
+
+/** scm.open の1つを、コンソールに出さずにリポジトリのフォルダで動かす。失敗したら理由を返す */
+async function runTool(found: Found, tool: number, dir: string): Promise<string | undefined> {
+  const entry = found.project.scm?.open[tool]
+  const kind = entry && execKindFor(entry.scripts, process.platform)
+  if (!entry || !kind) return t().run.notOnThisOs
+  const req = prepareScript(
+    { kind, script: entry.scripts[kind]! },
+    { launcherDir: found.launcherDir, env: process.env, defaultDir: dir }
+  )
+  if (typeof req === 'string') return req
+  const out: string[] = []
+  const { handle } = await startSessionRun(found.session, req, entry.label, {
+    quiet: true,
+    onLines: (_: Stream, lines) => out.push(...lines)
+  })
+  const r = await Promise.race([
+    handle.done,
+    new Promise<undefined>((resolve) => setTimeout(resolve, TOOL_WAIT))
+  ])
+  if (!r || r.code === 0) return undefined
+  const last = out.filter((l) => l.trim()).at(-1)
+  return r.error ?? last ?? t().git.toolFailed(r.code ?? -1)
 }
 
 export function registerGitHandlers(sessionOf: SessionOf): void {
@@ -279,7 +286,23 @@ export function registerGitHandlers(sessionOf: SessionOf): void {
     }
     if (!existsSync(at.dir)) return { error: t().open.notFound(at.dir) }
     if (target === 'folder') return openAbsolute(at.dir)
-    const error = target === 'terminal' ? await openTerminal(at.dir) : await openVscode(at.dir)
+    const error = await openTerminal(at.dir)
     return error ? { error: t().open.failed(error) } : {}
+  })
+
+  handle('gitTool', async (e, pageId, path, index, toolArg) => {
+    const found = findGit(sessionOf, e.sender, pageId, path)
+    const at = found && repoAt(found, index)
+    const tool = asNumber(toolArg)
+    if (!found || !at) return { error: t().git.repoNotFound }
+    if (tool === undefined) return { error: t().run.notYet }
+    if (!existsSync(at.dir)) return { error: t().open.notFound(at.dir) }
+    await shellPathReady()
+    try {
+      const error = await runTool(found, tool, at.dir)
+      return error ? { error: `${found.project.scm?.open[tool]?.label}: ${error}` } : {}
+    } catch (err) {
+      return { error: (err as Error).message }
+    }
   })
 }

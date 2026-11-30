@@ -1,6 +1,9 @@
 // git 項目の、コマンドの組み立てと出力の読み方（仕様は docs/config.md 3.11）。
 // 画面とメインの両方から使うため、node: モジュールに依存させない
 
+import { execKindFor } from './items'
+import type { Project } from './types'
+
 /** git 項目に並べるリポジトリ */
 export interface GitRepo {
   url: string
@@ -16,7 +19,7 @@ export const GIT_RUN_ACTIONS = ['clone', 'pull', 'reset', 'resetClean', 'checkou
 export type GitRunAction = (typeof GIT_RUN_ACTIONS)[number]
 
 /** 画面から頼める開く先（web はリポジトリのページ、ほかはクローンしたフォルダ） */
-export const GIT_OPEN_TARGETS = ['web', 'folder', 'terminal', 'vscode'] as const
+export const GIT_OPEN_TARGETS = ['web', 'folder', 'terminal'] as const
 export type GitOpenTarget = (typeof GIT_OPEN_TARGETS)[number]
 
 /** 1つのリポジトリの状態 */
@@ -37,6 +40,16 @@ export interface GitRepoStatus {
   error?: string
   /** fetch に失敗したときの理由（状態はそれまでの値で出す） */
   fetchError?: string
+}
+
+/** scm.open のうち、この OS で動かせるもの（「…」の一覧に出す）。index は scm.open での位置 */
+export function scmTools(
+  project: Project | undefined,
+  platform: string
+): { label: string; icon?: string; index: number }[] {
+  return (project?.scm?.open ?? []).flatMap(({ label, icon, scripts }, index) =>
+    execKindFor(scripts, platform) ? [{ label, icon, index }] : []
+  )
 }
 
 /** scm.root の既定。作業フォルダと並べてクローンする */

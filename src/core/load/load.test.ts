@@ -654,7 +654,34 @@ describe('git と scm', () => {
       [LOCAL]: 'scm:\n  root: D:/work\n'
     })
     expect(r.diagnostics).toEqual([])
-    expect(r.project?.scm).toEqual({ root: 'D:/work', git: { fetch: 300 } })
+    expect(r.project?.scm).toEqual({ root: 'D:/work', open: [], git: { fetch: 300 } })
+  })
+
+  it('scm.open は config.yaml の分にローカルの分を足す', async () => {
+    const r = await loadFiles({
+      [CONFIG]:
+        'version: 1\nscm:\n  open:\n    - label: VS Code\n      icon: code\n      sh: code .\n      bat: code .\npages: []\n',
+      [LOCAL]: 'scm:\n  open:\n    - label: Fork\n      sh: open -a Fork .\n'
+    })
+    expect(r.diagnostics).toEqual([])
+    expect(r.project?.scm?.open).toEqual([
+      { label: 'VS Code', icon: 'code', scripts: { sh: 'code .', bat: 'code .' } },
+      { label: 'Fork', icon: undefined, scripts: { sh: 'open -a Fork .' } }
+    ])
+  })
+
+  it('scm.open の行に label かコマンドが無ければ、その行を飛ばして知らせる', async () => {
+    const r = await loadFiles({
+      [CONFIG]:
+        'version: 1\nscm:\n  open:\n    - label: A\n    - sh: x\n    - x\n    - label: B\n      sh: b\n      cwd: y\npages: []\n'
+    })
+    expect(r.diagnostics.map((d) => [d.level, d.message])).toEqual([
+      ['error', expect.stringContaining('scm.open')],
+      ['error', expect.stringContaining('scm.open')],
+      ['error', expect.stringContaining('scm.open')],
+      ['warning', expect.stringContaining('cwd')]
+    ])
+    expect(r.project?.scm?.open.map((o) => o.label)).toEqual(['B'])
   })
 
   it('scm の形が違う・fetch が負・知らないキーを知らせる', async () => {
@@ -668,6 +695,6 @@ describe('git と scm', () => {
       ['error', expect.stringContaining('fetch')],
       ['error', expect.stringContaining('scm')]
     ])
-    expect(r.project?.scm).toEqual({ root: undefined, git: { fetch: undefined } })
+    expect(r.project?.scm).toEqual({ root: undefined, open: [], git: { fetch: undefined } })
   })
 })

@@ -25,6 +25,7 @@ export const en: Messages = {
     gitRepoUrl: 'Write url on each row of repos',
     gitRepoKey: (key) => `${key} cannot be written on a row of repos (url, dir, branch, label)`,
     badFetch: 'Write a number of seconds (0 or more) for scm.git.fetch',
+    scmOpenEntry: 'Each entry of scm.open needs a label and a command (sh, bat, etc.)',
     includeNotPath: 'Write a file path in include',
     includeMissing: (p) => `Included file not found: ${p}`,
     pageNotMap: 'Write a page as key-value pairs',
@@ -154,7 +155,6 @@ export const en: Messages = {
     web: (site: string) => `Open in ${site}`,
     folder: 'Open folder',
     terminal: 'Open terminal',
-    vscode: 'Open in VS Code',
     more: 'More actions',
     refresh: 'Refresh status',
     switchBranch: 'Switch branch',
@@ -170,7 +170,8 @@ export const en: Messages = {
     alreadyCloned: (dir) => `The folder already exists: ${dir}`,
     notCloned: (dir) => `Not cloned yet: ${dir}`,
     noWebPage: 'Cannot make a web page from this URL',
-    noBranch: 'Choose a branch'
+    noBranch: 'Choose a branch',
+    toolFailed: (code: number) => `Failed (code ${code})`
   },
 
   open: {

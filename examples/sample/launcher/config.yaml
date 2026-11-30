@@ -12,7 +12,12 @@ openSchemes: [http, https, mailto, file]
 # git の表の設定。config.local.yaml の scm で、値ごとに人ごとに変えられる
 #--------------------------------------
 scm:
-  root: repos # クローンtiする先の親フォルダ（examples/sample/repos。gignore 済み）。相対は作業フォルダ起点。既定は ..
+  root: repos # クローンする先の親フォルダ（examples/sample/repos。gitignore 済み）。相対は作業フォルダ起点。既定は ..
+  open: # git の表の「…」の一覧に足す。リポジトリのフォルダで動かす。config.local.yaml の分は後ろに足す
+    - label: VS Code で開く
+      icon: code
+      sh: command -v code >/dev/null && code . || open -a "Visual Studio Code" . # code が PATH に無ければアプリを開く
+      bat: code .
   # git:
   #   fetch: 300 # ページを開いている間、サーバーの状態を取りに行く間隔（秒）。既定は 0（取りに行かない）
 

@@ -27,6 +27,8 @@ export function mergeProject(base: Project, local?: Project): Project {
     openSchemes: local.openSchemes ?? base.openSchemes,
     scm: {
       root: local.scm?.root ?? base.scm?.root,
+      // 使うツールは人ごとに違うので、置き換えずに足す
+      open: [...(base.scm?.open ?? []), ...(local.scm?.open ?? [])],
       git: { fetch: local.scm?.git.fetch ?? base.scm?.git.fetch }
     },
     pages,

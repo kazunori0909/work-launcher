@@ -11,6 +11,7 @@ import { isDisabled } from '../../../core/itemState'
 import type { Item } from '../../../core/types'
 import { DisabledContext } from './disabledContext'
 import { GitLogDialog } from './GitLogDialog'
+import type { GitTool } from './pageContext'
 import { Icon } from './Icon'
 import { SelectContext } from './selectContext'
 import { t } from '../../../core/i18n'
@@ -23,6 +24,7 @@ interface Props {
   path: number[]
   /** サーバーの状態を取りに行く間隔（秒。0 なら取りに行かない） */
   fetch: number
+  tools: GitTool[]
   onError(message: string): void
 }
 
@@ -33,7 +35,7 @@ type Busy = Record<number, number>
  * git 項目の表。表示している間は手元の状態を一定間隔で取り直し、fetch が 0 でなければ
  * その間隔でサーバーの状態も取りに行く。操作が終わったとき・ウィンドウに戻ったときも取り直す
  */
-export function GitTable({ item, pageId, path, fetch, onError }: Props): React.JSX.Element {
+export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): React.JSX.Element {
   const disabled = isDisabled(useContext(DisabledContext), useContext(SelectContext).values, item)
   const [repos, setRepos] = useState<GitRepoStatus[]>()
   const [busy, setBusyState] = useState<Busy>({})
@@ -124,6 +126,11 @@ export function GitTable({ item, pageId, path, fetch, onError }: Props): React.J
     if (r.error) onError(`${name(index)}: ${r.error}`)
   }
 
+  const runTool = async (index: number, tool: number): Promise<void> => {
+    const r = await window.launcher.gitTool(pageId, path, index, tool)
+    if (r.error) onError(`${name(index)}: ${r.error}`)
+  }
+
   const showLog = async (index: number): Promise<void> => {
     const r = await window.launcher.gitLog(pageId, path, index)
     if ('error' in r) onError(`${name(index)}: ${r.error}`)
@@ -202,7 +209,13 @@ export function GitTable({ item, pageId, path, fetch, onError }: Props): React.J
       })
     }
     if (s && s.state !== 'missing') {
-      entries.push({ label: t().git.vscode, icon: 'code', onPick: () => void open(i, 'vscode') })
+      for (const tool of tools) {
+        entries.push({
+          label: tool.label,
+          icon: tool.icon ?? 'app-window',
+          onPick: () => void runTool(i, tool.index)
+        })
+      }
     }
     return entries
   }
