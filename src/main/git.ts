@@ -143,9 +143,9 @@ async function repoStatus(dir: string, fetch: boolean): Promise<GitRepoStatus> {
 }
 
 /** 切り離して起動する。見つからなければ false */
-function launch(cmd: string, args: string[], cwd: string): Promise<boolean> {
+function launch(cmd: string, args: string[], cwd: string, windowsHide = false): Promise<boolean> {
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { cwd, detached: true, stdio: 'ignore', windowsHide: false })
+    const child = spawn(cmd, args, { cwd, detached: true, stdio: 'ignore', windowsHide })
     child.on('error', () => resolve(false))
     child.on('spawn', () => {
       child.unref()
@@ -166,13 +166,18 @@ async function openTerminal(dir: string): Promise<string | undefined> {
   }
   if (process.platform === 'win32') {
     if (await launch('wt.exe', ['-d', dir], dir)) return undefined
-    return (await launch('cmd.exe', [], dir)) ? undefined : t().open.failed('cmd.exe')
+    // cmd.exe を直接 spawn すると標準入力が無くてすぐ終わるので、start で新しいウィンドウに開く
+    const cmd = ['/d', '/c', 'start', '""', '/d', dir, 'cmd.exe']
+    return (await launch('cmd.exe', cmd, dir, true)) ? undefined : t().open.failed('cmd.exe')
   }
   return (await launch('x-terminal-emulator', [], dir)) ? undefined : t().open.failed('terminal')
 }
 
 /** scm.open のツールが終わるのを待つ時間（ms）。過ぎても動いていれば、開けたものとして待たない */
 const TOOL_WAIT = 30_000
+
+/** scm.open が失敗したときにコンソールに出す、最後の出力の行数（cmd のエラーは2行に分かれる） */
+const TOOL_ERROR_LINES = 5
 
 /** scm.open の1つを、コンソールに出さずにリポジトリのフォルダで動かす。失敗したら理由を返す */
 async function runTool(found: Found, tool: number, dir: string): Promise<string | undefined> {
@@ -194,8 +199,8 @@ async function runTool(found: Found, tool: number, dir: string): Promise<string 
     new Promise<undefined>((resolve) => setTimeout(resolve, TOOL_WAIT))
   ])
   if (!r || r.code === 0) return undefined
-  const last = out.filter((l) => l.trim()).at(-1)
-  return r.error ?? last ?? t().git.toolFailed(r.code ?? -1)
+  const tail = out.filter((l) => l.trim()).slice(-TOOL_ERROR_LINES)
+  return r.error ?? (tail.length > 0 ? tail.join('\n') : t().git.toolFailed(r.code ?? -1))
 }
 
 export function registerGitHandlers(sessionOf: SessionOf): void {

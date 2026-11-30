@@ -9,9 +9,9 @@
 - [x] 状態の取り直し（ページに移ったとき・操作のあと・表示中の定期）と fetch の間隔の設定
 - [x] docs/config.md・examples/sample に書く
 - [ ] ヘルプ（日本語と英語）に書く
-- [ ] Windows で確かめる（/handoff）
+- [x] Windows で確かめる（/handoff）
 
 ## 共通
 
 - [ ] 個人情報チェック（追跡ファイルに実値が混入していないか）
-- [ ] 実機調査で判明した挙動・制約を KNOWLEDGE.md に記録
+- [x] 実機調査で判明した挙動・制約を KNOWLEDGE.md に記録
