@@ -8,9 +8,13 @@ style: launcher/style.css
 # file を消すと、下の「file: のリンク」は開けなくなる（url はコンソールにエラー、リンクは押しても何も起きない）
 openSchemes: [http, https, mailto, file]
 
-# ${var:名前} で使う値。config.local.yaml の vars で、値だけを人ごとに変えられる
-vars:
-  reposRoot: repos # git のページでクローンする先（examples/sample/repos。gitignore 済み）
+#--------------------------------------
+# git の表の設定。config.local.yaml の scm で、値ごとに人ごとに変えられる
+#--------------------------------------
+scm:
+  root: repos # クローンtiする先の親フォルダ（examples/sample/repos。gignore 済み）。相対は作業フォルダ起点。既定は ..
+  # git:
+  #   fetch: 300 # ページを開いている間、サーバーの状態を取りに行く間隔（秒）。既定は 0（取りに行かない）
 
 #--------------------------------------
 # PC, Macの情報

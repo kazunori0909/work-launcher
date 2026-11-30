@@ -4,7 +4,7 @@
 /** git 項目に並べるリポジトリ */
 export interface GitRepo {
   url: string
-  /** クローンする先（root からの相対）。無ければ URL から作る（repoDirName） */
+  /** クローンする先（scm.root からの相対）。無ければ URL から作る（repoDirName） */
   dir?: string
   /** 初めてクローンするときのブランチ。無ければサーバーの既定のブランチ */
   branch?: string
@@ -39,7 +39,10 @@ export interface GitRepoStatus {
   fetchError?: string
 }
 
-/** 項目が既定で fetch する間隔（秒）。0 なら fetch しない（既定は取りに行かない） */
+/** scm.root の既定。作業フォルダと並べてクローンする */
+export const DEFAULT_SCM_ROOT = '..'
+
+/** scm.git.fetch の既定（秒）。0 なら fetch しない（既定は取りに行かない） */
 export const DEFAULT_FETCH_INTERVAL = 0
 
 /** 手元の状態を取り直す間隔（ms）。ネットに出ないので短くてよい */

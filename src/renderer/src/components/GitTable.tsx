@@ -14,6 +14,8 @@ interface Props {
   item: GitItem
   pageId: string
   path: number[]
+  /** サーバーの状態を取りに行く間隔（秒。0 なら取りに行かない） */
+  fetch: number
   onError(message: string): void
 }
 
@@ -21,10 +23,10 @@ interface Props {
 type Busy = Record<number, number>
 
 /**
- * git 項目の表。表示している間は手元の状態を一定間隔で取り直し、item.fetch が 0 でなければ
+ * git 項目の表。表示している間は手元の状態を一定間隔で取り直し、fetch が 0 でなければ
  * その間隔でサーバーの状態も取りに行く。操作が終わったとき・ウィンドウに戻ったときも取り直す
  */
-export function GitTable({ item, pageId, path, onError }: Props): React.JSX.Element {
+export function GitTable({ item, pageId, path, fetch, onError }: Props): React.JSX.Element {
   const disabled = isDisabled(useContext(DisabledContext), useContext(SelectContext).values, item)
   const [repos, setRepos] = useState<GitRepoStatus[]>()
   const [busy, setBusyState] = useState<Busy>({})
@@ -60,15 +62,15 @@ export function GitTable({ item, pageId, path, onError }: Props): React.JSX.Elem
 
   useEffect(() => {
     setRepos(undefined)
-    void refresh(item.fetch > 0)
+    void refresh(fetch > 0)
     const local = setInterval(() => {
       if (document.visibilityState === 'visible') void refresh(false)
     }, LOCAL_STATUS_INTERVAL)
     const remote =
-      item.fetch > 0
+      fetch > 0
         ? setInterval(() => {
             if (document.visibilityState === 'visible') void refresh(true)
-          }, item.fetch * 1000)
+          }, fetch * 1000)
         : undefined
     const onFocus = (): void => void refresh(false)
     window.addEventListener('focus', onFocus)
@@ -77,7 +79,7 @@ export function GitTable({ item, pageId, path, onError }: Props): React.JSX.Elem
       if (remote) clearInterval(remote)
       window.removeEventListener('focus', onFocus)
     }
-  }, [refresh, item.fetch])
+  }, [refresh, fetch])
 
   // 操作の実行が終わったら、その行を使えるようにして状態を取り直す
   useEffect(

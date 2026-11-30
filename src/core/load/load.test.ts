@@ -604,8 +604,8 @@ describe('openSchemes', () => {
   })
 })
 
-describe('git と vars', () => {
-  it('git の項目を読む（root・fetch の既定）', async () => {
+describe('git と scm', () => {
+  it('git の項目を読む', async () => {
     const { items, diagnostics } = await loadItems(`
       - git: リポジトリ
         repos:
@@ -619,8 +619,6 @@ describe('git と vars', () => {
     expect(items[0]).toEqual({
       kind: 'git',
       title: 'リポジトリ',
-      root: '.',
-      fetch: 0,
       repos: [
         { url: 'https://example.com/app.git' },
         { url: 'git@example.com:org/web.git', dir: 'web2', branch: 'develop', label: '画面' }
@@ -628,60 +626,48 @@ describe('git と vars', () => {
     })
   })
 
-  it('repos が無い・url が無い・知らないキー・fetch が負はエラー', async () => {
-    const { items } = await loadItems(`
+  it('repos が無い・url が無い・repos の知らないキーはエラー、項目の root は警告', async () => {
+    const { items, diagnostics } = await loadItems(`
       - git: a
       - git: b
         repos: [{ dir: x }]
       - git: c
         repos: [{ url: u, path: x }]
       - git: d
-        fetch: -1
+        root: ..
         repos: [{ url: u }]
     `)
     expect(items.map(errorMessage)).toEqual([
       expect.stringContaining('repos'),
       expect.stringContaining('url'),
       expect.stringContaining('path'),
-      expect.stringContaining('fetch')
+      false
+    ])
+    expect(diagnostics).toEqual([
+      expect.objectContaining({ level: 'warning', message: expect.stringContaining('root') })
     ])
   })
 
-  it('vars をローカルで上書きし、${var:名前} を置き換える', async () => {
+  it('scm を読み、ローカルで値ごとに上書きする', async () => {
     const r = await loadFiles({
-      [CONFIG]: `
-version: 1
-vars:
-  root: ../repos
-  n: 3
-pages:
-  - id: top
-    items:
-      - git: \${var:n} 件
-        root: \${var:root}
-        repos: [{ url: u }]
-      - sh: echo $\${var:root} \${var:nothing}
-`,
-      [LOCAL]: `
-vars:
-  root: \${env:HOME}/work
-`
+      [CONFIG]: 'version: 1\nscm:\n  root: ../repos\n  git:\n    fetch: 300\npages: []\n',
+      [LOCAL]: 'scm:\n  root: D:/work\n'
     })
-    const [git, sh] = r.project!.pages[0].items
-    expect(git).toMatchObject({ title: '3 件', root: '${env:HOME}/work' })
-    expect(sh).toMatchObject({ scripts: { sh: 'echo ${var:root} ' } })
-    expect(r.diagnostics).toEqual([
-      expect.objectContaining({ level: 'warning', message: expect.stringContaining('nothing') })
-    ])
+    expect(r.diagnostics).toEqual([])
+    expect(r.project?.scm).toEqual({ root: 'D:/work', git: { fetch: 300 } })
   })
 
-  it('vars の名前と値を確かめる', async () => {
+  it('scm の形が違う・fetch が負・知らないキーを知らせる', async () => {
     const r = await loadFiles({
-      [CONFIG]: 'version: 1\nvars:\n  "a b": x\n  c: [1]\npages: []\n'
+      [CONFIG]: 'version: 1\nscm:\n  root: [x]\n  svn: {}\n  git:\n    fetch: -1\npages: []\n',
+      [LOCAL]: 'scm: x\n'
     })
-    expect(r.diagnostics.map((d) => d.message)).toEqual([
-      expect.stringContaining('a b'),
-      expect.stringContaining('c')
+    expect(r.diagnostics.map((d) => [d.level, d.message])).toEqual([
+      ['warning', expect.stringContaining('svn')],
+      ['error', expect.stringContaining('root')],
+      ['error', expect.stringContaining('fetch')],
+      ['error', expect.stringContaining('scm')]
     ])
+    expect(r.project?.scm).toEqual({ root: undefined, git: { fetch: undefined } })
   })
 })

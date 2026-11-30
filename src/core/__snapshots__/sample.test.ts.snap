@@ -796,7 +796,6 @@ echo %DATE%
         "id": "git",
         "items": [
           {
-            "fetch": 0,
             "icon": undefined,
             "id": undefined,
             "kind": "git",
@@ -810,7 +809,6 @@ echo %DATE%
                 "url": "https://github.com/octocat/Spoon-Knife.git",
               },
             ],
-            "root": "repos",
             "title": "リポジトリ",
           },
         ],
@@ -968,6 +966,10 @@ echo %DATE%
         "title": undefined,
       },
     ],
+    "scm": {
+      "git": {},
+      "root": "repos",
+    },
     "scripts": [
       "launcher/scripts",
     ],
@@ -975,9 +977,6 @@ echo %DATE%
       "launcher/style.css",
     ],
     "title": "Sample Project",
-    "vars": {
-      "reposRoot": "repos",
-    },
   },
 }
 `;

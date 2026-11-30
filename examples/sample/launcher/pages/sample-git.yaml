@@ -1,12 +1,10 @@
 # git のリポジトリの表（書き方は docs/config.md 3.11）
-# クローンする先は config.yaml の vars の reposRoot。config.local.yaml の vars で人ごとに変えられる
+# クローンする先は config.yaml の scm.root。config.local.yaml の scm で人ごとに変えられる
 id: git
 title: git
 icon: git-branch
 items:
   - git: リポジトリ
-    root: ${var:reposRoot} # 相対は作業フォルダ起点
-    # fetch: 300 # ページを開いている間、サーバーの状態を取りに行く間隔（秒）。既定は 0（取りに行かない）
     repos:
       - url: https://github.com/octocat/Hello-World.git
       - url: https://github.com/octocat/Spoon-Knife.git

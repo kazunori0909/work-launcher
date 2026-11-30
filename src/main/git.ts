@@ -5,6 +5,7 @@ import { promisify } from 'node:util'
 import {
   BRANCHES_COMMAND,
   commandLine,
+  DEFAULT_SCM_ROOT,
   FETCH_COMMAND,
   GIT_ENV,
   GIT_OPEN_TARGETS,
@@ -55,10 +56,14 @@ function findGit(
   const session = sessionOf(sender)
   const found = ref && findItem(session?.view, ref.pageId, ref.path)
   if (!session || !ref || !found || found.item.kind !== 'git') return undefined
-  const { project, launcherDir, page, item } = found
-  const ctx = variableContext(project, launcherDir, process.env, page, item)
+  const { project, launcherDir, item } = found
+  // scm.root は案件で1つなので、ページ・項目の cwd によらず最上位の作業フォルダを起点にする
+  const ctx = variableContext(project, launcherDir, process.env)
   const base = ctx.workDir ?? launcherDir
-  const root = resolveConfigPath(expandVariables(item.root, ctx).value, base)
+  const root = resolveConfigPath(
+    expandVariables(project.scm?.root ?? DEFAULT_SCM_ROOT, ctx).value,
+    base
+  )
   const dirs = item.repos.map((repo) =>
     resolveConfigPath(expandVariables(repo.dir ?? repoDirName(repo.url), ctx).value, root)
   )

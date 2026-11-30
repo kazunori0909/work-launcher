@@ -2,8 +2,7 @@ import path from 'node:path'
 import { checkItemRefs } from '../itemState'
 import { mergeProject } from '../merge'
 import { FORBIDDEN_SCHEMES, normalizeScheme } from '../schemes'
-import type { Diagnostic, Page, Project } from '../types'
-import { applyVars } from '../vars'
+import type { Diagnostic, Page, Project, ScmConfig } from '../types'
 import { readInfo } from './info'
 import { PAGE_ID, readItems } from './items'
 import { FatalError, isObj, parseYaml, Reader } from './reader'
@@ -37,7 +36,7 @@ const TOP_KEYS = [
   'style',
   'scripts',
   'openSchemes',
-  'vars',
+  'scm',
   'pages',
   'info'
 ]
@@ -57,8 +56,7 @@ export async function loadProject(launcherDir: string, readFile: ReadFile): Prom
     const localText = await readFile(path.join(launcherDir, LOCAL_FILE))
     const local =
       localText === undefined ? undefined : await readProject(r, localText, LOCAL_FILE, false)
-    const merged = applyVars(mergeProject(base, local), diagnostics, CONFIG_FILE)
-    return { project: checkItemRefs(merged), diagnostics }
+    return { project: checkItemRefs(mergeProject(base, local)), diagnostics }
   } catch (e) {
     if (e instanceof FatalError) return { diagnostics: [...diagnostics, e.diagnostic] }
     throw e
@@ -93,27 +91,32 @@ async function readProject(
         ? DEFAULT_SCRIPTS
         : r.strings(raw.scripts, file, 'scripts'),
     openSchemes: readOpenSchemes(r, raw.openSchemes, file),
-    vars: readVars(r, raw.vars, file),
+    scm: readScm(r, raw.scm, file),
     pages,
     info: readInfo(r, raw.info, file)
   }
 }
 
-/** vars。名前（英数字と `-` `_`）→ 文字列か数値 */
-function readVars(r: Reader, v: unknown, file: string): Record<string, string> {
-  if (v === undefined) return {}
+/** scm（root と、git だけの設定）。書いていない値は undefined のまま（ローカル設定で上書きするため） */
+function readScm(r: Reader, v: unknown, file: string): ScmConfig {
+  const scm: ScmConfig = { git: {} }
+  if (v === undefined) return scm
   if (!isObj(v)) {
-    r.error(file, t().load.varsNotMap)
-    return {}
+    r.error(file, t().load.notMap('scm'))
+    return scm
   }
-  const vars: Record<string, string> = {}
-  for (const [name, x] of Object.entries(v)) {
-    const value = typeof x === 'string' || typeof x === 'number' ? String(x) : undefined
-    if (!PAGE_ID.test(name)) r.error(file, t().load.badVarName(name))
-    else if (value === undefined) r.error(file, t().load.varNotString(name))
-    else vars[name] = value
+  r.warnUnknown(v, ['root', 'git'], file, 'scm')
+  scm.root = r.str(v, 'root', file)
+  if (v.git === undefined) return scm
+  if (!isObj(v.git)) {
+    r.error(file, t().load.notMap('scm.git'))
+    return scm
   }
-  return vars
+  r.warnUnknown(v.git, ['fetch'], file, 'scm.git')
+  const fetch = v.git.fetch
+  if (typeof fetch === 'number' && fetch >= 0) scm.git.fetch = fetch
+  else if (fetch !== undefined) r.error(file, t().load.badFetch)
+  return scm
 }
 
 /** openSchemes を正規化して読む。書いていなければ undefined（既定を使う） */

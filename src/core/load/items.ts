@@ -1,4 +1,3 @@
-import { DEFAULT_FETCH_INTERVAL } from '../git'
 import type { GitRepo } from '../git'
 import { isMdFilePath } from '../items'
 import type { AlertKind } from '../alert'
@@ -238,19 +237,15 @@ const KINDS = {
     }
   },
   git: {
-    keys: ['id', 'icon', 'root', 'fetch', 'repos'],
+    keys: ['id', 'icon', 'repos'],
     read: (f) => {
       const title = f.raw.git === null ? undefined : pickText(f.raw.git)
       if (f.raw.git != null && title === undefined) f.problem(t().load.notText('git'))
-      const fetch = f.raw.fetch ?? DEFAULT_FETCH_INTERVAL
-      if (typeof fetch !== 'number' || !(fetch >= 0)) f.problem(t().load.badFetch)
       return {
         kind: 'git',
         id: f.common.id,
         icon: f.common.icon,
         title,
-        root: f.str('root') ?? '.',
-        fetch: typeof fetch === 'number' && fetch >= 0 ? fetch : DEFAULT_FETCH_INTERVAL,
         repos: gitRepos(f.raw.repos, f.problem)
       }
     }

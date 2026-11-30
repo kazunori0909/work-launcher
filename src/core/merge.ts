@@ -25,7 +25,10 @@ export function mergeProject(base: Project, local?: Project): Project {
     styles: [...base.styles, ...local.styles],
     scripts: [...new Set([...base.scripts, ...local.scripts])],
     openSchemes: local.openSchemes ?? base.openSchemes,
-    vars: { ...base.vars, ...local.vars },
+    scm: {
+      root: local.scm?.root ?? base.scm?.root,
+      git: { fetch: local.scm?.git.fetch ?? base.scm?.git.fetch }
+    },
     pages,
     info: mergeInfo(base.info, local.info)
   }

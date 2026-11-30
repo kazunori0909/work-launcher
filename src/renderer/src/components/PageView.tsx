@@ -292,10 +292,10 @@ function GitView({
   item: Extract<Item, { kind: 'git' }>
   path: number[]
 }): React.JSX.Element {
-  const { pageId, onError } = useContext(PageContext)
+  const { pageId, gitFetch, onError } = useContext(PageContext)
   // ヘルプの見本・Web サイトではメインに頼めないので、表だけを出す
   if (pageId === undefined) return <div className="item-git">{item.title}</div>
-  return <GitTable item={item} pageId={pageId} path={path} onError={onError} />
+  return <GitTable item={item} pageId={pageId} path={path} fetch={gitFetch} onError={onError} />
 }
 
 function MdfileView({ path }: { path: string }): React.JSX.Element {
