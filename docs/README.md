@@ -66,7 +66,7 @@
 | 37  | 表示の項目 ✅       | details・アラート・image を足す        |
 | 38  | ヘルプの装飾 ✅     | ヘルプにアラートと折りたたみを使う     |
 | 39  | 言語とテーマ ✅     | 言語の一覧とライト・ダークの切り替え   |
-| 40  | git の表 🚧         | リポジトリを表で扱う項目               |
+| 40  | git の表 ✅         | リポジトリを表で扱う項目               |
 
 ## 次に扱う候補
 
@@ -80,6 +80,8 @@
 - Dependabot #1（minimatch の DoS、開発用の依存のみ）の残り。electron-builder が minimatch 11 に上げたら更新で消す（27 alpha でも ^10、2026-11）
 - 画像を並べたギャラリーのページを作る（image 項目の拡大表示を使う）（→ phase37）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
+- git の履歴に、ほかのブランチ（`--all`）も出すか決める（→ phase40）
+- git の履歴のダイアログを、ダークテーマで確かめる（→ phase40）
 - Steam の入っていない Windows で、Info の steam が「pattern が一致しません」ではなく「未インストール」と出るか確かめる（→ phase21）
 - 組み込みのツールに pnpm・yarn（corepack の確認ダイアログに注意）・bun・deno・uv・gh・Unity Hub・Visual Studio を足す（→ phase28）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）

@@ -110,7 +110,7 @@ Windows 11 Home（26200）・git 2.50.0.windows.2 で、run-app スキルで動�
       - 「…」の一覧はボタンの真下に出て、戻す・完全に戻す／区切り線／履歴・GitHub・VS Code の順で並ぶ
 
 - 直した方がよいと気づいたこと（コードは直していない）
-  1. **cmd に切り替えても開かない**（[src/main/git.ts](../../src/main/git.ts) の `openTerminal`）
+  1. **cmd に切り替えても開かない**（[src/main/git.ts](../../../src/main/git.ts) の `openTerminal`）
      - `spawn('cmd.exe', [], { detached: true, stdio: 'ignore' })` は、標準入力が NUL になり cmd がすぐ終わる（node だけでも同じで、終了コード 0）。
        spawn には成功するので、エラーにもならない
      - `spawn('cmd.exe', ['/c', 'start', '""', '/d', dir, 'cmd.exe'], { detached: true, stdio: 'ignore', windowsHide: true })` なら cmd が残った

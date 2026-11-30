@@ -23,6 +23,7 @@
   `~/.cargo/bin` がいまのシェルの PATH に無いと `rustup` が見つからないので、フルパスで呼ぶ（由来: [Phase 28](archive/phase28-more-builtin-tools/KNOWLEDGE.md)）
 - Cursor のバンドル ID は会社名の入らない形（`com.todesktop.…`）。Spotlight で探すときは実物の Info.plist で確かめる（由来: [Phase 33](archive/phase33-editor-ai-tools/KNOWLEDGE.md)）
 - Homebrew の `gemini-cli` は Homebrew の node に依存し、入れると node が上がる（消しても戻らない）（由来: [Phase 33](archive/phase33-editor-ai-tools/KNOWLEDGE.md)）
+- VS Code の `code` は、コマンドパレットから入れるまで PATH に無い（Windows はインストーラーが既定で足す）（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
 
 ## Windows
 
@@ -36,6 +37,11 @@
 - PowerShell 5.1 のパイプで日本語を渡すと `???` に化ける。Git Bash から子プロセスに PATH を渡すと、変換で崩れる（由来: [Phase 28](archive/phase28-more-builtin-tools/KNOWLEDGE.md)）
 - `taskkill /F` で止めたプロセスは、シグナルではなく終了コード 1 で終わる（由来: [Phase 36](archive/phase36-console-bulk-output/KNOWLEDGE.md)）
 - cmd.exe の `for /l` と `echo` は遅く、10 万行で約 7.6 秒かかる（出力を捨てても）。表示の速さを測るときは、node などで出力を作るほうがよい（由来: [Phase 36](archive/phase36-console-bulk-output/KNOWLEDGE.md)）
+- `spawn('cmd.exe', [], { detached: true, stdio: 'ignore' })` は、標準入力が NUL になり cmd がすぐ終わる（spawn は成功するのでエラーにもならない）。
+  新しいウィンドウに残すには `cmd.exe /c start "<タイトル>" /d <フォルダ> cmd.exe` で開く（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
+- `start` の引数を Node に引用符でくくらせると、`""` が `"\"\""` になり、タイトルが `\\` になる。`windowsVerbatimArguments: true` にして自分でくくる。
+  タイトルを空（`""`）にすると、開いた cmd が「メモリ リソースが足りません」と出すので、名前を入れる（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
+- cmd の「コマンドが見つからない」エラーは2行に分かれる。最後の1行だけでは何が無いのかわからない（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
 
 ## electron-builder と配布
 
