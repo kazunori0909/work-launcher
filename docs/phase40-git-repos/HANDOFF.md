@@ -125,7 +125,7 @@ Windows 11 Home（26200）・git 2.50.0.windows.2 で、run-app スキルで動�
 
 ## 2026-11-30 20:30 mac → win: cmd のターミナルと scm.open のエラーの直しを確かめる
 
-- 状態: 依頼中
+- 状態: 回答済み
 - 関連: 前の依頼「git の表を Windows で確かめる」の回答の「直した方がよい」1・2
 
 ### 依頼
@@ -155,4 +155,33 @@ Windows 11 Home（26200）・git 2.50.0.windows.2 で、run-app スキルで動�
 
 ### 回答
 
-（受けた側が書く）
+b76eca3 をビルドし、run-app スキルで確かめた。`WindowsApps` と VS Code の bin を PATH から外して起動した（`where wt code` はどちらも見つからない）。
+
+1. 準備: OK
+2. ターミナルを開く（cmd）: OK
+   - 空白のあるフォルダ: OK。
+     `config.local.yaml` に `git` ページの項目を足し、手元の Hello-World を `dir: "with space"` でクローンした（`git clone -- C:/…/Hello-World "with space"`）。
+     「ターミナルを開く」で、`C:\…\examples\sample\repos\with space>` の cmd が開いた（既定のターミナルが Windows Terminal なので、そのタブとして開く）
+   - ちらつき: なし。押した前後で、見えているウィンドウを 30 ミリ秒ごとに数えた。
+     新しく出たのは Windows Terminal（`CASCADIA_HOSTING_WINDOW_CLASS`）だけで、コンソールのウィンドウ（`ConsoleWindowClass`）が出て消えることはなかった
+   - 試した `config.local.yaml` は元に戻し、`repos/with space` も消した
+3. VS Code で開く（`code` なし）: OK。コンソールに2行とも出た
+
+   ```text
+   ■ Hello-World: VS Code で開く: C:\Project\work-launcher\examples\sample\repos\Hello-World>code .
+   'code' は、内部コマンドまたは外部コマンド、
+   操作可能なプログラムまたはバッチ ファイルとして認識されていません。
+   ```
+
+   1行目には、bat がエコーしたコマンドの行（`…\Hello-World>code .`）も入る。
+   どのコマンドが失敗したかがわかるので、このままでもよいと思う
+
+- 気づいたこと（コードは直していない）
+  1. **開いた cmd のタブのタイトルが `\\` になる**（空にならない）。
+     Node が引数の `""` を `"\"\""` と書き換えて渡すので、`start` がそれをタイトルとして読んでいるとみられる。
+     `windowsVerbatimArguments: true` にし、`start "" /d "<フォルダ>" cmd.exe` を自分で引用符でくくって渡せば直るはず（未確認）
+  2. **開いた cmd が、アプリの親の出力の管を受け継いでいるらしい**。
+     ドライバ（Playwright）で起動したときは、アプリを終了しても開いた cmd を閉じるまでドライバが終わらなかった（2回とも同じ。cmd を閉じるとすぐ終わる）。
+     `wt.exe` を直接開いたとき（前の依頼）は起きなかった。
+     エクスプローラーから起動したアプリで困ることはなさそうだが、`npm run dev` のようにターミナルから起動したときに影響があるかは見ていない
+  3. 開いた Windows Terminal が、手前の VS Code の裏に開くことがあった（ドライバで動かしたときの1回。手で押したときは見ていない）
