@@ -1,0 +1,316 @@
+/* git 項目の表。1行を占める。グループの中に置いても枠が重ならないよう、自身は枠を付けない */
+
+.item-git {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.git-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.git-refresh,
+.git-branch-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.git-refresh {
+  padding: 2px 4px;
+}
+
+.git-branch-button {
+  padding: 2px 6px;
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+.git-refresh:hover:not(:disabled),
+.git-branch-button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.git-scroll {
+  overflow-x: auto;
+}
+
+.git-table {
+  width: auto;
+  border-collapse: collapse;
+}
+
+.git-table th {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.git-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.git-table tr:last-child td {
+  border-bottom: none;
+}
+
+.git-name {
+  font-weight: 600;
+}
+
+.git-state-parts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.git-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.item.git-action {
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.item.git-action.icon-only {
+  padding: 4px;
+}
+
+.git-muted {
+  color: var(--muted);
+}
+
+.git-ok {
+  color: var(--success);
+}
+
+.git-warn {
+  color: var(--warning);
+}
+
+.git-accent {
+  color: var(--accent);
+}
+
+/* ブランチ・隠している操作の一覧。画面に固定して重ねる（位置は押したボタンの下） */
+.git-menu {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+}
+
+.git-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.git-menu > button:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+.git-menu > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.git-menu > hr {
+  margin: 4px 2px;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.git-menu-branch > button {
+  padding-left: 4px;
+  font-family: var(--mono, ui-monospace, monospace);
+}
+
+.git-menu-check {
+  display: inline-flex;
+  width: 14px;
+  color: var(--accent);
+}
+
+/* ブランチを切り替えても列の幅が変わらないよう、名前の幅を揃える（長い名前は … で切り、一覧で全体を見せる） */
+.git-branch-name {
+  width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+/* 状態の文言の長さで、操作のボタンの位置が動かないようにする */
+.git-state {
+  min-width: 11em;
+}
+
+/* 履歴（GitLogDialog）。画面に重ねて出す */
+.git-log-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.git-log {
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, 100%);
+  max-height: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+}
+
+.git-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.git-log-close {
+  display: flex;
+  padding: 4px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.git-log-close:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.git-log-body {
+  overflow: auto;
+  padding: 4px 16px 8px;
+}
+
+.git-log-body tr:hover td:not(.git-log-graph) {
+  background: var(--bg);
+}
+
+.git-log-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.git-log-body td {
+  padding: 0 8px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.git-log-body td:first-child {
+  padding-left: 0;
+}
+
+/* 図は行ごとの SVG。行の上下の余白を無くして線をつなげる */
+.git-log-body td.git-log-graph {
+  padding-block: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.git-log-svg path {
+  fill: none;
+  stroke-width: 2;
+}
+
+.git-log-dot-head {
+  fill: var(--surface);
+  stroke-width: 3;
+}
+
+.git-log-hash {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+/* 件名は残りの幅に収め、長ければ … で切る（日付まで窓に収める） */
+.git-log-subject {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.git-log-author,
+.git-log-date {
+  color: var(--muted);
+}
+
+.git-log-ref {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+.git-log-ref-head {
+  border-width: 2px;
+  font-weight: 600;
+}
+
+.git-log-ref-remote {
+  color: var(--muted);
+}
+
+.git-log-ref-tag {
+  border-color: var(--warning);
+  color: var(--warning);
+}

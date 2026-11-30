@@ -14,6 +14,8 @@ import type { Item, Page } from '../../../core/types'
 import { DisabledContext } from './disabledContext'
 import { HtmlEmbed, Markdown } from './embed'
 import { EmbedContext } from './embedContext'
+import { GitTable } from './GitTable'
+import { PageContext } from './pageContext'
 import { Alert } from './Alert'
 import { Icon } from './Icon'
 import { ImageView } from './ImageView'
@@ -176,6 +178,8 @@ function ItemViewInner(props: ItemProps): React.JSX.Element {
       )
     case 'select':
       return <SelectView item={item} />
+    case 'git':
+      return <GitView item={item} path={path} />
     case 'function':
     case 'excel':
     case 'powerpoint':
@@ -278,6 +282,28 @@ function SelectView({ item }: { item: Extract<Item, { kind: 'select' }> }): Reac
         ))}
       </select>
     </label>
+  )
+}
+
+function GitView({
+  item,
+  path
+}: {
+  item: Extract<Item, { kind: 'git' }>
+  path: number[]
+}): React.JSX.Element {
+  const { pageId, gitFetch, gitTools, onError } = useContext(PageContext)
+  // ヘルプの見本・Web サイトではメインに頼めないので、表だけを出す
+  if (pageId === undefined) return <div className="item-git">{item.title}</div>
+  return (
+    <GitTable
+      item={item}
+      pageId={pageId}
+      path={path}
+      fetch={gitFetch}
+      tools={gitTools}
+      onError={onError}
+    />
   )
 }
 

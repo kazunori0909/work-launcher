@@ -792,6 +792,30 @@ echo %DATE%
       },
       {
         "cwd": undefined,
+        "icon": "git-branch",
+        "id": "git",
+        "items": [
+          {
+            "icon": undefined,
+            "id": undefined,
+            "kind": "git",
+            "repos": [
+              {
+                "url": "https://github.com/octocat/Hello-World.git",
+              },
+              {
+                "dir": "spoon",
+                "label": "Spoon Knife",
+                "url": "https://github.com/octocat/Spoon-Knife.git",
+              },
+            ],
+            "title": "リポジトリ",
+          },
+        ],
+        "title": "git",
+      },
+      {
+        "cwd": undefined,
         "icon": "layout-list",
         "id": "display",
         "items": [
@@ -942,6 +966,20 @@ echo %DATE%
         "title": undefined,
       },
     ],
+    "scm": {
+      "git": {},
+      "open": [
+        {
+          "icon": "code",
+          "label": "VS Code で開く",
+          "scripts": {
+            "bat": "code .",
+            "sh": "command -v code >/dev/null && code . || open -a "Visual Studio Code" .",
+          },
+        },
+      ],
+      "root": "repos",
+    },
     "scripts": [
       "launcher/scripts",
     ],

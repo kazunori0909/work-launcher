@@ -1,0 +1,12 @@
+# git のリポジトリの表（書き方は docs/config.md 3.11）
+# クローンする先は config.yaml の scm.root。config.local.yaml の scm で人ごとに変えられる
+id: git
+title: git
+icon: git-branch
+items:
+  - git: リポジトリ
+    repos:
+      - url: https://github.com/octocat/Hello-World.git
+      - url: https://github.com/octocat/Spoon-Knife.git
+        dir: spoon # クローンする先のフォルダ名（省略時は URL から作る）
+        label: Spoon Knife

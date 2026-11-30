@@ -1,3 +1,4 @@
+import type { GitRepo } from '../git'
 import { isMdFilePath } from '../items'
 import type { AlertKind } from '../alert'
 import { BUTTON_KINDS, EXEC_KINDS } from '../types'
@@ -235,6 +236,20 @@ const KINDS = {
       }
     }
   },
+  git: {
+    keys: ['id', 'icon', 'repos'],
+    read: (f) => {
+      const title = f.raw.git === null ? undefined : pickText(f.raw.git)
+      if (f.raw.git != null && title === undefined) f.problem(t().load.notText('git'))
+      return {
+        kind: 'git',
+        id: f.common.id,
+        icon: f.common.icon,
+        title,
+        repos: gitRepos(f.raw.repos, f.problem)
+      }
+    }
+  },
   buttons: {
     keys: ['id', ...WHEN_KEYS],
     read: (f) => {
@@ -393,6 +408,41 @@ function readWhen(raw: Obj, problem: (message: string) => void): ItemWhen | unde
 /** ページ・グループの items を読む */
 export function readItems(r: Reader, raw: unknown, file: string, where: string): Item[] {
   return r.list(raw, file, where).map((i) => readItem(r, i, file))
+}
+
+const REPO_KEYS = ['url', 'dir', 'branch', 'label']
+
+/** git の repos。各行に url（必須）・dir・branch・label */
+function gitRepos(raw: unknown, problem: (message: string) => void): GitRepo[] {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    problem(t().load.gitNoRepos)
+    return []
+  }
+  const repos: GitRepo[] = []
+  for (const row of raw) {
+    if (!isObj(row) || typeof row.url !== 'string' || row.url.trim() === '') {
+      problem(t().load.gitRepoUrl)
+      return []
+    }
+    const unknown = Object.keys(row).find((k) => !REPO_KEYS.includes(k))
+    if (unknown !== undefined) {
+      problem(t().load.gitRepoKey(unknown))
+      return []
+    }
+    const repo: GitRepo = { url: row.url.trim() }
+    for (const key of ['dir', 'branch'] as const) {
+      if (row[key] === undefined) continue
+      if (typeof row[key] !== 'string') problem(t().load.notString(key))
+      else repo[key] = row[key]
+    }
+    if (row.label !== undefined) {
+      const label = pickText(row.label)
+      if (label === undefined) problem(t().load.notText('label'))
+      else repo.label = label
+    }
+    repos.push(repo)
+  }
+  return repos
 }
 
 /** select・radio の options と default */

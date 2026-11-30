@@ -4,6 +4,7 @@
  */
 @import './base.css';
 @import './items.css';
+@import './git.css';
 @import './embed.css';
 @import './code.css';
 @import './sidenav.css';

@@ -19,6 +19,8 @@ import type { EmbedContextValue } from '../../../src/renderer/src/components/emb
 import { Icon } from '../../../src/renderer/src/components/Icon'
 import { InfoPage } from '../../../src/renderer/src/components/InfoPage'
 import { ItemList } from '../../../src/renderer/src/components/PageView'
+import { PageContext } from '../../../src/renderer/src/components/pageContext'
+import type { PageContextValue } from '../../../src/renderer/src/components/pageContext'
 import { SelectContext } from '../../../src/renderer/src/components/selectContext'
 import { Tooltip } from '../../../src/renderer/src/components/Tooltip'
 import type { SelectContextValue } from '../../../src/renderer/src/components/selectContext'
@@ -28,6 +30,8 @@ import { useConsole } from '../../../src/renderer/src/hooks/useConsole'
 import { SITE } from '../i18n'
 import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/demo'
 import type { DemoItem } from '../try/demo'
+import { fakeGit, GIT_DEMO } from '../try/gitDemo'
+import type { GitDemoEvent } from '../try/gitDemo'
 import { WebHelp } from './WebHelp'
 
 // 体験ページ。左はアプリの部品で描いたランチャーの画面、右は押したときに起こることのチャット。
@@ -77,11 +81,12 @@ const LINE_DELAY = 350
  */
 let fakePlatform = 'win32'
 const runListeners = new Set<(event: RunEvent) => void>()
-function installFakeLauncher(platform: string): void {
+function installFakeLauncher(platform: string, git: Record<string, unknown> | undefined): void {
   fakePlatform = platform
   if (typeof window === 'undefined') return
   Object.assign(window, {
     launcher: {
+      ...git,
       getInfo: () =>
         new Promise((resolve) => setTimeout(() => resolve(demoInfo(fakePlatform)), 400)),
       onRunEvent: (listener: (event: RunEvent) => void) => {
@@ -97,12 +102,14 @@ const emitRun = (event: RunEvent): void => runListeners.forEach((l) => l(event))
 let nextRunId = 1
 const runTimers = new Map<number, number[]>()
 
+/** 仮の実行を始めて runId を返す。onExit は終わったときに（知らせる前に）呼ぶ */
 function fakeRun(
   start: Omit<Extract<RunEvent, { type: 'start' }>, 'type' | 'runId'>,
   lines: string[],
   code: number,
-  delay = LINE_DELAY
-): void {
+  delay = LINE_DELAY,
+  onExit?: () => void
+): number {
   const runId = nextRunId++
   const { label } = start
   emitRun({ type: 'start', runId, ...start })
@@ -116,12 +123,14 @@ function fakeRun(
     window.setTimeout(
       () => {
         runTimers.delete(runId)
+        onExit?.()
         emitRun({ type: 'exit', runId, label, code, signal: null })
       },
       delay * (lines.length + 1)
     )
   )
   runTimers.set(runId, timers)
+  return runId
 }
 
 function stopFakeRun(runId: number, label: string): void {
@@ -135,6 +144,62 @@ interface Bubble {
   id: number
   side: 'user' | 'app'
   body: ReactNode
+}
+
+type Tab = 'main' | 'git' | 'info'
+
+/** git の表で押したものの名前（吹き出しの「〜を押した」） */
+function gitActionLabel(event: GitDemoEvent, lang: Lang): string {
+  const g = t().git
+  const what =
+    event.type === 'run'
+      ? event.action === 'checkout'
+        ? `${g.switchBranch}: ${event.branch}`
+        : { clone: g.clone, pull: g.pull, reset: g.resetTip, resetClean: g.resetCleanTip }[
+            event.action
+          ]
+      : event.type === 'log'
+        ? g.logTip(30)
+        : event.type === 'tool'
+          ? GIT_DEMO[lang].toolLabel
+          : event.target === 'web'
+            ? g.web('GitHub')
+            : event.target === 'folder'
+              ? g.folder
+              : g.terminal
+  return `${event.name}: ${what}`
+}
+
+/** git の表で押したときに起こること */
+function explainGit(event: GitDemoEvent, platform: string, lang: Lang): ReactNode {
+  const m = SITE[lang].try.git
+  const win = platform === 'win32'
+  switch (event.type) {
+    case 'run':
+      return (
+        <>
+          <p>{m.run[event.action]}</p>
+          <p>{m.runAfter}</p>
+        </>
+      )
+    case 'log':
+      return <p>{m.log}</p>
+    case 'tool':
+      return <p>{m.tool}</p>
+    case 'open':
+      return (
+        <>
+          <p>
+            {event.target === 'web'
+              ? m.web
+              : event.target === 'folder'
+                ? m.folder(win ? SITE[lang].try.explorer : SITE[lang].try.finder)
+                : m.terminal(win ? 'Windows Terminal' : m.macTerminal)}
+          </p>
+          <Code>{event.url}</Code>
+        </>
+      )
+  }
 }
 
 export function TryLauncher({ lang }: { lang: Lang }): React.JSX.Element {
@@ -154,14 +219,40 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
   const detected = useSyncExternalStore(noSubscribe, viewerPlatform, () => 'win32')
   const [chosen, setChosen] = useState<string>()
   const platform = chosen ?? detected
-  installFakeLauncher(platform)
 
-  const [tab, setTab] = useState<'main' | 'info'>('main')
+  const [tab, setTab] = useState<Tab>('main')
   const [values, setValues] = useState<Record<string, string>>({})
   const chat = useChat(m.welcome)
   const consoleState = useConsole(DEMO_CONSOLE_RULES)
-  const { counts, runs } = consoleState
-  const running = new Set(runs.flatMap((r) => (r.path ? [pathKey(r.path)] : [])))
+  const { counts, runs, reportError } = consoleState
+  const running = new Set(
+    runs.flatMap((r) => (r.path && r.pageId === tab ? [pathKey(r.path)] : []))
+  )
+
+  // git の表の仮の状態はページを開いている間だけ持つ（描くたびに作り直さない）。
+  // 言語はページごとに決まり、chat.say は最初のものでも吹き出しを足せる。OS は installFakeLauncher が覚えた値を読む
+  const gitDemo = GIT_DEMO[lang]
+  const [git] = useState(() =>
+    fakeGit({
+      platform: () => fakePlatform,
+      lang,
+      run: (start, lines, onExit) => fakeRun(start, lines, 0, LINE_DELAY, onExit),
+      notify: (event) =>
+        chat.say(m.clicked(gitActionLabel(event, lang)), explainGit(event, fakePlatform, lang), {
+          code: event.commands?.join('\n')
+        })
+    })
+  )
+  installFakeLauncher(platform, git)
+  const gitPage = useMemo<PageContextValue>(
+    () => ({
+      pageId: 'git',
+      gitFetch: 0,
+      gitTools: [{ label: gitDemo.toolLabel, icon: 'code', index: 0 }],
+      onError: (message) => reportError(`■ ${message}`)
+    }),
+    [gitDemo, reportError]
+  )
 
   const selections = useMemo<SelectContextValue>(() => {
     const project: Project = {
@@ -222,9 +313,19 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
     chat.say(m.clicked(t().console.stop(label)), <p>{m.stopped}</p>)
   }
 
-  const openTab = (next: 'main' | 'info'): void => {
+  const openTab = (next: Tab): void => {
     if (next === tab) return
     setTab(next)
+    if (next === 'git') {
+      chat.say(
+        m.openedTab('git'),
+        <>
+          <p>{m.git.tab}</p>
+          <Code lang="yaml">{gitDemo.yaml}</Code>
+          <p>{m.git.press}</p>
+        </>
+      )
+    }
     if (next === 'info') {
       chat.say(
         m.openedTab('Info'),
@@ -280,6 +381,14 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
             </button>
             <button
               type="button"
+              className={tab === 'git' ? 'tab active' : 'tab'}
+              onClick={() => openTab('git')}
+            >
+              <Icon name="git-branch" />
+              git
+            </button>
+            <button
+              type="button"
               className={tab === 'info' ? 'tab active' : 'tab'}
               onClick={() => openTab('info')}
             >
@@ -309,6 +418,15 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
                     </p>
                     <InfoPage key={`${platform}-${lang}`} />
                   </>
+                ) : tab === 'git' ? (
+                  <PageContext.Provider value={gitPage}>
+                    <ItemList
+                      items={[gitDemo.item]}
+                      platform={platform}
+                      running={running}
+                      onActivate={() => {}}
+                    />
+                  </PageContext.Provider>
                 ) : (
                   <ItemList
                     items={items}
@@ -472,8 +590,8 @@ interface Chat {
   bubbles: Bubble[]
   /** 相手の返事を待っている数（入力中の表示） */
   pending: number
-  /** yaml は押した項目の書き方（自分の吹き出しに添える） */
-  say(action: string, reply: ReactNode, options?: { yaml?: string }): void
+  /** yaml は押した項目の書き方、code は動くコマンド（自分の吹き出しに添える） */
+  say(action: string, reply: ReactNode, options?: { yaml?: string; code?: string }): void
   restart(): void
 }
 
@@ -498,6 +616,7 @@ function useChat(welcome: string): Chat {
           <>
             <p>{action}</p>
             {options?.yaml && <Code lang="yaml">{options.yaml}</Code>}
+            {options?.code && <Code>{options.code}</Code>}
           </>
         )
         setBubbles((b) => [...b, { id, side: 'user', body }])

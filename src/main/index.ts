@@ -3,6 +3,7 @@ import { join } from 'path'
 import { isPortable, launcherDirFromArgs, launcherDirNextToApp } from './project'
 import { refreshJumpList } from './recent'
 import { registerActionHandlers } from './actions'
+import { registerGitHandlers } from './git'
 import { registerRunHandlers } from './runs'
 import { registerSelectionHandlers } from './selections'
 import { registerFileScheme, registerLinkHandlers } from './links'
@@ -64,6 +65,7 @@ app.whenReady().then(() => {
   registerWindowHandlers()
   registerRunHandlers(sessionOf)
   registerActionHandlers(sessionOf)
+  registerGitHandlers(sessionOf)
   registerLinkHandlers(viewOf)
   registerInfoHandlers(viewOf)
   registerSelectionHandlers(sessionOf)

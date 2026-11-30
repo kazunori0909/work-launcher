@@ -8,9 +8,13 @@
 
 - version: unreleased
   summary:
-    ja: ライト・ダークを選べるようにしました。言語の切り替えは一覧から選ぶ形にしました。
-    en: You can now choose light or dark mode, and pick the display language from a list.
+    ja: git のリポジトリを表に並べ、クローン・pull・ブランチの切り替えができる項目を足しました。ライト・ダークも選べるようにしました。
+    en: Added a table of git repositories where you can clone, pull and switch branches. You can also choose light or dark mode.
   added:
+    - ja: '`git` で、リポジトリを表に並べられるようにしました。ブランチと状態を出し、クローン・pull・戻す・ブランチの切り替え・履歴の表示ができます。クローンする先は最上位の `scm.root` で決めます。'
+      en: '`git` lists repositories in a table with their branch and status, and lets you clone, pull, undo changes, switch branches and view history. The clone location is set with the top-level `scm.root`.'
+    - ja: '`scm.open` に書いたコマンドを、git の表の「…」の一覧に足せるようにしました（VS Code で開くなど）。'
+      en: 'Commands written in `scm.open` are added to the "…" menu of the git table (for example, opening in VS Code).'
     - ja: ヘッダーの右端のボタンで、テーマ（OS に従う・ライト・ダーク）を選べるようにしました。選んだテーマは案件ごとに覚えます。
       en: The button at the right end of the header now chooses the theme (system, light, or dark). The choice is remembered per project.
   changed:

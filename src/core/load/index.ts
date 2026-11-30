@@ -2,7 +2,8 @@ import path from 'node:path'
 import { checkItemRefs } from '../itemState'
 import { mergeProject } from '../merge'
 import { FORBIDDEN_SCHEMES, normalizeScheme } from '../schemes'
-import type { Diagnostic, Page, Project } from '../types'
+import { EXEC_KINDS } from '../types'
+import type { Diagnostic, Page, Project, ScmConfig, ScmOpen } from '../types'
 import { readInfo } from './info'
 import { PAGE_ID, readItems } from './items'
 import { FatalError, isObj, parseYaml, Reader } from './reader'
@@ -29,7 +30,17 @@ export interface LoadResult {
   diagnostics: Diagnostic[]
 }
 
-const TOP_KEYS = ['version', 'title', 'cwd', 'style', 'scripts', 'openSchemes', 'pages', 'info']
+const TOP_KEYS = [
+  'version',
+  'title',
+  'cwd',
+  'style',
+  'scripts',
+  'openSchemes',
+  'scm',
+  'pages',
+  'info'
+]
 const PAGE_KEYS = ['id', 'title', 'icon', 'cwd', 'items', 'replace']
 
 export async function loadProject(launcherDir: string, readFile: ReadFile): Promise<LoadResult> {
@@ -81,9 +92,54 @@ async function readProject(
         ? DEFAULT_SCRIPTS
         : r.strings(raw.scripts, file, 'scripts'),
     openSchemes: readOpenSchemes(r, raw.openSchemes, file),
+    scm: readScm(r, raw.scm, file),
     pages,
     info: readInfo(r, raw.info, file)
   }
+}
+
+/** scm（root と、git だけの設定）。書いていない値は undefined のまま（ローカル設定で上書きするため） */
+function readScm(r: Reader, v: unknown, file: string): ScmConfig {
+  const scm: ScmConfig = { open: [], git: {} }
+  if (v === undefined) return scm
+  if (!isObj(v)) {
+    r.error(file, t().load.notMap('scm'))
+    return scm
+  }
+  r.warnUnknown(v, ['root', 'open', 'git'], file, 'scm')
+  scm.root = r.str(v, 'root', file)
+  scm.open = r.list(v.open, file, 'scm.open').flatMap((x) => readScmOpen(r, x, file) ?? [])
+  if (v.git === undefined) return scm
+  if (!isObj(v.git)) {
+    r.error(file, t().load.notMap('scm.git'))
+    return scm
+  }
+  r.warnUnknown(v.git, ['fetch'], file, 'scm.git')
+  const fetch = v.git.fetch
+  if (typeof fetch === 'number' && fetch >= 0) scm.git.fetch = fetch
+  else if (fetch !== undefined) r.error(file, t().load.badFetch)
+  return scm
+}
+
+/** scm.open の1行（label・icon と、実行の項目と同じ sh・bat・powershell・python） */
+function readScmOpen(r: Reader, v: unknown, file: string): ScmOpen | undefined {
+  if (!isObj(v)) {
+    r.error(file, t().load.notMap('scm.open'))
+    return undefined
+  }
+  r.warnUnknown(v, ['label', 'icon', ...EXEC_KINDS], file, 'scm.open')
+  const label = r.text(v, 'label', file)
+  const icon = r.str(v, 'icon', file)
+  const scripts: ScmOpen['scripts'] = {}
+  for (const kind of EXEC_KINDS) {
+    const script = r.str(v, kind, file)
+    if (script !== undefined) scripts[kind] = script
+  }
+  if (label === undefined || Object.keys(scripts).length === 0) {
+    r.error(file, t().load.scmOpenEntry)
+    return undefined
+  }
+  return { label, icon, scripts }
 }
 
 /** openSchemes を正規化して読む。書いていなければ undefined（既定を使う） */
