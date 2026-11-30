@@ -173,6 +173,7 @@ export const ja = {
     notCloned: (dir: string) => `まだクローンしていません: ${dir}`,
     noWebPage: 'この URL からはページを作れません',
     noBranch: 'ブランチを選んでください',
+    cmdUnsafePath: '" や % を含むフォルダは、コマンドプロンプトでは開けません',
     toolFailed: (code: number) => `失敗しました（コード ${code}）`
   },
 

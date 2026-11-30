@@ -171,6 +171,7 @@ export const en: Messages = {
     notCloned: (dir) => `Not cloned yet: ${dir}`,
     noWebPage: 'Cannot make a web page from this URL',
     noBranch: 'Choose a branch',
+    cmdUnsafePath: 'Folders containing " or % cannot be opened in Command Prompt',
     toolFailed: (code: number) => `Failed (code ${code})`
   },
 

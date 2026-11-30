@@ -184,6 +184,8 @@ async function openTerminal(dir: string): Promise<string | undefined> {
     // cmd.exe を直接 spawn すると標準入力が無くてすぐ終わるので、start で新しいウィンドウに開く。
     // Node に引用符を任せると、start の最初の引用符（タイトル）が崩れるので、自分でくくる。
     // タイトルが空だと、開いた cmd が「メモリ リソースが足りません」と出すので、フォルダ名にする
+    // くくった中をそのまま cmd に渡すので、くくりを崩す " と、変数として展開される % を含むパスでは開かない
+    if (/["%\r\n]/.test(dir)) return t().git.cmdUnsafePath
     const cmd = ['/d', '/c', 'start', `"${basename(dir)}"`, '/d', `"${dir}"`, 'cmd.exe']
     const opened = await launch('cmd.exe', cmd, dir, { windowsHide: true, verbatim: true })
     return opened ? undefined : t().open.failed('cmd.exe')
