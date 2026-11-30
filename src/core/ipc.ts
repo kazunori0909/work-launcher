@@ -1,5 +1,6 @@
 // メインと画面の IPC の約束。チャンネル名と型はここだけに書き、プリロードとメインはここから作る。
 // 画面とメインの両方から使うため、型と定数だけを置く（node: モジュール・Electron に依存させない）
+import type { GitOpenTarget, GitRepoStatus, GitRunAction } from './git'
 import type { SystemInfo } from './info'
 import type { ExecKind, ItemState, ProjectView, ThirdPartyLicense } from './types'
 import type { Lang } from './i18n'
@@ -79,6 +80,36 @@ export interface InvokeApi {
   closeNow(): Promise<void>
   /** 表示の言語を変えて記憶する。開いているすべてのウィンドウを読み直して知らせる */
   setLang(lang: Lang): Promise<void>
+  /**
+   * git 項目のリポジトリの状態を取る。fetch ならサーバーの状態も取りに行ってから見る。
+   * 並びは項目の repos と同じ
+   */
+  gitStatus(
+    pageId: string,
+    path: number[],
+    fetch: boolean
+  ): Promise<{ repos: GitRepoStatus[] } | { error: string }>
+  /** git 項目の index 番目のリポジトリで操作をし、コンソールに出す。branch は checkout の先 */
+  gitRun(
+    pageId: string,
+    path: number[],
+    index: number,
+    action: GitRunAction,
+    branch?: string
+  ): Promise<{ runId: number } | { error: string }>
+  /** 切り替えられるブランチ（手元のもの） */
+  gitBranches(
+    pageId: string,
+    path: number[],
+    index: number
+  ): Promise<{ branches: string[] } | { error: string }>
+  /** リポジトリのフォルダを、ファイラー・ターミナル・VS Code で開く */
+  gitOpen(
+    pageId: string,
+    path: number[],
+    index: number,
+    target: GitOpenTarget
+  ): Promise<ActionResult>
   /** 開いている案件のテーマを記憶する（画面にはその画面が当てる）。案件を開いていなければ何もしない */
   setTheme(theme: Theme): Promise<void>
 }
@@ -99,7 +130,11 @@ export const INVOKE_CHANNELS = {
   changeSelection: 'select:change',
   closeNow: 'window:closeNow',
   setLang: 'lang:set',
-  setTheme: 'theme:set'
+  setTheme: 'theme:set',
+  gitStatus: 'git:status',
+  gitRun: 'git:run',
+  gitBranches: 'git:branches',
+  gitOpen: 'git:open'
 } as const satisfies Record<keyof InvokeApi, string>
 
 /** メインから画面への知らせ（チャンネル → 中身） */

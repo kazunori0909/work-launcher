@@ -603,3 +603,85 @@ describe('openSchemes', () => {
     expect(kept.project?.openSchemes).toEqual(['https'])
   })
 })
+
+describe('git と vars', () => {
+  it('git の項目を読む（root・fetch の既定）', async () => {
+    const { items, diagnostics } = await loadItems(`
+      - git: リポジトリ
+        repos:
+          - url: https://example.com/app.git
+          - url: git@example.com:org/web.git
+            dir: web2
+            branch: develop
+            label: 画面
+    `)
+    expect(diagnostics).toEqual([])
+    expect(items[0]).toEqual({
+      kind: 'git',
+      title: 'リポジトリ',
+      root: '.',
+      fetch: 0,
+      repos: [
+        { url: 'https://example.com/app.git' },
+        { url: 'git@example.com:org/web.git', dir: 'web2', branch: 'develop', label: '画面' }
+      ]
+    })
+  })
+
+  it('repos が無い・url が無い・知らないキー・fetch が負はエラー', async () => {
+    const { items } = await loadItems(`
+      - git: a
+      - git: b
+        repos: [{ dir: x }]
+      - git: c
+        repos: [{ url: u, path: x }]
+      - git: d
+        fetch: -1
+        repos: [{ url: u }]
+    `)
+    expect(items.map(errorMessage)).toEqual([
+      expect.stringContaining('repos'),
+      expect.stringContaining('url'),
+      expect.stringContaining('path'),
+      expect.stringContaining('fetch')
+    ])
+  })
+
+  it('vars をローカルで上書きし、${var:名前} を置き換える', async () => {
+    const r = await loadFiles({
+      [CONFIG]: `
+version: 1
+vars:
+  root: ../repos
+  n: 3
+pages:
+  - id: top
+    items:
+      - git: \${var:n} 件
+        root: \${var:root}
+        repos: [{ url: u }]
+      - sh: echo $\${var:root} \${var:nothing}
+`,
+      [LOCAL]: `
+vars:
+  root: \${env:HOME}/work
+`
+    })
+    const [git, sh] = r.project!.pages[0].items
+    expect(git).toMatchObject({ title: '3 件', root: '${env:HOME}/work' })
+    expect(sh).toMatchObject({ scripts: { sh: 'echo ${var:root} ' } })
+    expect(r.diagnostics).toEqual([
+      expect.objectContaining({ level: 'warning', message: expect.stringContaining('nothing') })
+    ])
+  })
+
+  it('vars の名前と値を確かめる', async () => {
+    const r = await loadFiles({
+      [CONFIG]: 'version: 1\nvars:\n  "a b": x\n  c: [1]\npages: []\n'
+    })
+    expect(r.diagnostics.map((d) => d.message)).toEqual([
+      expect.stringContaining('a b'),
+      expect.stringContaining('c')
+    ])
+  })
+})

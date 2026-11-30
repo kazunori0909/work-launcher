@@ -7,3 +7,4 @@ dist/
 **/launcher/*.local.yaml
 coverage/
 .astro/
+examples/sample/repos/

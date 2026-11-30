@@ -25,6 +25,7 @@ export function mergeProject(base: Project, local?: Project): Project {
     styles: [...base.styles, ...local.styles],
     scripts: [...new Set([...base.scripts, ...local.scripts])],
     openSchemes: local.openSchemes ?? base.openSchemes,
+    vars: { ...base.vars, ...local.vars },
     pages,
     info: mergeInfo(base.info, local.info)
   }

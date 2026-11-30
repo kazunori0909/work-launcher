@@ -792,6 +792,32 @@ echo %DATE%
       },
       {
         "cwd": undefined,
+        "icon": "git-branch",
+        "id": "git",
+        "items": [
+          {
+            "fetch": 0,
+            "icon": undefined,
+            "id": undefined,
+            "kind": "git",
+            "repos": [
+              {
+                "url": "https://github.com/octocat/Hello-World.git",
+              },
+              {
+                "dir": "spoon",
+                "label": "Spoon Knife",
+                "url": "https://github.com/octocat/Spoon-Knife.git",
+              },
+            ],
+            "root": "repos",
+            "title": "リポジトリ",
+          },
+        ],
+        "title": "git",
+      },
+      {
+        "cwd": undefined,
         "icon": "layout-list",
         "id": "display",
         "items": [
@@ -949,6 +975,9 @@ echo %DATE%
       "launcher/style.css",
     ],
     "title": "Sample Project",
+    "vars": {
+      "reposRoot": "repos",
+    },
   },
 }
 `;

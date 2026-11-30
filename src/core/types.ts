@@ -1,6 +1,7 @@
 // 設定ファイルを読み込んで正規化したあとの形（仕様は docs/config.md）
 import type { AlertKind } from './alert'
 import type { ConsoleRule } from './console'
+import type { GitRepo } from './git'
 import type { Lang } from './i18n'
 import type { Theme } from './theme'
 
@@ -82,6 +83,19 @@ export type Item =
     }
   /** アラート（note・tip などの項目）。text は書いたままの文 */
   | { kind: 'alert'; id?: string; level: AlertKind; text: string }
+  /**
+   * git のリポジトリの表。root はクローンする先の親フォルダ（未展開。相対は workDir 起点）。
+   * fetch はページを開いている間にサーバーの状態を取りに行く間隔（秒。0 なら取りに行かない）
+   */
+  | {
+      kind: 'git'
+      id?: string
+      icon?: string
+      title?: string
+      root: string
+      fetch: number
+      repos: GitRepo[]
+    }
   | { kind: 'break'; id?: string }
   | { kind: 'heading'; id?: string; text: string }
   | { kind: 'error'; id?: string; message: string }
@@ -157,6 +171,8 @@ export interface Project {
   scripts: string[]
   /** 外部に開いてよい URL のスキーム（正規化済み）。省略時は DEFAULT_OPEN_SCHEMES（core/schemes.ts） */
   openSchemes?: string[]
+  /** `${var:名前}` で使う値（合成のあと、読み込みの最後に置き換える。→ core/vars.ts） */
+  vars?: Record<string, string>
   pages: Page[]
   info: InfoConfig
 }

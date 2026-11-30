@@ -8,6 +8,10 @@ style: launcher/style.css
 # file を消すと、下の「file: のリンク」は開けなくなる（url はコンソールにエラー、リンクは押しても何も起きない）
 openSchemes: [http, https, mailto, file]
 
+# ${var:名前} で使う値。config.local.yaml の vars で、値だけを人ごとに変えられる
+vars:
+  reposRoot: repos # git のページでクローンする先（examples/sample/repos。gitignore 済み）
+
 #--------------------------------------
 # PC, Macの情報
 #--------------------------------------
@@ -72,6 +76,9 @@ pages:
 
   # 別ファイルからページ追加
   - include: launcher/pages/sample-page.yaml
+
+  # git のリポジトリの表
+  - include: launcher/pages/sample-git.yaml
 
   # 表示の項目（折りたたみ・アラート・画像）
   - id: display

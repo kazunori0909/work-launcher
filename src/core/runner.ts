@@ -20,6 +20,11 @@ export interface RunRequest {
   platform: NodeJS.Platform
   /** 実行前に知らせること（未定義の環境変数など） */
   warnings: string[]
+  /**
+   * script の代わりに、このコマンド（引数の並び）を順に直接動かす。失敗したらそこで止める。
+   * script はコンソールに出す見た目にだけ使う（git 項目の操作で使う）
+   */
+  commands?: string[][]
 }
 
 export type { Stream }
@@ -209,6 +214,7 @@ export async function startRun(
   req: RunRequest,
   onLines: (stream: Stream, lines: string[]) => void
 ): Promise<RunHandle> {
+  if (req.commands) return startCommands(req, req.commands, onLines)
   const dir = await mkdtemp(path.join(os.tmpdir(), 'work-launcher-'))
   const file = path.join(dir, `run${EXT[req.kind]}`)
   const body = req.kind === 'bat' ? req.script.replace(/\r?\n/g, '\r\n') : req.script
@@ -251,6 +257,35 @@ export async function startRun(
     }
   })()
 
+  return {
+    done,
+    stop() {
+      stopped = true
+      if (child?.pid !== undefined && child.exitCode === null) killTree(child.pid, req.platform)
+    }
+  }
+}
+
+/** コマンドを順に動かす。0 以外で終わったら、そこで止める */
+function startCommands(
+  req: RunRequest,
+  list: string[][],
+  onLines: (stream: Stream, lines: string[]) => void
+): RunHandle {
+  let child: ChildProcess | undefined
+  let stopped = false
+  const done = (async (): Promise<RunResult> => {
+    let last: RunResult = { code: 0, signal: null }
+    for (const [cmd, ...args] of list) {
+      if (stopped) return { code: null, signal: 'SIGTERM' }
+      const r = await spawnOnce(cmd, args, req, onLines, (c) => (child = c))
+      if (r === 'not-found') throw new Error(t().run.noCommand(cmd))
+      if (stopped) return { code: null, signal: r.signal ?? 'SIGTERM' }
+      last = r
+      if (r.code !== 0) break
+    }
+    return last
+  })()
   return {
     done,
     stop() {

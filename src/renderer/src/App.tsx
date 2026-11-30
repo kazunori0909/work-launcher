@@ -14,6 +14,7 @@ import { InfoPage } from './components/InfoPage'
 import { LangSwitch } from './components/LangSwitch'
 import { ThemeSwitch } from './components/ThemeSwitch'
 import { PageView } from './components/PageView'
+import { PageContext } from './components/pageContext'
 import { DisabledContext } from './components/disabledContext'
 import { SelectContext } from './components/selectContext'
 import { StartScreen } from './components/StartScreen'
@@ -65,6 +66,10 @@ function App(): React.JSX.Element {
       const result = await window.launcher.openLink(href, baseDir)
       if (result.error) reportError(`■ ${result.error}`)
     },
+    [reportError]
+  )
+  const reportGitError = useCallback(
+    (message: string) => reportError(`■ ${message}`),
     [reportError]
   )
   const mdfiles = view?.mdfiles
@@ -181,12 +186,14 @@ function App(): React.JSX.Element {
                 {infoOpen && <InfoPage key={view.lang} />}
                 {current ? (
                   <DisabledContext.Provider value={disabled}>
-                    <PageView
-                      page={current}
-                      platform={platform}
-                      running={running}
-                      onActivate={activate}
-                    />
+                    <PageContext.Provider value={{ pageId: current.id, onError: reportGitError }}>
+                      <PageView
+                        page={current}
+                        platform={platform}
+                        running={running}
+                        onActivate={activate}
+                      />
+                    </PageContext.Provider>
                   </DisabledContext.Provider>
                 ) : (
                   !infoOpen && <p className="status">{t().ui.noPages}</p>
