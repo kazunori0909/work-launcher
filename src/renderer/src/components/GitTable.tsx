@@ -1,9 +1,16 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { LOCAL_STATUS_INTERVAL, repoHostName, repoName, repoWebUrl } from '../../../core/git'
-import type { GitOpenTarget, GitRepoStatus, GitRunAction } from '../../../core/git'
+import {
+  LOCAL_STATUS_INTERVAL,
+  LOG_COUNT,
+  repoHostName,
+  repoName,
+  repoWebUrl
+} from '../../../core/git'
+import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from '../../../core/git'
 import { isDisabled } from '../../../core/itemState'
 import type { Item } from '../../../core/types'
 import { DisabledContext } from './disabledContext'
+import { GitLogDialog } from './GitLogDialog'
 import { Icon } from './Icon'
 import { SelectContext } from './selectContext'
 import { t } from '../../../core/i18n'
@@ -43,6 +50,8 @@ export function GitTable({ item, pageId, path, fetch, onError }: Props): React.J
     left: number
     top: number
   }>()
+  /** 開いている履歴 */
+  const [log, setLog] = useState<{ title: string; commits: GitCommit[] }>()
   const key = `${pageId}/${path.join('.')}`
   const keyRef = useRef(key)
   keyRef.current = key
@@ -115,6 +124,12 @@ export function GitTable({ item, pageId, path, fetch, onError }: Props): React.J
     if (r.error) onError(`${name(index)}: ${r.error}`)
   }
 
+  const showLog = async (index: number): Promise<void> => {
+    const r = await window.launcher.gitLog(pageId, path, index)
+    if ('error' in r) onError(`${name(index)}: ${r.error}`)
+    else setLog({ title: t().git.logTitle(name(index)), commits: r.commits })
+  }
+
   const isOpen = (kind: 'branch' | 'more', index: number): boolean =>
     menu?.kind === kind && menu.index === index
 
@@ -170,7 +185,12 @@ export function GitTable({ item, pageId, path, fetch, onError }: Props): React.J
           disabled: off,
           onPick: () => void runAction(i, 'resetClean')
         },
-        'sep'
+        'sep',
+        {
+          label: t().git.logTip(LOG_COUNT),
+          icon: 'git-commit-vertical',
+          onPick: () => void showLog(i)
+        }
       )
     }
     // ページを作れない URL（ローカルのパスなど）では出さない
@@ -322,6 +342,7 @@ export function GitTable({ item, pageId, path, fetch, onError }: Props): React.J
           onClose={() => setMenu(undefined)}
         />
       )}
+      {log && <GitLogDialog {...log} onClose={() => setLog(undefined)} />}
     </div>
   )
 }

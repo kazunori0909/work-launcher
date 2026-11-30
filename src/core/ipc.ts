@@ -1,6 +1,6 @@
 // メインと画面の IPC の約束。チャンネル名と型はここだけに書き、プリロードとメインはここから作る。
 // 画面とメインの両方から使うため、型と定数だけを置く（node: モジュール・Electron に依存させない）
-import type { GitOpenTarget, GitRepoStatus, GitRunAction } from './git'
+import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from './git'
 import type { SystemInfo } from './info'
 import type { ExecKind, ItemState, ProjectView, ThirdPartyLicense } from './types'
 import type { Lang } from './i18n'
@@ -103,6 +103,12 @@ export interface InvokeApi {
     path: number[],
     index: number
   ): Promise<{ branches: string[] } | { error: string }>
+  /** 直近の履歴（LOG_COUNT 件） */
+  gitLog(
+    pageId: string,
+    path: number[],
+    index: number
+  ): Promise<{ commits: GitCommit[] } | { error: string }>
   /** リポジトリのフォルダを、ファイラー・ターミナル・VS Code で開く */
   gitOpen(
     pageId: string,
@@ -134,6 +140,7 @@ export const INVOKE_CHANNELS = {
   gitStatus: 'git:status',
   gitRun: 'git:run',
   gitBranches: 'git:branches',
+  gitLog: 'git:log',
   gitOpen: 'git:open'
 } as const satisfies Record<keyof InvokeApi, string>
 

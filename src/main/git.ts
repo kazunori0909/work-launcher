@@ -12,7 +12,9 @@ import {
   GIT_RUN_ACTIONS,
   gitRunCommands,
   HEAD_COMMAND,
+  LOG_COMMAND,
   parseBranches,
+  parseLog,
   parseStatus,
   repoDirName,
   repoName,
@@ -248,6 +250,18 @@ export function registerGitHandlers(sessionOf: SessionOf): void {
     await shellPathReady()
     try {
       return { branches: parseBranches(await git(at.dir, BRANCHES_COMMAND)) }
+    } catch (err) {
+      return { error: reason(err) }
+    }
+  })
+
+  handle('gitLog', async (e, pageId, path, index) => {
+    const found = findGit(sessionOf, e.sender, pageId, path)
+    const at = found && repoAt(found, index)
+    if (!at) return { error: t().git.repoNotFound }
+    await shellPathReady()
+    try {
+      return { commits: parseLog(await git(at.dir, LOG_COMMAND)) }
     } catch (err) {
       return { error: reason(err) }
     }

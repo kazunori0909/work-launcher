@@ -45,6 +45,9 @@ export const DEFAULT_SCM_ROOT = '..'
 /** scm.git.fetch の既定（秒）。0 なら fetch しない（既定は取りに行かない） */
 export const DEFAULT_FETCH_INTERVAL = 0
 
+/** 履歴を見るときに出すコミットの数 */
+export const LOG_COUNT = 30
+
 /** 手元の状態を取り直す間隔（ms）。ネットに出ないので短くてよい */
 export const LOCAL_STATUS_INTERVAL = 10_000
 
@@ -134,6 +137,62 @@ export const STATUS_COMMAND = ['status', '--porcelain=v2', '--branch']
 export const FETCH_COMMAND = ['fetch', '--prune', '--quiet']
 
 export const BRANCHES_COMMAND = ['for-each-ref', '--format=%(refname:short)', 'refs/heads']
+
+/** 履歴の1コミット */
+export interface GitCommit {
+  hash: string
+  /** 親のコミット（マージなら2つ以上、最初のコミットなら空） */
+  parents: string[]
+  /** このコミットを指すブランチ・タグ。head はいま取り出しているもの */
+  refs: { name: string; kind: 'head' | 'branch' | 'remote' | 'tag' }[]
+  subject: string
+  author: string
+  /** `2026-11-30 14:05` の形 */
+  date: string
+}
+
+/** 履歴の区切り（コミットの中身に現れない文字） */
+const SEP = '\x1f'
+
+/** 線を引けるよう、子が親より先に来る順（--topo-order）で取る */
+export const LOG_COMMAND = [
+  'log',
+  '--topo-order',
+  '--decorate=full',
+  `-n${LOG_COUNT}`,
+  '--date=format:%Y-%m-%d %H:%M',
+  `--format=%H${SEP}%P${SEP}%D${SEP}%s${SEP}%an${SEP}%ad`
+]
+
+/** `%D`（--decorate=full）の1つ。`HEAD -> refs/heads/main`・`refs/remotes/origin/main`・`tag: refs/tags/v1`・`HEAD` */
+function parseRef(ref: string): GitCommit['refs'][number] {
+  const head = /^HEAD -> refs\/heads\/(.+)$/.exec(ref)
+  if (head) return { name: head[1], kind: 'head' }
+  if (ref === 'HEAD') return { name: 'HEAD', kind: 'head' }
+  if (ref.startsWith('tag: '))
+    return { name: ref.slice(5).replace(/^refs\/tags\//, ''), kind: 'tag' }
+  if (ref.startsWith('refs/heads/')) return { name: ref.slice(11), kind: 'branch' }
+  if (ref.startsWith('refs/remotes/')) return { name: ref.slice(13), kind: 'remote' }
+  return { name: ref, kind: 'branch' }
+}
+
+/** LOG_COMMAND の出力を、コミットの並びにする */
+export function parseLog(text: string): GitCommit[] {
+  return text
+    .split(/\r?\n/)
+    .filter((l) => l.includes(SEP))
+    .map((line) => {
+      const [hash, parents, refs, subject, author, date] = line.split(SEP)
+      return {
+        hash,
+        parents: parents ? parents.split(' ') : [],
+        refs: refs ? refs.split(', ').map(parseRef) : [],
+        subject: subject ?? '',
+        author: author ?? '',
+        date: date ?? ''
+      }
+    })
+}
 
 /** `git for-each-ref --format=%(refname:short) refs/heads` の出力から、手元のブランチを並べる */
 export function parseBranches(text: string): string[] {

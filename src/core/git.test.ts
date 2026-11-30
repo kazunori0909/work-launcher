@@ -3,6 +3,7 @@ import {
   commandLine,
   gitRunCommands,
   parseBranches,
+  parseLog,
   parseStatus,
   repoDirName,
   repoHostName,
@@ -83,6 +84,49 @@ describe('gitRunCommands', () => {
   it('checkout は選んだブランチへ', () => {
     expect(gitRunCommands('checkout', repo, '/w/app', 'feat/a').commands).toEqual([
       ['git', 'checkout', 'feat/a']
+    ])
+  })
+})
+
+describe('parseLog', () => {
+  it('コミット・親・ブランチ名を読む', () => {
+    const s = '\x1f'
+    const text = [
+      `m1${s}a1 b1${s}HEAD -> refs/heads/master, refs/remotes/origin/master, refs/heads/feat/a, tag: refs/tags/v1${s}Merge #6${s}A B${s}2014-03-06 08:06`,
+      `b1${s}a1${s}HEAD${s}New line${s}C${s}2014-03-06 08:00`,
+      `a1${s}${s}${s}first commit${s}A B${s}2011-01-26 19:06`,
+      ''
+    ].join('\n')
+    expect(parseLog(text)).toEqual([
+      {
+        hash: 'm1',
+        parents: ['a1', 'b1'],
+        refs: [
+          { name: 'master', kind: 'head' },
+          { name: 'origin/master', kind: 'remote' },
+          { name: 'feat/a', kind: 'branch' },
+          { name: 'v1', kind: 'tag' }
+        ],
+        subject: 'Merge #6',
+        author: 'A B',
+        date: '2014-03-06 08:06'
+      },
+      {
+        hash: 'b1',
+        parents: ['a1'],
+        refs: [{ name: 'HEAD', kind: 'head' }],
+        subject: 'New line',
+        author: 'C',
+        date: '2014-03-06 08:00'
+      },
+      {
+        hash: 'a1',
+        parents: [],
+        refs: [],
+        subject: 'first commit',
+        author: 'A B',
+        date: '2011-01-26 19:06'
+      }
     ])
   })
 })
