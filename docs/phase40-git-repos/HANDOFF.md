@@ -4,7 +4,7 @@
 
 ## 2026-11-30 19:00 mac → win: git の表を Windows で確かめる
 
-- 状態: 依頼中
+- 状態: 回答済み
 - 関連: PLAN.md の「操作」・決定事項ログ（2026-11-28 〜 2026-11-30）、docs/config.md 3.11
 
 ### 依頼
@@ -69,4 +69,54 @@
 
 ### 回答
 
-（受けた側が書く）
+Windows 11 Home（26200）・git 2.50.0.windows.2 で、run-app スキルで動かして確かめた。
+ドライバは `window.confirm` を扱えない（Playwright が既定でキャンセルする）ため、
+戻すの確認は `window.confirm` を差し替えて文言を記録し、OK を返して確かめた（ダイアログの見た目は見ていない）。
+
+- 環境
+  - Windows Terminal: あり（`%LOCALAPPDATA%\Microsoft\WindowsApps\wt.exe`。既定のターミナルも Windows Terminal）
+  - VS Code: あり。`where code` → `%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code` と `code.cmd`
+- 手順ごとの結果
+  1. 準備: OK（`npm ci`・ビルドとも通った。`repos/` は無かった）
+  2. Spoon Knife のクローン: OK
+     - コンソールに `C:\…\examples\sample\repos> git clone -- https://github.com/octocat/Spoon-Knife.git spoon` → `終了（コード 0）`
+     - 状態は「最新」。日本語の化けなし
+  3. Hello-World のクローンと pull: OK（`git pull` → `Already up to date.` → コード 0）
+  4. 戻す: OK
+     - アプリを開いたまま `README` を書き換えると、押さずに10秒ほどで「変更 1」になった
+     - 確認の文言は「Hello-World の手元の変更を捨てて、サーバーの状態に戻します。手元だけのコミットも消えます。新しく作ったファイルは残します。」
+     - OK で `git fetch --prune` → `git reset --hard @{upstream}` が通り、`README` が戻った（`@{upstream}` も bat で通る）
+  5. 完全に戻す: OK
+     - `new.txt` と `README` の書き換えで「変更 2」
+     - `git clean -fd` まで通り（`Removing new.txt`）、`git status` が空になった
+  6. ブランチの一覧: OK
+     - test-branch にいる間は「サーバーのブランチなし」で、pull は押せない
+     - 一覧に master と test-branch（✓）が出て、master を選ぶと `git checkout master` で切り替わった
+     - 一覧はローカルのブランチだけ（origin/octocat-patch-1・origin/test は出ない。PLAN どおり）
+  7. フォルダ・ターミナル
+     - フォルダを開く: OK（エクスプローラーが `repos\Hello-World` で開いた）
+     - ターミナルを開く（Windows Terminal）: OK（`PS C:\…\examples\sample\repos\spoon>` で開いた）
+     - **cmd に切り替えるとき: NG**。`WindowsApps` を PATH から外して押すと、何も開かず、エラーも出ない（下の「直した方がよい」）
+  8. 履歴: OK
+     - 分岐の図・ref（master・origin/master・origin/HEAD・test-branch）・件名・作者・日時・ハッシュが重ねて出た
+     - Esc で閉じる。背景（ダイアログの外）のクリックで閉じる
+  9. GitHub で開く: OK（既定のブラウザ（Chrome）で octocat/Hello-World が開いた）
+  10. VS Code で開く
+      - `code` が PATH にあるとき: OK（「ようこそ - Hello-World - Visual Studio Code」が開いた。コンソールには何も出ない）
+      - `code` を PATH から外したとき: コンソールにエラーが1行出る。
+        `■ Hello-World: VS Code で開く: 操作可能なプログラムまたはバッチ ファイルとして認識されていません。`
+  11. 見た目: OK
+      - 列の幅は崩れていない
+      - 「…」の一覧はボタンの真下に出て、戻す・完全に戻す／区切り線／履歴・GitHub・VS Code の順で並ぶ
+
+- 直した方がよいと気づいたこと（コードは直していない）
+  1. **cmd に切り替えても開かない**（[src/main/git.ts](../../src/main/git.ts) の `openTerminal`）
+     - `spawn('cmd.exe', [], { detached: true, stdio: 'ignore' })` は、標準入力が NUL になり cmd がすぐ終わる（node だけでも同じで、終了コード 0）。
+       spawn には成功するので、エラーにもならない
+     - `spawn('cmd.exe', ['/c', 'start', '""', '/d', dir, 'cmd.exe'], { detached: true, stdio: 'ignore', windowsHide: true })` なら cmd が残った
+       （この PC は既定のターミナルが Windows Terminal なので、そのタブとして開いた）
+  2. **`code` が無いときのエラーが半分しか出ない**
+     - cmd のメッセージは「'code' は、内部コマンドまたは外部コマンド、」「操作可能なプログラムまたはバッチ ファイルとして認識されていません。」の2行
+     - `runTool` は最後の1行だけを出すので、何が見つからないのかがわからない。最後の2行を出すか、全部をコンソールに出すとよい
+  3. サンプルの `bat: code .` には、mac の `sh` のような代わりの手（アプリを直接開く）が無い。
+     揃えるなら `where code >nul 2>&1 && code . || start "" "%LOCALAPPDATA%\Programs\Microsoft VS Code\Code.exe" .` のように書ける（未確認）
