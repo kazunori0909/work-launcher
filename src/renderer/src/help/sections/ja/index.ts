@@ -7,6 +7,7 @@ import { Elements } from './Elements'
 import { Errors } from './Errors'
 import { Events } from './Events'
 import { Functions } from './Functions'
+import { Git } from './Git'
 import { Info } from './Info'
 import { Items } from './Items'
 import { LicensesSection } from './LicensesSection'
@@ -32,6 +33,7 @@ export const HELP_JA: readonly HelpGroup[] = [
     sections: [
       { id: 'items', title: 'ボタンを追加', Body: Items },
       { id: 'elements', title: 'ボタン以外の要素', Body: Elements },
+      { id: 'git', title: 'git のリポジトリ', Body: Git },
       { id: 'display', title: 'レイアウトと装飾', Body: Display },
       { id: 'functions', title: '関数から呼び出す', Body: Functions }
     ]

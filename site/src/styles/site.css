@@ -1318,6 +1318,11 @@ body {
   color: var(--s-bg);
 }
 
+/* 色を付けないコード（動くコマンド）が、吹き出しの文字の色を継がないように */
+.s-try-user .code {
+  color: var(--text);
+}
+
 /* 起こることの説明は左から */
 .s-try-app {
   align-self: flex-start;

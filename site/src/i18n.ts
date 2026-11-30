@@ -135,7 +135,29 @@ const ja = {
       `「${copy}」を押すと、全部をテキストで写せます。問い合わせのときに貼れます。`,
     platform:
       'OS によって、動くボタンが変わります。bat は Windows だけで、ほかの OS では押せません。sh は Windows では Git Bash で動きます。',
-    link: '既定のブラウザで、このリンクを開きます。'
+    link: '既定のブラウザで、このリンクを開きます。',
+    git: {
+      tab: 'git のリポジトリを表に並べます。行ごとにいまのブランチと状態を出し、クローン・pull・ブランチの切り替えをボタンで行います。ここに出ているのは仮のリポジトリで、設定は次のとおりです。',
+      press: 'ボタンを押すと、アプリが動かすコマンドを添えて、何が起こるかを説明します。',
+      run: {
+        clone:
+          'コンソールを開き、git clone でクローンします。クローンする先の親フォルダは scm.root で決めます（省略時は作業フォルダの隣）。',
+        pull: 'コンソールを開き、git pull でサーバーの変更を取り込みます。',
+        reset:
+          '確認を出してから、手元の変更と手元だけのコミットを捨てて、サーバーの状態に戻します。新しく作ったファイルは残します。',
+        resetClean:
+          '確認を出してから、サーバーの状態に戻し、新しく作ったファイルも消します。.gitignore に書いたファイルは残します。',
+        checkout:
+          'コンソールを開き、git checkout でブランチを切り替えます。一覧には手元のブランチだけを出します。'
+      },
+      runAfter: '終わると、表の状態を取り直します。',
+      log: 'いまのブランチの直近30件を、分岐の図つきで画面に重ねて出します。Esc か外側のクリックで閉じます。',
+      web: 'クローン元のページを、既定のブラウザで開きます。SSH の URL も https のページにします。',
+      folder: (app: string) => `${app}で、このリポジトリのフォルダを開きます。`,
+      terminal: (app: string) => `${app}を、このリポジトリのフォルダで開きます。`,
+      macTerminal: 'ターミナル',
+      tool: 'scm.open に書いたコマンドを、このリポジトリのフォルダで動かします。成功したときはコンソールに出しません。'
+    }
   },
   releases: {
     title: 'リリースノート',
@@ -283,7 +305,29 @@ const en: SiteMessages = {
       `Click “${copy}” to copy everything as text, ready to paste into a support request.`,
     platform:
       'Which buttons work depends on the OS. bat runs only on Windows and can’t be clicked elsewhere. On Windows, sh runs with Git Bash.',
-    link: 'Opens this link in the default browser.'
+    link: 'Opens this link in the default browser.',
+    git: {
+      tab: 'Lists git repositories in a table. Each row shows the current branch and status, with buttons to clone, pull and switch branches. The repositories here are made up, configured as follows.',
+      press: 'Press a button to see what happens, along with the commands the app runs.',
+      run: {
+        clone:
+          'Opens the console and clones with git clone. The parent folder is set with scm.root (default: next to the working folder).',
+        pull: 'Opens the console and brings in the server’s changes with git pull.',
+        reset:
+          'After asking, drops local changes and local-only commits to match the server. New files are kept.',
+        resetClean:
+          'After asking, matches the server and also deletes new files. Files listed in .gitignore are kept.',
+        checkout:
+          'Opens the console and switches branches with git checkout. Only local branches are listed.'
+      },
+      runAfter: 'When it finishes, the table refreshes its status.',
+      log: 'Shows the last 30 commits of the current branch with a branch graph, over the screen. Press Esc or click outside to close.',
+      web: 'Opens the repository page in the default browser. SSH URLs are turned into https pages too.',
+      folder: (app: string) => `Opens this repository folder in ${app}.`,
+      terminal: (app: string) => `Opens ${app} in this repository folder.`,
+      macTerminal: 'Terminal',
+      tool: 'Runs the command written in scm.open in this repository folder. Nothing is shown in the console when it succeeds.'
+    }
   },
   releases: {
     title: 'Release notes',

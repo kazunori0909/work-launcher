@@ -7,6 +7,7 @@ import { Elements } from './Elements'
 import { Errors } from './Errors'
 import { Events } from './Events'
 import { Functions } from './Functions'
+import { Git } from './Git'
 import { Info } from './Info'
 import { Items } from './Items'
 import { LicensesSection } from './LicensesSection'
@@ -32,6 +33,7 @@ export const HELP_EN: readonly HelpGroup[] = [
     sections: [
       { id: 'items', title: 'Adding buttons', Body: Items },
       { id: 'elements', title: 'Other elements', Body: Elements },
+      { id: 'git', title: 'Git repositories', Body: Git },
       { id: 'display', title: 'Layout and decoration', Body: Display },
       { id: 'functions', title: 'Calling from functions', Body: Functions }
     ]

@@ -14,7 +14,9 @@ export function helpIconNames(): string[] {
   for (const file of [
     'src/renderer/src/help/examples.ts',
     'src/renderer/src/help/examples.en.ts',
-    'site/src/try/demo.ts'
+    'site/src/try/demo.ts',
+    'site/src/components/TryLauncher.tsx',
+    'src/renderer/src/components/GitTable.tsx'
   ]) {
     for (const m of read(file).matchAll(/icon: '([a-z0-9-]+)'/g)) names.add(m[1])
   }
@@ -22,6 +24,8 @@ export function helpIconNames(): string[] {
   for (const file of [
     'src/renderer/src/components/InfoPage.tsx',
     'src/renderer/src/components/PageView.tsx',
+    'src/renderer/src/components/GitTable.tsx',
+    'src/renderer/src/components/GitLogDialog.tsx',
     'site/src/components/TryLauncher.tsx'
   ]) {
     for (const m of read(file).matchAll(/<Icon name=(?:"([a-z0-9-]+)"|\{([^}]*)\})/g)) {
@@ -29,6 +33,10 @@ export function helpIconNames(): string[] {
       for (const q of (m[2] ?? '').matchAll(/'([a-z0-9-]+)'/g)) names.add(q[1])
     }
   }
+  // git の表の行のボタン（button(文言, 'アイコン', …)）と、scm.open の既定のアイコン
+  const git = read('src/renderer/src/components/GitTable.tsx')
+  for (const m of git.matchAll(/button\(\s*[^,]+,\s*'([a-z0-9-]+)'/g)) names.add(m[1])
+  for (const m of git.matchAll(/icon \?\? '([a-z0-9-]+)'/g)) names.add(m[1])
   const items = read('src/core/items.ts')
   const body = items.slice(
     items.indexOf('export function defaultIcon'),
