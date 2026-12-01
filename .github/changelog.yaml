@@ -18,6 +18,8 @@
     - ja: ヘッダーの右端のボタンで、テーマ（OS に従う・ライト・ダーク）を選べるようにしました。選んだテーマは案件ごとに覚えます。
       en: The button at the right end of the header now chooses the theme (system, light, or dark). The choice is remembered per project.
   changed:
+    - ja: 確認（confirm・git の戻す）で、はじめに選ばれているボタンをキャンセルにしました。Enter を押し違えても実行しません。
+      en: Confirmation dialogs (confirm and the git undo actions) now have Cancel selected by default, so pressing Enter by mistake does not run anything.
     - ja: 言語のボタンに、いまの言語名を出すようにしました。押すと一覧から選べます。
       en: The language button now shows the current language name; click it to pick from a list.
     - ja: ヘルプの早見表で、種類の欄が広くなりすぎて横にスクロールしないと見えないことがあったので、並べ方と説明を見直しました。

@@ -20,6 +20,7 @@ import { Alert } from './Alert'
 import { Icon } from './Icon'
 import { ImageView } from './ImageView'
 import { SelectContext } from './selectContext'
+import { askConfirm } from '../lib/confirm'
 import { t } from '../../../core/i18n'
 
 interface Props {
@@ -213,8 +214,8 @@ function ButtonView({ item, platform, path, running, onActivate }: ItemProps): R
       data-tooltip={unavailable ?? tooltip ?? (iconOnly ? label : undefined)}
       aria-label={iconOnly ? label : undefined}
       disabled={!!unavailable || disabled}
-      onClick={() => {
-        if (confirm && !window.confirm(expandSelect(confirm, select.values).value)) return
+      onClick={async () => {
+        if (confirm && !(await askConfirm(expandSelect(confirm, select.values).value))) return
         onActivate(path)
       }}
     >

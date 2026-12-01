@@ -10,6 +10,7 @@ import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from '../.
 import { isDisabled } from '../../../core/itemState'
 import type { Item } from '../../../core/types'
 import { DisabledContext } from './disabledContext'
+import { askConfirm } from '../lib/confirm'
 import { GitLogDialog } from './GitLogDialog'
 import type { GitTool } from './pageContext'
 import { Icon } from './Icon'
@@ -114,8 +115,13 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
   }
 
   const runAction = async (index: number, action: GitRunAction, branch?: string): Promise<void> => {
-    if (action === 'reset' && !window.confirm(t().git.confirmReset(name(index)))) return
-    if (action === 'resetClean' && !window.confirm(t().git.confirmResetClean(name(index)))) return
+    const message =
+      action === 'reset'
+        ? t().git.confirmReset(name(index))
+        : action === 'resetClean'
+          ? t().git.confirmResetClean(name(index))
+          : undefined
+    if (message !== undefined && !(await askConfirm(message))) return
     const r = await window.launcher.gitRun(pageId, path, index, action, branch)
     if ('error' in r) onError(`${name(index)}: ${r.error}`)
     else setBusy({ ...busyRef.current, [index]: r.runId })

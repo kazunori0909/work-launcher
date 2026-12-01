@@ -7,6 +7,7 @@ export const ja = {
   unknown: '不明',
   notSet: '（未設定）',
   noProject: '案件が開かれていません',
+  confirmButtons: ['OK', 'キャンセル'],
 
   load: {
     noFile: 'ファイルがありません',
