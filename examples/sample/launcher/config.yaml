@@ -5,7 +5,7 @@ title: Sample Project
 style: launcher/style.css
 
 # 外部に開いてよい URL のスキーム。省略時は [http, https, mailto]。
-# file を消すと、下の「file: のリンク」は開けなくなる（url はコンソールにエラー、リンクは押しても何も起きない）
+# file を消すと、サンプルのページの「file: のリンク」は開けなくなる（url はコンソールにエラー、リンクは押しても何も起きない）
 openSchemes: [http, https, mailto, file]
 
 #--------------------------------------
@@ -45,43 +45,55 @@ pages:
     title: メイン
     icon: house
     items:
-      # URL検索や開く系のサンプル
-      - heading: 開く
+      # URL・フォルダを開く（見出しを付けずに1行に並べる）
       - url: https://www.google.com/search
         params:
-          q: ほげほげ
+          q: WorkLauncher 使い方
+        label: 使い方を検索
         icon: search
-      - open: ${launcherDir}/launcher
-      - break:
+      - open: docs
+        label: 資料フォルダ
+        icon: folder-open
+      - open: ${launcherDir}
+        label: 設定フォルダ
+        icon: settings
+        tooltip: config.yaml を書き換えて保存すると、すぐに画面へ反映されます
+      - break
 
-      # file: のリンクと URL（最上位の openSchemes で file を許可している）
-      - heading: 'file: のリンク'
-      - md: |
-          - Windows: [メモ帳](file:///C:/Windows/System32/notepad.exe)
-          - Mac: [hosts](file:///etc/hosts)
-      - url: file:///C:/Windows/System32/notepad.exe
-        label: 'メモ帳（Windows）'
-        icon: notepad-text
-      - url: file:///etc/hosts
-        label: 'hosts（Mac）'
-        icon: file-text
-      - break:
+      # 資料: ファイル名のボタン（読み取り専用）の横に、編集モードで開くボタンを添える
+      - group: 資料
+        icon: folder
+        items:
+          - buttons:
+              - { excel: docs/サンプル 仕様書.xlsx, readonly: true }
+              - excel: docs/サンプル 仕様書.xlsx
+                label: ''
+                icon: pencil-line
+                tooltip: 編集モードで開く
+          - buttons:
+              - { word: docs/サンプル 手順書.docx, readonly: true }
+              - word: docs/サンプル 手順書.docx
+                label: ''
+                icon: pencil-line
+                tooltip: 編集モードで開く
+          - powerpoint: docs/サンプル 説明.pptx
 
-      # ボタングループ: ファイル名のボタンの横に操作ボタンを添える
-      - buttons:
-          - excel: docs/サンプル 仕様書.xlsx
-            readonly: true
-          - excel: docs/サンプル 仕様書.xlsx
-            label: ''
-            icon: pencil-line
-            tooltip: 編集モードで開く
-      # 事前作成しているスクリプトファイルの呼び出しサンプル
-      # launcher/scripts/sample-scripts.js に hello() などが定義されている
-      - heading: sample-scripts.js
-      - function: hello
-      - function: runAndOpen
-        tooltip: 関数の中からコマンドを実行し、フォルダを開く
-      - function: slowCount
+      # スクリプト: launcher/scripts/sample-scripts.js の関数を呼ぶ
+      - group: スクリプト
+        icon: code
+        items:
+          - function: hello
+            label: あいさつ
+            icon: hand
+            tooltip: コンソールに launcherDir・workDir を出す
+          - function: runAndOpen
+            label: 実行してから開く
+            icon: play
+            tooltip: 関数の中からコマンドを実行し、フォルダを開く
+          - function: slowCount
+            label: 数える
+            icon: timer
+            tooltip: 数える間は、全部の項目を押せなくする
 
   # 別ファイルからページ追加
   - include: launcher/pages/sample-page.yaml

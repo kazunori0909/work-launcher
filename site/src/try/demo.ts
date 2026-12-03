@@ -108,7 +108,7 @@ function group(title: string, icon: string, children: DemoItem[]): DemoItem {
 }
 
 /**
- * サンプル案件の「資料」グループと同じ形（examples/sample/launcher/pages/sample-page.yaml）。
+ * サンプル案件のメインの「資料」グループと同じ形（examples/sample/launcher/config.yaml）。
  * ファイル名のボタン（読み取り専用）の横に、編集モードで開くアイコンだけのボタンを添える
  */
 function docsGroup(
