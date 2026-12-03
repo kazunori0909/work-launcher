@@ -30,7 +30,7 @@ export function Variables({ launcherDir, workDir }: SectionProps): React.JSX.Ele
           ],
           [
             '${select:ID}',
-            'The value chosen in a select, radio or checkbox (see "Other elements")',
+            'The value chosen in a select, radio or checkbox (see "Choices")',
             'Set when pressed'
           ],
           ['$${launcherDir}', 'Outputs the text ${launcherDir} without replacing it', '']

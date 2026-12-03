@@ -621,3 +621,32 @@ export const LAYOUT_CHEATS_EN: Cheat[] = [
     items: [{ kind: 'html', content: '<b>Note</b>' }]
   }
 ]
+
+export const MEDIA_CHEATS_EN: Cheat[] = [
+  {
+    name: 'image',
+    note: 'Show an image',
+    yaml: `- image: launcher/img/diagram.png
+  width: 50%`,
+    items: [{ kind: 'image', path: 'launcher/img/diagram.png', width: '50%', zoom: true }],
+    preview: 'Image: launcher/img/diagram.png (shown at half the page width)'
+  },
+  {
+    name: 'gallery',
+    note: 'Show the images and videos in a folder',
+    yaml: `- gallery: docs/screenshots
+  layout: justified`,
+    items: [
+      {
+        kind: 'gallery',
+        path: 'docs/screenshots',
+        layout: 'justified',
+        size: 160,
+        aspect: '1 / 1',
+        caption: true,
+        sort: 'name',
+        subfolders: false
+      }
+    ]
+  }
+]

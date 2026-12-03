@@ -12,6 +12,7 @@ import { Info } from './Info'
 import { Items } from './Items'
 import { LicensesSection } from './LicensesSection'
 import { Look } from './Look'
+import { Media } from './Media'
 import { SetValues } from './SetValues'
 import { Start } from './Start'
 import { Variables } from './Variables'
@@ -32,9 +33,10 @@ export const HELP_JA: readonly HelpGroup[] = [
     label: '要素を追加する',
     sections: [
       { id: 'items', title: 'ボタンを追加', Body: Items },
-      { id: 'elements', title: 'ボタン以外の要素', Body: Elements },
-      { id: 'git', title: 'git のリポジトリ', Body: Git },
+      { id: 'elements', title: '選択肢', Body: Elements },
       { id: 'display', title: 'レイアウトと装飾', Body: Display },
+      { id: 'media', title: 'メディア', Body: Media },
+      { id: 'git', title: 'git のリポジトリ', Body: Git },
       { id: 'functions', title: '関数から呼び出す', Body: Functions }
     ]
   },

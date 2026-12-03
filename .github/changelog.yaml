@@ -13,6 +13,9 @@
   added:
     - ja: '`gallery` で、フォルダの画像と動画をタイルにして並べられるようにしました。並べ方は `grid`（同じ大きさ）・`justified`（行の高さを揃える）・`masonry`（列に詰める）から選べ、押すと大きく出して ← → で前後に送れます。ランチャーのフォルダの外のフォルダも指せます。'
       en: '`gallery` shows the images and videos in a folder as tiles, laid out as `grid` (same size), `justified` (rows of equal height) or `masonry` (packed into columns). Click one to show it large and use ← → to move between them. The folder may be outside the launcher folder.'
+  changed:
+    - ja: ヘルプの左の一覧を、分類ごとに折りたたむようにしました。開くのは見ている章の分類だけで、ほかの分類は名前を押すと開きます。画像とギャラリーは、新しい章「メディア」にまとめ、「ボタン以外の要素」の章は「選択肢」に改めました。
+      en: The chapter list on the left of the help now folds by category. Only the category of the chapter you are reading is open; click another category's name to open it. Images and galleries are now in a new chapter, Media, and "Other elements" is now "Choices".
 
 - version: 0.6.0
   date: 2026-12-01

@@ -244,14 +244,18 @@ function CheatCells({
         <Code lang="yaml">{example.yaml}</Code>
       </td>
       <td>
-        <SelectContext.Provider value={selections}>
-          <ItemList
-            items={example.items}
-            platform={platform}
-            running={NOT_RUNNING}
-            onActivate={NO_ACTION}
-          />
-        </SelectContext.Provider>
+        {example.preview ? (
+          <div className="item-gallery-note">{example.preview}</div>
+        ) : (
+          <SelectContext.Provider value={selections}>
+            <ItemList
+              items={example.items}
+              platform={platform}
+              running={NOT_RUNNING}
+              onActivate={NO_ACTION}
+            />
+          </SelectContext.Provider>
+        )}
       </td>
     </>
   )

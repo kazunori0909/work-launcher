@@ -2,7 +2,7 @@ import { Callout, CheatSheet, SampleView, Table } from '../../parts'
 import { ELEMENT_CHEATS_EN, EXAMPLES_EN } from '../../examples.en'
 import type { SectionProps } from '../../parts'
 
-/** ヘルプの章「ボタン以外の要素」（英語） */
+/** ヘルプの章「選択肢」（英語） */
 export function Elements({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
