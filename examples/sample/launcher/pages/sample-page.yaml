@@ -97,27 +97,6 @@ items:
         label: 大量の出力（10 万行）
 
   #--------------------------------------
-  # 資料（ファイルを開く・ボタングループ）
-  #--------------------------------------
-  - group: 資料
-    icon: folder
-    items:
-      # ボタングループ: ファイル名のボタンの横に操作ボタンを添える
-      - buttons:
-          - { excel: docs/サンプル 仕様書.xlsx, readonly: true }
-          - excel: docs/サンプル 仕様書.xlsx
-            label: ''
-            icon: pencil-line
-            tooltip: 編集モードで開く
-      - buttons:
-          - { word: docs/サンプル 手順書.docx, readonly: true }
-          - word: docs/サンプル 手順書.docx
-            label: ''
-            icon: pencil-line
-            tooltip: 編集モードで開く
-  - break
-
-  #--------------------------------------
   # デプロイ（select・radio・checkbox）
   #--------------------------------------
   # 選んだ値は、コマンドでは ${select:ID}、JS では ctx.select.ID で使う
@@ -192,6 +171,22 @@ items:
       # グループの中の値を初期値に戻す（label・icon は既定のもの）
       - { reset: debug-tools, label: '' }
   - break
+
+  #--------------------------------------
+  # file: のリンク（config.yaml の openSchemes で file を許可している）
+  #--------------------------------------
+  - group: 'file: のリンク'
+    icon: link
+    items:
+      - md: |
+          - Windows: [メモ帳](file:///C:/Windows/System32/notepad.exe)
+          - Mac: [hosts](file:///etc/hosts)
+      - url: file:///C:/Windows/System32/notepad.exe
+        label: メモ帳（Windows）
+        icon: notepad-text
+      - url: file:///etc/hosts
+        label: hosts（Mac）
+        icon: file-text
 
   #--------------------------------------
   # md のコード
