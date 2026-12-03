@@ -60,6 +60,9 @@ description: WorkLauncher の実機（Electron）を Playwright で起動し、�
   `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`
   としてから driver を呼ぶ（Git Bash から PATH を渡すと変換で崩れる）
 - Windows の PowerShell 5.1 のパイプで日本語のセレクタを渡すと `???` に化ける
+- Windows で Claude Code の Bash ツールから流すと、`eval` の JS に書いた `\\` が `\` に潰れることがある
+  （`'D:\\x.png'` が `'D:\x.png'` になって構文エラーになる）。`\` が要るときは
+  `String.fromCharCode(92)` で作るか、`/` で書ける確かめ方にする
 - ドライバは起動のたびに新しいユーザーデータのフォルダ（`--user-data-dir`）を作り、案件を信頼済みにしておく。
   JS の実行の確認は出ず、記憶した select の値も持ち越さない。手元のアプリの設定にも触れない
 - VS Code のシェルは `ELECTRON_RUN_AS_NODE=1` が入っており、そのままだと Electron が Node として起動して
