@@ -13,6 +13,12 @@
 - 末尾へ動かしながら行を足し続ける使い方では、`content-visibility: auto` はかえって止まりが長くなる（由来: [Phase 36](archive/phase36-console-bulk-output/KNOWLEDGE.md)）
 - scroll イベントは、scrollTop を変えた後に遅れて届く。その間に行が増えたり消えたりすると、「末尾にいるか」の判定を誤る。
   上の行を消すと、ブラウザのスクロールアンカーが位置を保とうとする（`overflow-anchor: none` で止まる）（由来: [Phase 36](archive/phase36-console-bulk-output/KNOWLEDGE.md)）
+- 自前のスキームで `<video>` を出すには、CSP の `media-src` が要る（無いと `default-src` で止まり、`Media load rejected by URL safety check` になる）。
+  途中へのシークには、`registerSchemesAsPrivileged` の `stream: true` と、Range のヘッダーを `net.fetch` に渡すことが要る（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
+- `<img>` は EXIF の向きどおりに回して出し、`naturalWidth`・`naturalHeight` も回したあとの値を返す（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
+- フォルダに `fs.watchFile` を当てると、ファイルを足す・消すで更新日時が変わるので、Mac でも Windows でも気づける。
+  同じ名前のまま中身だけ書き換えると、エディタの保存のしかたによっては気づけない（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
+- `Intl.Collator(undefined)` は OS の言語で比べる。日本語の Windows では、漢字が読みの順に近く並んだ（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
 
 ## macOS
 
@@ -42,6 +48,7 @@
 - `start` の引数を Node に引用符でくくらせると、`""` が `"\"\""` になり、タイトルが `\\` になる。`windowsVerbatimArguments: true` にして自分でくくる。
   タイトルを空（`""`）にすると、開いた cmd が「メモリ リソースが足りません」と出すので、名前を入れる（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
 - cmd の「コマンドが見つからない」エラーは2行に分かれる。最後の1行だけでは何が無いのかわからない（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
+- 日本語のフォントでは `\`（U+005C）が `¥` の字形で描かれる。画面やヘルプでパスを見せると `¥` に見える（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
 
 ## electron-builder と配布
 
