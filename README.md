@@ -15,7 +15,9 @@ WorkLauncher は、案件でよく使うコマンド・資料・URL をボタン
 - 案件のリポジトリに YAML を置くだけで、ページとボタンが並ぶ
 - bat / sh / PowerShell / Python のスクリプトを、ボタン1つで実行して結果を見られる
 - 検索やチケット起票の URL を、日本語のパラメータのまま書ける
+- 案件のリポジトリを表にまとめ、クローン・pull・履歴をボタンで扱える
 - PC の情報（OS・CPU・ツールのバージョン・Windows のレジストリなど）を1画面で確かめ、テキストでコピーできる
+- 画面とヘルプは日本語と英語で切り替えられる（ライト・ダークも選べる）
 
 ### しくみ
 
@@ -47,16 +49,26 @@ pages:
     title: メイン
     icon: house # アイコンは lucide の名前で選ぶ
     items:
-      - heading: 開く
       - url: https://www.google.com/search
         params:
-          q: ほげほげ
+          q: WorkLauncher 使い方
+        label: 使い方を検索
         icon: search
-      - open: launcher # フォルダやファイルを開く
-      - break:
-      - excel: docs/サンプル 仕様書.xlsx
-        readonly: true # 読み取り専用で開く
-      - function: hello # launcher/scripts/*.js の関数を呼ぶ
+      - open: docs # フォルダやファイルを開く
+        label: 資料フォルダ
+        icon: folder-open
+      - break
+      - group: 資料 # 枠で囲む
+        icon: folder
+        items:
+          - excel: docs/サンプル 仕様書.xlsx
+            readonly: true # 読み取り専用で開く
+      - group: スクリプト
+        icon: code
+        items:
+          - function: hello # launcher/scripts/*.js の関数を呼ぶ
+            label: あいさつ
+            icon: hand
 ```
 
 | 書き方                                 | 押したときの動き                       |
@@ -66,8 +78,10 @@ pages:
 | `excel` / `word` / `powerpoint`        | Office で開く（読み取り専用も選べる）  |
 | `bat` / `sh` / `powershell` / `python` | スクリプトを実行し、出力をコンソールへ |
 | `function`                             | JavaScript の関数を呼ぶ                |
+| `git`                                  | リポジトリの表を出す（下で説明）       |
+| `gallery`                              | フォルダの画像・動画を並べる           |
 
-ほかに、説明文の埋め込み（`md` / `html`）、枠で囲むグループ（`group`）、選択肢（`select` / `radio` / `checkbox`）も置けます。ページは別ファイルに分けて `include` できます。
+ほかに、説明文の埋め込み（`md` / `html`）・画像（`image`）、枠で囲むグループ（`group`）・折りたたみ（`details`）、選択肢（`select` / `radio` / `checkbox`）も置けます。選んだ値によって押せなくしたり（`enabledWhen` / `disabledWhen`）、初期値に戻したり（`reset`）もできます。ページは別ファイルに分けて `include` できます。
 
 #### スクリプトを実行する（bat / sh / PowerShell / Python）
 
@@ -103,7 +117,7 @@ pages:
 ```yaml
 - url: https://www.google.com/search
   params:
-    q: ほげほげ
+    q: WorkLauncher 使い方
 ```
 
 チケットの起票画面を、決まった書式で開くボタンにもできます。Redmine の新規チケット画面は、`issue[...]` のパラメータで項目を埋められます。次のように書くと、テンプレートになります。GitHub の `issues/new?title=...&body=...` なども同じように書けます。
@@ -128,6 +142,38 @@ pages:
 ```
 
 `${select:target}` は、同じページの `select` で選んだ値に置き換わります。
+
+#### git のリポジトリの表
+
+案件で使うリポジトリを表にまとめ、ブランチと状態（最新・変更・未送信・未取得のコミット）を一覧します。クローン・pull・フォルダやターミナルを開く操作はボタン1つで、ブランチも表から切り替えられます。「…」からは、変更を元に戻す・履歴を見る・GitHub で開くなどを選べます。
+
+<img src="docs/images/git-menu.png" alt="git の表の「ほかの操作」" width="640">
+
+<img src="docs/images/git-log.png" alt="リポジトリの履歴" width="640">
+
+```yaml
+scm:
+  root: repos # クローンする先の親フォルダ
+  open: # 「…」の一覧に足す操作（リポジトリのフォルダで動く）
+    - label: VS Code で開く
+      icon: code
+      sh: code .
+      bat: code .
+
+pages:
+  - id: git
+    title: git
+    icon: git-branch
+    items:
+      - git: リポジトリ
+        repos:
+          - url: https://github.com/octocat/Hello-World.git
+          - url: https://github.com/octocat/Spoon-Knife.git
+            dir: spoon # クローンする先のフォルダ名（省略時は URL から作る）
+            label: Spoon Knife
+```
+
+クローンする先（`scm.root`）や「…」に足す操作は、`config.local.yaml` で人ごとに変えられます。
 
 #### Info ページ
 
@@ -157,7 +203,7 @@ PC・OS・ハードウェアの枠は常に出ます。ドライブも既定で�
 info:
   env: [PATH, JAVA_HOME]
   tools:
-    - git # 組み込み: git・node・npm・python・java・docker・dotnet・steam・epic
+    - git # 組み込み: git・node・python・java・steam・エディタ・生成 AI の CLI など（一覧はヘルプ）
     - node
     - name: Maven # 組み込みに無いものは、コマンドと取り出し方を書く
       command: mvn -v
@@ -208,10 +254,11 @@ WorkLauncher は、個人やチームの中で使う前提で作っています�
 
 知らない人から受け取ったファイルは使わないでください。`launcher/` の変更は、コードと同じようにレビューしてください。ほかの人も書き込める共有フォルダに置いた案件は、特に気をつけてください。
 
-WorkLauncher が自分からインターネットに何かを送ることはありません。テレメトリも自動更新もありません。ネットワークを使うのは、次の3つの場合だけです。
+WorkLauncher が自分からインターネットに何かを送ることはありません。テレメトリも自動更新もありません。ネットワークを使うのは、次の場合だけです。
 
 - md / html の埋め込みに `https://` の画像があり、そのページを表示したとき
 - リンクや `url` のボタンを押して、ブラウザで開いたとき
+- git の表でクローン・pull をしたとき。`scm.git.fetch` を書いたときは、そのページを開いている間、決めた間隔で fetch する
 - 自分で書いたコマンドやスクリプトがネットワークを使うとき
 
 ### 開発
@@ -259,9 +306,11 @@ Before installing, you can try the app screen in your browser on the [try-it pag
 - Put a YAML file in your project's repository, and its pages and buttons appear
 - Run bat / sh / PowerShell / Python scripts with one click and see the output
 - Write search and issue-form URLs without encoding them by hand: spaces, symbols and non-ASCII text included
+- List your project's Git repositories in a table, and clone, pull or view history with a click
 - See your PC's details (OS, CPU, tool versions, Windows registry values and more) on one screen, and copy them as text
+- Switch the screens and help between Japanese and English (and between light and dark)
 
-The app's menus and help are in Japanese, so the screenshots below are too.
+The screenshots below show the app in Japanese. You can switch it to English from the menu at the top right.
 
 ### How it works
 
@@ -293,16 +342,26 @@ pages:
     title: メイン
     icon: house # icons are lucide names
     items:
-      - heading: 開く
       - url: https://www.google.com/search
         params:
-          q: ほげほげ
+          q: WorkLauncher 使い方
+        label: 使い方を検索
         icon: search
-      - open: launcher # open a folder or file
-      - break:
-      - excel: docs/サンプル 仕様書.xlsx
-        readonly: true # open read-only
-      - function: hello # call a function in launcher/scripts/*.js
+      - open: docs # open a folder or file
+        label: 資料フォルダ
+        icon: folder-open
+      - break
+      - group: 資料 # frame items
+        icon: folder
+        items:
+          - excel: docs/サンプル 仕様書.xlsx
+            readonly: true # open read-only
+      - group: スクリプト
+        icon: code
+        items:
+          - function: hello # call a function in launcher/scripts/*.js
+            label: あいさつ
+            icon: hand
 ```
 
 | Key                                    | What the button does                    |
@@ -312,8 +371,10 @@ pages:
 | `excel` / `word` / `powerpoint`        | Opens it in Office (read-only optional) |
 | `bat` / `sh` / `powershell` / `python` | Runs the script; output goes to console |
 | `function`                             | Calls a JavaScript function             |
+| `git`                                  | Shows a repository table (see below)    |
+| `gallery`                              | Lays out the images and videos a folder |
 
-You can also embed text (`md` / `html`), frame items in a `group`, and add choices (`select` / `radio` / `checkbox`). Pages can live in separate files and be pulled in with `include`.
+You can also embed text (`md` / `html`) and images (`image`), frame items in a `group` or fold them in `details`, and add choices (`select` / `radio` / `checkbox`). Items can be disabled depending on the choices (`enabledWhen` / `disabledWhen`) and reset to their defaults (`reset`). Pages can live in separate files and be pulled in with `include`.
 
 #### Scripts (bat / sh / PowerShell / Python)
 
@@ -349,7 +410,7 @@ Values under `params` are URL-encoded for you and added as `?q=...`. Write them 
 ```yaml
 - url: https://www.google.com/search
   params:
-    q: ほげほげ
+    q: WorkLauncher 使い方
 ```
 
 This also turns an issue form into a template button. Redmine's new-issue page fills its fields from `issue[...]` parameters, so this opens a pre-filled bug report (GitHub's `issues/new?title=...&body=...` works the same way):
@@ -374,6 +435,38 @@ This also turns an issue form into a template button. Redmine's new-issue page f
 ```
 
 `${select:target}` is replaced with the value picked in a `select` on the same page.
+
+#### Git repositories
+
+List the repositories your project uses in a table, with each one's branch and state (up to date, changes, to push, to pull). Clone, pull, and opening the folder or a terminal take one click, and you can switch branches from the table. The … menu has undo changes, show history, open on GitHub and more.
+
+<img src="docs/images/git-menu.png" alt="The More actions menu of the Git table" width="640">
+
+<img src="docs/images/git-log.png" alt="A repository's history" width="640">
+
+```yaml
+scm:
+  root: repos # parent folder to clone into
+  open: # extra actions in the … menu (run in the repository folder)
+    - label: VS Code で開く
+      icon: code
+      sh: code .
+      bat: code .
+
+pages:
+  - id: git
+    title: git
+    icon: git-branch
+    items:
+      - git: リポジトリ
+        repos:
+          - url: https://github.com/octocat/Hello-World.git
+          - url: https://github.com/octocat/Spoon-Knife.git
+            dir: spoon # folder to clone into (taken from the URL if omitted)
+            label: Spoon Knife
+```
+
+Where to clone (`scm.root`) and the extra actions can be changed per person in `config.local.yaml`.
 
 #### Info page
 
@@ -403,7 +496,7 @@ The PC, OS and hardware boxes always appear, and drives appear by default (hide 
 info:
   env: [PATH, JAVA_HOME]
   tools:
-    - git # built in: git, node, npm, python, java, docker, dotnet, steam, epic
+    - git # built in: git, node, python, java, steam, editors, AI CLIs and more (see Help)
     - node
     - name: Maven # for anything else, give a command and what to pick out
       command: mvn -v
@@ -458,6 +551,7 @@ WorkLauncher never sends anything to the internet on its own. There is no teleme
 
 - an md / html embed has an image from an `https://` URL and you view that page
 - you click a link or a `url` button and it opens in your browser
+- you clone or pull in a Git table; with `scm.git.fetch`, it also fetches at that interval while the page is open
 - your own commands or scripts use the network
 
 ### Development
