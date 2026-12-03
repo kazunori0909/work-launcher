@@ -91,6 +91,7 @@ export function registerActionHandlers(sessionOf: SessionOf): void {
       case 'git':
       case 'alert':
       case 'image':
+      case 'gallery':
       case 'buttons':
       case 'select':
       case 'break':

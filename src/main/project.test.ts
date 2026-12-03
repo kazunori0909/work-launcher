@@ -71,3 +71,52 @@ pages:
     expect(findItem(undefined, 'top', [0])).toBeUndefined()
   })
 })
+
+describe('loadProjectView の gallery', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'project-gallery-'))
+  // 案件の外のフォルダ（絶対パスで指す）
+  const outside = mkdtempSync(path.join(os.tmpdir(), 'gallery-outside-'))
+  mkdirSync(path.join(dir, 'launcher'))
+  mkdirSync(path.join(dir, 'shots'))
+  writeFileSync(path.join(dir, 'work.launcher'), '')
+  writeFileSync(path.join(dir, 'shots/a.svg'), '<svg width="300" height="100"></svg>')
+  writeFileSync(path.join(outside, 'b.svg'), '<svg viewBox="0 0 50 100"></svg>')
+  writeFileSync(
+    path.join(dir, 'launcher/config.yaml'),
+    `version: 1
+pages:
+  - id: top
+    items:
+      - gallery: shots
+      - group: g
+        items:
+          - gallery: ${JSON.stringify(outside)}
+            layout: justified
+      - gallery: none
+`
+  )
+
+  it('相対は作業フォルダから、絶対パスはそのまま。justified だけ画像の大きさを読む', async () => {
+    const { view, files } = await loadProjectView(dir)
+    expect(view.galleries['top/0']).toMatchObject({
+      id: 0,
+      dir: path.join(dir, 'shots'),
+      missing: false,
+      sections: [{ dir: '', files: [{ path: 'a.svg', media: 'image' }] }]
+    })
+    expect(view.galleries['top/0'].sections[0].files[0].width).toBeUndefined()
+    expect(view.galleries['top/1.0']).toMatchObject({
+      id: 1,
+      dir: outside,
+      sections: [{ files: [{ path: 'b.svg', width: 50, height: 100 }] }]
+    })
+    expect(view.galleries['top/2']).toMatchObject({ id: 2, missing: true, sections: [] })
+    expect(view.diagnostics).toMatchObject([
+      { level: 'warning', message: expect.stringContaining('none') }
+    ])
+    // 無いフォルダも、できたときに気づけるよう見張る
+    expect(files).toEqual(
+      expect.arrayContaining([path.join(dir, 'shots'), outside, path.join(dir, 'none')])
+    )
+  })
+})

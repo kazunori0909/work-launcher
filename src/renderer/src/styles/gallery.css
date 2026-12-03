@@ -1,0 +1,166 @@
+/* ギャラリー（gallery 項目）。タイルの幅は --gallery-size、grid のタイルの比率は --gallery-aspect */
+
+.item-gallery {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.gallery-section + .gallery-section {
+  margin-top: 16px;
+}
+
+.gallery-heading {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* grid … 同じ大きさのタイルで並べ、画像はタイルに合わせて切り抜く */
+.item-gallery.grid .gallery-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--gallery-size), 1fr));
+  gap: 8px;
+}
+
+.item-gallery.grid .gallery-thumb {
+  aspect-ratio: var(--gallery-aspect);
+}
+
+.item-gallery.grid .gallery-thumb > img,
+.item-gallery.grid .gallery-thumb > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* masonry … 縦横比を保ったまま、列に上から詰める */
+.item-gallery.masonry .gallery-tiles {
+  columns: var(--gallery-size);
+  column-gap: 8px;
+}
+
+.item-gallery.masonry .gallery-tile {
+  width: 100%;
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+.item-gallery.masonry .gallery-thumb > img,
+.item-gallery.masonry .gallery-thumb > video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.item-gallery.masonry .gallery-tile.other .gallery-thumb {
+  aspect-ratio: 4 / 3;
+}
+
+/* justified … 行の高さを揃え、横幅いっぱいに左から並べる（タイルの幅は GalleryView.tsx の justifiedStyle） */
+.item-gallery.justified .gallery-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 最後の行が横いっぱいに引き伸ばされないよう、残りの幅を埋める */
+.item-gallery.justified .gallery-tiles::after {
+  content: '';
+  flex-grow: 1e9;
+}
+
+.item-gallery.justified .gallery-thumb {
+  aspect-ratio: var(--tile-ratio);
+}
+
+.item-gallery.justified .gallery-thumb > img,
+.item-gallery.justified .gallery-thumb > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.gallery-tile.other {
+  cursor: pointer;
+}
+
+.gallery-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.gallery-tile:hover .gallery-thumb {
+  border-color: var(--accent);
+}
+
+.gallery-tile:focus-visible {
+  outline: none;
+}
+
+.gallery-tile:focus-visible .gallery-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 動画のタイルの ▶ */
+.gallery-play {
+  position: absolute;
+  display: flex;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  pointer-events: none;
+}
+
+.gallery-caption {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-gallery-note {
+  flex-basis: 100%;
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.item-gallery-note .link {
+  margin-left: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.item-gallery-note .link:hover {
+  text-decoration: underline;
+}

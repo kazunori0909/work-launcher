@@ -6,6 +6,14 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
+- version: unreleased
+  summary:
+    ja: フォルダを書くだけで、中の画像や動画を並べて見せるギャラリーの項目を足しました。
+    en: Added a gallery item that shows the images and videos in a folder, just by giving its path.
+  added:
+    - ja: '`gallery` で、フォルダの画像と動画をタイルにして並べられるようにしました。並べ方は `grid`（同じ大きさ）・`justified`（行の高さを揃える）・`masonry`（列に詰める）から選べ、押すと大きく出して ← → で前後に送れます。ランチャーのフォルダの外のフォルダも指せます。'
+      en: '`gallery` shows the images and videos in a folder as tiles, laid out as `grid` (same size), `justified` (rows of equal height) or `masonry` (packed into columns). Click one to show it large and use ← → to move between them. The folder may be outside the launcher folder.'
+
 - version: 0.6.0
   date: 2026-12-01
   summary:

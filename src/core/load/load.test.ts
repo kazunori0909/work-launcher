@@ -341,6 +341,49 @@ describe('項目の誤りは、その項目だけエラーにする', () => {
     expect(errorMessage(items[6])).toContain('zoom は true / false')
   })
 
+  it('gallery を読む。書かないキーは既定値', async () => {
+    const { items } = await loadItems(`
+- gallery: shots
+- gallery: C:\\shots
+  layout: masonry
+  size: 240
+  aspect: 16:9
+  caption: false
+  sort: date
+  files: '*.png'
+  subfolders: true
+- { gallery: shots, layout: tiles }
+- { gallery: shots, size: 大 }
+- { gallery: shots, aspect: 横長 }
+- { gallery: shots, files: [] }
+`)
+    expect(items[0]).toEqual({
+      kind: 'gallery',
+      path: 'shots',
+      layout: 'grid',
+      size: 160,
+      aspect: '1 / 1',
+      caption: true,
+      sort: 'name',
+      subfolders: false
+    })
+    expect(items[1]).toEqual({
+      kind: 'gallery',
+      path: 'C:\\shots',
+      layout: 'masonry',
+      size: 240,
+      aspect: '16 / 9',
+      caption: false,
+      sort: 'date',
+      files: ['*.png'],
+      subfolders: true
+    })
+    expect(errorMessage(items[2])).toContain('grid / masonry')
+    expect(errorMessage(items[3])).toContain('size')
+    expect(errorMessage(items[4])).toContain('aspect')
+    expect(errorMessage(items[5])).toContain('files')
+  })
+
   it('アラートの項目を読む', async () => {
     const { items } = await loadItems(`
 - note: メモの本文

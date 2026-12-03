@@ -270,6 +270,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
   const embed = useMemo<EmbedContextValue>(
     () => ({
       mdfiles: {},
+      galleries: {},
       openSchemes: DEFAULT_OPEN_SCHEMES,
       onLink: (href) =>
         chat.say(

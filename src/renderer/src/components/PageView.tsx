@@ -18,6 +18,7 @@ import { GitTable } from './GitTable'
 import { PageContext } from './pageContext'
 import { Alert } from './Alert'
 import { Icon } from './Icon'
+import { GalleryView } from './GalleryView'
 import { ImageView } from './ImageView'
 import { SelectContext } from './selectContext'
 import { askConfirm } from '../lib/confirm'
@@ -107,6 +108,8 @@ function ItemViewInner(props: ItemProps): React.JSX.Element {
       return <div className="item-error">{item.message}</div>
     case 'image':
       return <ImageView item={item} />
+    case 'gallery':
+      return <GalleryView item={item} path={path} />
     case 'alert':
       return (
         <div className="item-alert">

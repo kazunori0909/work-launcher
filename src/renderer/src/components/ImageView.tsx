@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import type { CSSProperties } from 'react'
-import { createPortal } from 'react-dom'
 import { t } from '../../../core/i18n'
 import { resolveAsset } from '../../../core/markdown'
 import type { Item } from '../../../core/types'
-import { Icon } from './Icon'
+import { Lightbox } from './Lightbox'
 
 type ImageItem = Extract<Item, { kind: 'image' }>
 
@@ -39,7 +38,12 @@ export function ImageView({ item }: { item: ImageItem }): React.JSX.Element {
           {img}
         </div>
       )}
-      {zoomed && <Lightbox src={src} alt={item.label ?? ''} onClose={() => setZoomed(false)} />}
+      {zoomed && (
+        <Lightbox
+          items={[{ src, alt: item.label ?? '', media: 'image' }]}
+          onClose={() => setZoomed(false)}
+        />
+      )}
     </>
   )
 }
@@ -48,38 +52,4 @@ function widthStyle(width: string | undefined): CSSProperties | undefined {
   if (width === undefined) return undefined
   if (!width.endsWith('%')) return { width }
   return { '--image-percent': parseFloat(width) } as CSSProperties
-}
-
-/** ウィンドウの中に画像を大きく出す。閉じるボタン・Esc・背景か画像を押すと閉じる */
-function Lightbox({
-  src,
-  alt,
-  onClose
-}: {
-  src: string
-  alt: string
-  onClose(): void
-}): React.JSX.Element {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
-  return createPortal(
-    <div className="lightbox" role="dialog" aria-modal="true" onClick={onClose}>
-      <img src={src} alt={alt} />
-      <button
-        type="button"
-        className="lightbox-close"
-        aria-label={t().ui.imageClose}
-        data-tooltip={t().ui.imageClose}
-        onClick={onClose}
-      >
-        <Icon name="x" size={20} />
-      </button>
-    </div>,
-    document.body
-  )
 }

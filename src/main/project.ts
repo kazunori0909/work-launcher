@@ -1,11 +1,24 @@
 import { existsSync } from 'node:fs'
 import type { WebContents } from 'electron'
-import { readFile } from 'node:fs/promises'
+import { open, readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
+import { galleryKey, listGallery } from '../core/gallery'
+import type { DirEntry } from '../core/gallery'
+import { IMAGE_HEAD_BYTES, imageSize } from '../core/imageSize'
+import type { ImageSize } from '../core/imageSize'
 import { itemAt, walkItems } from '../core/items'
 import { loadConsoleRules, loadProject, PROJECT_FILE } from '../core/load'
 import type { ReadFile } from '../core/load'
-import type { Diagnostic, Item, MarkdownFile, Page, Project, ProjectView } from '../core/types'
+import type {
+  Diagnostic,
+  GalleryListing,
+  GallerySection,
+  Item,
+  MarkdownFile,
+  Page,
+  Project,
+  ProjectView
+} from '../core/types'
 import { expandVariables, resolveConfigPath, variableContext } from '../core/variables'
 import { t } from '../core/i18n'
 
@@ -60,7 +73,7 @@ export async function loadProjectView(launcherDir: string | undefined): Promise<
   // 案件が決まらなければ、画面は開始画面を出す
   if (!launcherDir) {
     return {
-      view: { platform, css: [], consoleRules: [], mdfiles: {}, diagnostics: [] },
+      view: { platform, css: [], consoleRules: [], mdfiles: {}, galleries: {}, diagnostics: [] },
       files: []
     }
   }
@@ -74,6 +87,7 @@ export async function loadProjectView(launcherDir: string | undefined): Promise<
   const consoleRules = await loadConsoleRules(launcherDir, read)
   diagnostics.push(...consoleRules.diagnostics)
   const mdfiles = project ? await readMdfiles(project, launcherDir, read, diagnostics) : {}
+  const galleries = project ? await readGalleries(project, launcherDir, files, diagnostics) : {}
   return {
     view: {
       launcherDir,
@@ -83,6 +97,7 @@ export async function loadProjectView(launcherDir: string | undefined): Promise<
       css,
       consoleRules: consoleRules.rules,
       mdfiles,
+      galleries,
       diagnostics
     },
     files: [...files]
@@ -121,6 +136,99 @@ async function readMdfiles(
     }
   }
   return mdfiles
+}
+
+/** フォルダの中身。無い・フォルダでない・読めないときは undefined */
+async function listDir(abs: string): Promise<DirEntry[] | undefined> {
+  try {
+    const entries = await readdir(abs, { withFileTypes: true })
+    return await Promise.all(
+      entries.map(async (e) => {
+        const full = path.join(abs, e.name)
+        // シンボリックリンクは先を見て、フォルダかファイルかを決める
+        const st = await stat(full).catch(() => undefined)
+        return { name: e.name, dir: st?.isDirectory() ?? false, mtime: st?.mtimeMs ?? 0 }
+      })
+    )
+  } catch {
+    return undefined
+  }
+}
+
+/** 読んだ画像の大きさ（絶対パス → 更新日時と大きさ）。読み直しのたびに読まないよう、アプリの間は持つ */
+const sizeCache = new Map<string, { mtime: number; size?: ImageSize }>()
+
+async function readImageSize(abs: string, mtime: number): Promise<ImageSize | undefined> {
+  const cached = sizeCache.get(abs)
+  if (cached?.mtime === mtime) return cached.size
+  let size: ImageSize | undefined
+  try {
+    const file = await open(abs, 'r')
+    try {
+      const buf = new Uint8Array(IMAGE_HEAD_BYTES)
+      const { bytesRead } = await file.read(buf, 0, buf.length, 0)
+      size = imageSize(buf.subarray(0, bytesRead), abs)
+    } finally {
+      await file.close()
+    }
+  } catch {
+    size = undefined
+  }
+  sizeCache.set(abs, { mtime, size })
+  return size
+}
+
+/** 画像に幅と高さを付ける（justified のタイルの比率に使う） */
+async function addImageSizes(dir: string, sections: GallerySection[]): Promise<void> {
+  for (const section of sections) {
+    for (const file of section.files) {
+      if (file.media !== 'image') continue
+      const size = await readImageSize(path.join(dir, ...file.path.split('/')), file.mtime)
+      if (size) Object.assign(file, size)
+    }
+  }
+}
+
+/**
+ * gallery 項目のフォルダを読む。見たフォルダは watched に足す（無いフォルダも、できたときに気づけるよう足す）。
+ * 相対パスは open と同じく workDir 起点
+ */
+async function readGalleries(
+  project: Project,
+  launcherDir: string,
+  watched: Set<string>,
+  diagnostics: Diagnostic[]
+): Promise<Record<string, GalleryListing>> {
+  const galleries: Record<string, GalleryListing> = {}
+  const visit = async (page: Page, items: Item[], parent: number[]): Promise<void> => {
+    for (const [i, item] of items.entries()) {
+      const at = [...parent, i]
+      if ('items' in item) await visit(page, item.items, at)
+      if (item.kind !== 'gallery') continue
+      const ctx = variableContext(project, launcherDir, process.env, page, item)
+      const dir = resolveConfigPath(expandVariables(item.path, ctx).value, ctx.workDir!)
+      const result = await listGallery(item, (rel) => listDir(path.join(dir, ...rel.split('/'))))
+      for (const rel of result.dirs) watched.add(path.join(dir, ...rel.split('/')))
+      const missing = !('sections' in result)
+      if (!missing && item.layout === 'justified') await addImageSizes(dir, result.sections)
+      if (missing) {
+        diagnostics.push({
+          level: 'warning',
+          file: t().load.page(page.id),
+          message: t().load.galleryMissing(item.path)
+        })
+      }
+      galleries[galleryKey(page.id, at)] = {
+        id: Object.keys(galleries).length,
+        dir,
+        sections: missing ? [] : result.sections,
+        truncated: missing ? false : result.truncated,
+        missing
+      }
+    }
+  }
+  for (const page of project.pages) await visit(page, page.items, [])
+  return galleries
 }
 
 async function readStyles(
