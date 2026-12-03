@@ -53,9 +53,13 @@ function webpSize(b: Uint8Array, v: DataView, chunk: string): ImageSize | undefi
   return undefined
 }
 
-/** SOF（C0〜CF のうち C4・C8・CC を除く）の幅と高さ。EXIF の向き（縦に回す）は見ない */
+/**
+ * SOF（C0〜CF のうち C4・C8・CC を除く）の幅と高さ。
+ * EXIF の向きが 90°・270° 回すもの（5〜8）なら、画面で回して出すのに合わせて幅と高さを入れ替える
+ */
 function jpegSize(b: Uint8Array, v: DataView): ImageSize | undefined {
   let at = 2
+  let rotated = false
   while (at + 9 < b.length) {
     if (b[at] !== 0xff) return undefined
     const marker = b[at + 1]
@@ -64,12 +68,39 @@ function jpegSize(b: Uint8Array, v: DataView): ImageSize | undefined {
       continue
     }
     const len = v.getUint16(at + 2)
+    if (marker === 0xe1) rotated ||= exifRotated(v, at + 4, at + 2 + len)
     if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
-      return { width: v.getUint16(at + 7), height: v.getUint16(at + 5) }
+      const width = v.getUint16(at + 7)
+      const height = v.getUint16(at + 5)
+      return rotated ? { width: height, height: width } : { width, height }
     }
     at += 2 + len
   }
   return undefined
+}
+
+/** APP1 の中身（start〜end）が Exif で、IFD0 の向き（0x0112）が 5〜8 か */
+function exifRotated(v: DataView, start: number, end: number): boolean {
+  const limit = Math.min(end, v.byteLength)
+  // "Exif\0\0" の後ろが TIFF のヘッダー（II はリトルエンディアン、MM はビッグエンディアン）
+  if (start + 14 > limit || v.getUint32(start) !== 0x45786966 || v.getUint16(start + 4) !== 0) {
+    return false
+  }
+  const tiff = start + 6
+  const little = v.getUint16(tiff) === 0x4949
+  if (!little && v.getUint16(tiff) !== 0x4d4d) return false
+  const ifd = tiff + v.getUint32(tiff + 4, little)
+  if (ifd + 2 > limit) return false
+  const count = v.getUint16(ifd, little)
+  for (let i = 0; i < count; i++) {
+    const entry = ifd + 2 + i * 12
+    if (entry + 12 > limit) return false
+    if (v.getUint16(entry, little) === 0x0112) {
+      const orientation = v.getUint16(entry + 8, little)
+      return orientation >= 5 && orientation <= 8
+    }
+  }
+  return false
 }
 
 /** AVIF（HEIF）: ispe ボックスの幅と高さ。最初に見つかったものを使う */

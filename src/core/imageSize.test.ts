@@ -43,6 +43,44 @@ describe('imageSize', () => {
     })
   })
 
+  it('jpeg の EXIF の向きが 90°・270° なら幅と高さを入れ替える（II・MM の両方）', () => {
+    const sof = [0xff, 0xc0, ...be16(17), 8, ...be16(3000), ...be16(4000)]
+    /** 向きのタグを1つだけ持つ APP1（Exif）。ほかのタグを先に置いて、探すことを確かめる */
+    const exif = (little: boolean, orientation: number): number[] => {
+      const u16 = little ? le16 : be16
+      const u32 = little ? le32 : be32
+      const tiff = [
+        ...(little ? [0x49, 0x49] : [0x4d, 0x4d]),
+        ...u16(42),
+        ...u32(8),
+        ...u16(2),
+        ...u16(0x010f),
+        ...u16(2),
+        ...u32(4),
+        0x41,
+        0x42,
+        0x43,
+        0,
+        ...u16(0x0112),
+        ...u16(3),
+        ...u32(1),
+        ...u16(orientation),
+        0,
+        0,
+        ...u32(0)
+      ]
+      const body = [0x45, 0x78, 0x69, 0x66, 0, 0, ...tiff]
+      return [0xff, 0xe1, ...be16(body.length + 2), ...body]
+    }
+    const jpeg = (app1: number[]): Uint8Array => bytes([0xff, 0xd8], app1, sof)
+    expect(imageSize(jpeg(exif(true, 6)), 'a.jpg')).toEqual({ width: 3000, height: 4000 })
+    expect(imageSize(jpeg(exif(false, 8)), 'a.jpg')).toEqual({ width: 3000, height: 4000 })
+    expect(imageSize(jpeg(exif(true, 5)), 'a.jpg')).toEqual({ width: 3000, height: 4000 })
+    // 1〜4（回さない・反転だけ）はそのまま
+    expect(imageSize(jpeg(exif(false, 1)), 'a.jpg')).toEqual({ width: 4000, height: 3000 })
+    expect(imageSize(jpeg(exif(true, 3)), 'a.jpg')).toEqual({ width: 4000, height: 3000 })
+  })
+
   it('webp の VP8・VP8L・VP8X', () => {
     const riff = (chunk: string, body: number[]): Uint8Array =>
       bytes('RIFF', le32(0), 'WEBP', chunk, body)
