@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700" width="700" height="700">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4fc79"/><stop offset="1" stop-color="#96e6a1"/></linearGradient></defs>
+  <rect width="700" height="700" fill="url(#s)"/>
+  <circle cx="504" cy="210" r="63" fill="#fefae0"/>
+  <path d="M-20 700 L36 350 L92 700 Z" fill="#2d6a4f"/><path d="M78 700 L134 350 L190 700 Z" fill="#2d6a4f"/><path d="M176 700 L232 350 L288 700 Z" fill="#2d6a4f"/><path d="M274 700 L330 350 L386 700 Z" fill="#2d6a4f"/><path d="M372 700 L428 350 L484 700 Z" fill="#2d6a4f"/><path d="M470 700 L526 350 L582 700 Z" fill="#2d6a4f"/><path d="M568 700 L624 350 L680 700 Z" fill="#2d6a4f"/><path d="M666 700 L722 350 L778 700 Z" fill="#2d6a4f"/>
+</svg>

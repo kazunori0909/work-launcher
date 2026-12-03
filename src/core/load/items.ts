@@ -1,7 +1,7 @@
 import type { GitRepo } from '../git'
 import { isMdFilePath } from '../items'
 import type { AlertKind } from '../alert'
-import { BUTTON_KINDS, EXEC_KINDS } from '../types'
+import { BUTTON_KINDS, EXEC_KINDS, GALLERY_LAYOUTS, GALLERY_SORTS } from '../types'
 import type { ExecKind, Item, ItemCommon, ItemWhen, SelectControl, SelectOption } from '../types'
 import { isObj, scalar } from './reader'
 import type { Obj, Reader } from './reader'
@@ -79,6 +79,33 @@ function imageWidth(raw: unknown, problem: (message: string) => void): string | 
   problem(t().load.badWidth)
   return undefined
 }
+
+/** 決まった値のどれか。書かなければ既定（並びの先頭） */
+function oneOf<T extends string>(
+  raw: unknown,
+  key: string,
+  values: readonly T[],
+  problem: (message: string) => void
+): T {
+  if (raw === undefined) return values[0]
+  if (typeof raw === 'string' && (values as readonly string[]).includes(raw)) return raw as T
+  problem(t().load.notOneOf(key, values))
+  return values[0]
+}
+
+/** gallery の aspect。`4/3`・`16:9`・`1.5` のように書く（CSS の aspect-ratio にする） */
+function galleryAspect(raw: unknown, problem: (message: string) => void): string {
+  if (raw === undefined) return '1 / 1'
+  if (typeof raw === 'number' && raw > 0) return String(raw)
+  const m =
+    typeof raw === 'string' ? /^\s*(\d+(?:\.\d+)?)\s*[/:]\s*(\d+(?:\.\d+)?)\s*$/.exec(raw) : null
+  if (m && Number(m[1]) > 0 && Number(m[2]) > 0) return `${m[1]} / ${m[2]}`
+  problem(t().load.badAspect)
+  return '1 / 1'
+}
+
+/** ギャラリーのタイルの幅の既定（px） */
+const GALLERY_SIZE = 160
 
 const select = (control: SelectControl): KindSpec => ({
   keys:
@@ -180,6 +207,34 @@ const KINDS = {
         tooltip: f.common.tooltip,
         ...(width !== undefined ? { width } : {}),
         zoom: zoom !== false
+      }
+    }
+  },
+  gallery: {
+    keys: ['id', 'layout', 'size', 'aspect', 'caption', 'sort', 'files', 'subfolders'],
+    read: (f) => {
+      const size = f.raw.size ?? GALLERY_SIZE
+      if (typeof size !== 'number' || !(size > 0)) f.problem(t().load.badSize)
+      const caption = f.raw.caption ?? true
+      if (typeof caption !== 'boolean') f.problem(t().load.notBoolean('caption'))
+      const subfolders = f.raw.subfolders ?? false
+      if (typeof subfolders !== 'boolean') f.problem(t().load.notBoolean('subfolders'))
+      const files = typeof f.raw.files === 'string' ? [f.raw.files] : f.raw.files
+      const filesOk =
+        files === undefined ||
+        (Array.isArray(files) && files.length > 0 && files.every((p) => typeof p === 'string' && p))
+      if (!filesOk) f.problem(t().load.galleryFiles)
+      return {
+        kind: 'gallery',
+        id: f.common.id,
+        path: f.req('gallery'),
+        layout: oneOf(f.raw.layout, 'layout', GALLERY_LAYOUTS, f.problem),
+        size: typeof size === 'number' && size > 0 ? size : GALLERY_SIZE,
+        aspect: galleryAspect(f.raw.aspect, f.problem),
+        caption: caption !== false,
+        sort: oneOf(f.raw.sort, 'sort', GALLERY_SORTS, f.problem),
+        ...(filesOk && files !== undefined ? { files: files as string[] } : {}),
+        subfolders: subfolders === true
       }
     }
   },

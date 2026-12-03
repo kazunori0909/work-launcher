@@ -74,10 +74,11 @@ function App(): React.JSX.Element {
     [reportError]
   )
   const mdfiles = view?.mdfiles
+  const galleries = view?.galleries
   const openSchemes = view?.project?.openSchemes ?? DEFAULT_OPEN_SCHEMES
   const embed = useMemo<EmbedContextValue>(
-    () => ({ mdfiles: mdfiles ?? {}, onLink, openSchemes }),
-    [mdfiles, onLink, openSchemes]
+    () => ({ mdfiles: mdfiles ?? {}, galleries: galleries ?? {}, onLink, openSchemes }),
+    [mdfiles, galleries, onLink, openSchemes]
   )
 
   if (!view) return <div className="status">{t().ui.loading}</div>

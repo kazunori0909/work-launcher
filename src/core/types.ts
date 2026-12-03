@@ -81,6 +81,25 @@ export type Item =
       width?: string
       zoom: boolean
     }
+  /**
+   * フォルダの画像・動画を並べる。path は未展開（相対は workDir 起点）。
+   * size はタイルの幅（px。justified では行の高さ）、aspect は grid のタイルの比率（CSS の aspect-ratio）
+   */
+  | {
+      kind: 'gallery'
+      id?: string
+      path: string
+      layout: GalleryLayout
+      size: number
+      aspect: string
+      /** タイルの下にファイル名を出す */
+      caption: boolean
+      sort: GallerySort
+      /** 出すファイル名のワイルドカード。省略時は画像と動画 */
+      files?: string[]
+      /** サブフォルダも見て、フォルダごとに見出しで区切る */
+      subfolders: boolean
+    }
   /** アラート（note・tip などの項目）。text は書いたままの文 */
   | { kind: 'alert'; id?: string; level: AlertKind; text: string }
   /** git のリポジトリの表。クローンする先の親フォルダと fetch の間隔は、最上位の scm で決める */
@@ -101,6 +120,43 @@ export type SelectControl = (typeof SELECT_CONTROLS)[number]
 export interface SelectOption {
   label: string
   value: string
+}
+
+export const GALLERY_LAYOUTS = ['grid', 'masonry', 'justified'] as const
+export type GalleryLayout = (typeof GALLERY_LAYOUTS)[number]
+export const GALLERY_SORTS = ['name', 'date'] as const
+export type GallerySort = (typeof GALLERY_SORTS)[number]
+
+/** ギャラリーに並べる1ファイル */
+export interface GalleryFile {
+  /** ギャラリーのフォルダからの相対パス（`/` 区切り） */
+  path: string
+  name: string
+  media: 'image' | 'video' | 'other'
+  /** 更新日時（ミリ秒）。画面のキャッシュを捨てるのに使う */
+  mtime: number
+  /** 画像の幅と高さ（justified のときだけメインが読む。読めなければ無い） */
+  width?: number
+  height?: number
+}
+
+/** ギャラリーの1フォルダ分。dir はギャラリーのフォルダからの相対（空ならそのフォルダ） */
+export interface GallerySection {
+  dir: string
+  files: GalleryFile[]
+}
+
+/** メインが読んだギャラリーの中身 */
+export interface GalleryListing {
+  /** ファイルを配るときの番号（wl-file://gallery/<id>/…） */
+  id: number
+  /** フォルダの絶対パス */
+  dir: string
+  sections: GallerySection[]
+  /** 上限（GALLERY_LIMIT）を超えて、出していないファイルがある */
+  truncated: boolean
+  /** フォルダが無い・読めない */
+  missing: boolean
 }
 
 /** 子の項目を持つ項目 */
@@ -219,6 +275,8 @@ export interface ProjectView {
   remembered?: Record<string, string>
   /** mdfile に書いたパス（未展開）ごとの中身 */
   mdfiles: Record<string, MarkdownFile>
+  /** gallery 項目の中身（鍵は core/gallery.ts の galleryKey） */
+  galleries: Record<string, GalleryListing>
   diagnostics: Diagnostic[]
   /** メインが持つ項目の状態（beforeOpen で JS が変えた分も入る） */
   state?: ItemState

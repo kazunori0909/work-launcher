@@ -60,6 +60,25 @@ export function pathFromFileUrl(url: string): string | undefined {
   return projectPath(url.slice(ROOT.length).split(/[?#]/)[0], '')
 }
 
+const GALLERY_ROOT = `${FILE_SCHEME}://gallery/`
+
+/**
+ * ギャラリーのファイルを画面で読む URL。id はギャラリーの番号、path はそのフォルダからの相対。
+ * 更新日時を付けて、ファイルが変わったら読み直させる
+ */
+export function galleryFileUrl(id: number, path: string, mtime: number): string {
+  return `${GALLERY_ROOT}${id}/${path.split('/').map(encodeURIComponent).join('/')}?v=${Math.round(mtime)}`
+}
+
+/** galleryFileUrl の逆。ギャラリーの URL でなければ undefined */
+export function galleryPathFromUrl(url: string): { id: number; path: string } | undefined {
+  if (!url.startsWith(GALLERY_ROOT)) return undefined
+  const m = /^(\d+)\/(.+)$/.exec(url.slice(GALLERY_ROOT.length).split(/[?#]/)[0])
+  if (!m) return undefined
+  const path = projectPath(m[2], '')
+  return path ? { id: Number(m[1]), path } : undefined
+}
+
 /** ファイルのあるフォルダ（`/` 区切りの相対パス） */
 export function dirOf(path: string): string {
   const i = path.lastIndexOf('/')

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { dirOf, pathFromFileUrl, resolveAsset, resolveLink } from './markdown'
+import {
+  dirOf,
+  galleryFileUrl,
+  galleryPathFromUrl,
+  pathFromFileUrl,
+  resolveAsset,
+  resolveLink
+} from './markdown'
 
 describe('resolveLink', () => {
   it('スキーム付きは外部リンク（開いてよいかはメインが openSchemes で確かめる）', () => {
@@ -64,4 +71,22 @@ describe('resolveAsset', () => {
 it('dirOf', () => {
   expect(dirOf('launcher/notes/a.md')).toBe('launcher/notes')
   expect(dirOf('a.md')).toBe('')
+})
+
+describe('galleryFileUrl', () => {
+  it('番号と相対パスに戻せる。更新日時の ? は落とす', () => {
+    const url = galleryFileUrl(3, 'sub/画面 1.png', 1700000000000.5)
+    expect(url).toBe('wl-file://gallery/3/sub/%E7%94%BB%E9%9D%A2%201.png?v=1700000000001')
+    expect(galleryPathFromUrl(url)).toEqual({ id: 3, path: 'sub/画面 1.png' })
+    expect(galleryPathFromUrl(`${url}#t=0.1`)).toEqual({ id: 3, path: 'sub/画面 1.png' })
+  })
+
+  it('フォルダより上には出ない。ほかの URL は undefined', () => {
+    expect(galleryPathFromUrl('wl-file://gallery/0/../../etc/passwd')).toEqual({
+      id: 0,
+      path: 'etc/passwd'
+    })
+    expect(galleryPathFromUrl('wl-file://project/a.png')).toBeUndefined()
+    expect(galleryPathFromUrl('wl-file://gallery/x/a.png')).toBeUndefined()
+  })
 })

@@ -2,8 +2,9 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { net, protocol } from 'electron'
 import type { Session } from 'electron'
-import { asString } from '../core/ipcArgs'
-import { FILE_SCHEME, pathFromFileUrl, resolveLink } from '../core/markdown'
+import { galleryKey } from '../core/gallery'
+import { asItemPath, asString } from '../core/ipcArgs'
+import { FILE_SCHEME, galleryPathFromUrl, pathFromFileUrl, resolveLink } from '../core/markdown'
 import { assertNever } from '../core/types'
 import type { ProjectView } from '../core/types'
 import { openAbsolute, openExternal } from './open'
@@ -14,23 +15,34 @@ import { t } from '../core/i18n'
 /** app の ready より前に呼ぶ */
 export function registerFileScheme(): void {
   protocol.registerSchemesAsPrivileged([
-    { scheme: FILE_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }
+    // stream は動画を途中から読む（Range）ために要る
+    {
+      scheme: FILE_SCHEME,
+      privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true }
+    }
   ])
 }
 
 /**
- * md・html の画像を画面に渡す。案件フォルダの中のファイルだけを返す
- * （パスは launcherDir からの相対で受け取り、`..` で外に出られないようにしてある）。
+ * md・html の画像と、ギャラリーのファイルを画面に渡す。返すのは案件フォルダの中と、gallery 項目に書いたフォルダの中だけ
+ * （パスはそのフォルダからの相対で受け取り、`..` で外に出られないようにしてある）。
  * ウィンドウごとのセッションに登録する
  */
 export function handleFileScheme(ses: Session, currentView: () => ProjectView | undefined): void {
   ses.protocol.handle(FILE_SCHEME, (request) => {
-    const launcherDir = currentView()?.launcherDir
-    const rel = pathFromFileUrl(request.url)
-    if (!launcherDir || !rel) return new Response(null, { status: 404 })
-    const abs = path.resolve(launcherDir, rel)
-    if (!abs.startsWith(launcherDir + path.sep)) return new Response(null, { status: 403 })
-    return net.fetch(pathToFileURL(abs).toString()).catch(() => new Response(null, { status: 404 }))
+    const view = currentView()
+    const gallery = galleryPathFromUrl(request.url)
+    const root = gallery
+      ? Object.values(view?.galleries ?? {}).find((g) => g.id === gallery.id)?.dir
+      : view?.launcherDir
+    const rel = gallery ? gallery.path : pathFromFileUrl(request.url)
+    if (!root || !rel) return new Response(null, { status: 404 })
+    const abs = path.resolve(root, rel)
+    if (!abs.startsWith(path.join(root, path.sep))) return new Response(null, { status: 403 })
+    // 動画の Range をそのまま渡す
+    return net
+      .fetch(pathToFileURL(abs).toString(), { headers: request.headers })
+      .catch(() => new Response(null, { status: 404 }))
   })
 }
 
@@ -55,5 +67,19 @@ export function registerLinkHandlers(viewOf: ViewOf): void {
       default:
         return assertNever(target)
     }
+  })
+
+  handle('galleryOpen', async (e, pageIdArg, pathArg, fileArg) => {
+    const pageId = asString(pageIdArg)
+    const itemPath = asItemPath(pathArg)
+    const file = asString(fileArg)
+    if (pageId === undefined || itemPath === undefined || file === undefined) {
+      return { error: t().run.itemNotFound }
+    }
+    const dir = viewOf(e.sender)?.galleries[galleryKey(pageId, itemPath)]?.dir
+    if (!dir) return { error: t().run.itemNotFound }
+    const abs = path.resolve(dir, file)
+    if (abs !== dir && !abs.startsWith(path.join(dir, path.sep))) return { error: t().open.badLink }
+    return openAbsolute(abs)
   })
 }
