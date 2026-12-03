@@ -1,10 +1,12 @@
 import { isTheme } from '../../src/core/theme'
 import type { Theme } from '../../src/core/theme'
 
-// ヘッダーの言語・テーマの一覧（<details>）。外を押す・Esc で閉じ、テーマはブラウザに記憶する。
-// 描く前に当てるのは Base.astro の <head> のスクリプト
+// ヘッダーの言語・テーマの一覧（<details>）。外を押す・Esc で閉じ、選んだ言語・テーマはブラウザに記憶する。
+// 描く前に当てる・移すのは Base.astro の <head> のスクリプト
 
 const KEY = 'theme'
+/** 言語メニューで選んだ言語。自動で決めた言語は記憶しない */
+const LANG_KEY = 'lang'
 
 function currentTheme(): Theme {
   const t = document.documentElement.dataset.theme
@@ -49,6 +51,15 @@ export function initMenus(): void {
     b.addEventListener('click', () => {
       if (isTheme(b.dataset.themeChoice)) applyTheme(b.dataset.themeChoice)
       closeAll()
+    })
+  }
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-lang-choice]')) {
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem(LANG_KEY, a.dataset.langChoice ?? '')
+      } catch {
+        // 記憶できないブラウザでは自動で移さないので、リンクのとおり開けばよい
+      }
     })
   }
   markTheme()
