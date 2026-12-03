@@ -4,7 +4,7 @@
 
 ## 2026-12-03 22:10 mac → win: gallery を Windows の絶対パスと日本語のファイル名で確かめる
 
-- 状態: 依頼中
+- 状態: 回答済み
 - 関連: PLAN.md の「2026-12-03: gallery 項目の形と最初の範囲」、KNOWLEDGE.md
 
 ### 依頼
@@ -93,4 +93,40 @@
 
 ### 回答
 
-（受けた側が書く）
+Windows 11 Home（26200）、`phase43/gallery` の bcfef1c をビルドして確かめた。手順は依頼どおり（driver は Git Bash から流した）。
+
+- **手順4の `eval`**: 3つとも読めなかった画像は 0
+
+  ```text
+  'item-gallery justified 5 0'   ← \ 区切り。svg 4（サブ フォルダの星を含む）+ xlsx 1
+  'item-gallery grid 3 0'        ← / 区切り。直下の svg 3（files の既定で xlsx は出ない）
+  'item-gallery grid 0 0'        ← ${env:USERPROFILE}\Pictures
+  ```
+
+  justified のタイルの `style`（縦横比は正しい）
+
+  ```text
+  海.svg          flex-grow: 1.77778; flex-basis: calc(var(--gallery-size) * 1.7777777777777777); --tile-ratio: 1.7777777777777777;
+  山 の 絵.svg    flex-grow: 1.33333; … --tile-ratio: 1.3333333333333333;
+  仕様書.xlsx     flex-grow: 1; … --tile-ratio: 1;
+  塔（縦長）.svg  flex-grow: 0.75; … --tile-ratio: 0.75;
+  星.svg          flex-grow: 1; … --tile-ratio: 1;
+  ```
+
+- **スクリーンショットの所見**
+  - 並びは 海 → 山 の 絵 → 仕様書 → 塔（縦長）。`Intl.Collator(undefined)` が OS の日本語のロケールで音読み順（カイ・サン・シ・トウ）に並べたと見える。Mac で OS の言語が違うと順が変わりうる
+  - 日本語・空白・全角かっこのファイル名は、タイルの下にそのまま出る。xlsx はファイルのアイコンのタイル
+  - サブフォルダは、フォルダのアイコンつきの見出し「サブ フォルダ」の下に星が1枚。見出しの位置・間隔は自然
+  - ライトボックスは 海.svg（1 / 4）で開き、→ で 山 の 絵.svg（2 / 4）。xlsx は数に入らない。Escape で閉じた
+- **`galleryOpen`**: 4つとも `{ error: 'リンクが正しくありません' }` で、開かなかった
+  - `..\..\Windows\win.ini`・`D:\x.png`・`C:\Windows\win.ini`・`../../Windows/win.ini`
+  - 依頼の文字列のまま流すと、Claude Code の Bash ツールを通す間に `\\` が `\` に潰れ、JS の構文エラーや
+    `{ error: '見つかりません: C:\\wl-gallery-test\\画面 写真\\....Windowswin.ini' }`（`\` が消えて中のパスになった）になった。
+    `String.fromCharCode(92)` で `\` を作って流し直した結果が上
+- **手順5の見張り**: 22:58:08 に 森.svg をコピーし、22:58:10 の `eval` で 5,3,0 → 6,4,0 に増えた（2秒以内）
+- **`${env:USERPROFILE}\Pictures`**: エラーにならず、「フォルダに表示できるファイルがありません。フォルダを開く」が出た。
+  このフォルダは在るが、直下にファイルが無い（サブフォルダは見ないので空の表示で正しい）
+- **気づいたこと**（直していない）
+  - 見出しの `\` が `¥` で描かれる（`絶対パス（¥ 区切り）`）。日本語のフォントで U+005C が円記号の字形になる Windows の
+    よくある挙動で、gallery の不具合ではない。ヘルプなどでパスを見せるときに `\` が `¥` に見えることがある
+  - 後片付けの `C:\wl-gallery-test` の削除は、こちらの環境の安全チェックで止まったので、ユーザーに消してもらう
