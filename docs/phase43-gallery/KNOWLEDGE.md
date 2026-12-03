@@ -17,3 +17,11 @@
 
 - `<img>` は EXIF の向きどおりに回して出す（CSS の `image-orientation` の既定が `from-image`）。
   `naturalWidth`・`naturalHeight` も回したあとの値を返す（400×300 に向き 6 を付けた jpeg で 300×400）
+
+## Windows で確かめたこと（Windows 11、HANDOFF の回答）
+
+- `C:\…`・`C:/…` の絶対パス、日本語・空白・全角かっこを含むフォルダ名とファイル名で、表示・拡大表示・justified の縦横比が Mac と同じに動く
+- `galleryOpen` は `..\..\Windows\win.ini`・別のドライブ（`D:\x.png`）・ほかの絶対パスを開かない
+- フォルダへの `fs.watchFile` は Windows でも効き、ファイルを足して2秒以内に並べ直した
+- `Intl.Collator(undefined)` は OS の言語で比べる。日本語の Windows では漢字が読みの順（カイ・サン・シ・トウ）に近く並んだ
+- 日本語のフォントでは `\`（U+005C）が `¥` の字形で描かれる。画面やヘルプでパスを見せると `¥` に見える（不具合ではない）
