@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { Icon } from '../components/Icon'
 import { Section } from './parts'
 import type { SectionProps } from './parts'
 import { getLang } from '../../../core/i18n'
@@ -20,7 +22,10 @@ interface Props extends SectionProps {
   projectTitle: string
 }
 
-/** 左に分類ごとの章の一覧（二階層）、右に選んだ章の本文 */
+/**
+ * 左に分類ごとの章の一覧（二階層）、右に選んだ章の本文。
+ * 分類は1つだけ開く（既定は表示中の章の分類）。窓が低くても一覧がはみ出さないようにするため
+ */
 export function HelpPage({
   selected,
   onSelect,
@@ -36,27 +41,48 @@ export function HelpPage({
   const all = groups.flatMap((g) => g.sections)
   const active = all.find((s) => s.id === selected) ?? all[0]
   const body = sections.find((s) => s.id === active.id)
+  // 分類名を押して開いた分類（'' はすべて閉じた）。章を選ぶと、表示中の章の分類に戻る
+  const [opened, setOpened] = useState<string>()
+  // 案件のヘルプ（分類なし）を出しているときは、最初の分類を開いておく
+  const activeLabel = groups.find((g) => g.sections.includes(active))?.label ?? book[0]?.label
+  const shown = opened ?? activeLabel
 
   return (
     <div className="sidenav">
       <nav className="sidenav-list">
-        {groups.map((g) => (
-          <div key={g.label ?? PROJECT_ID} className="sidenav-group">
-            {g.label && <div className="sidenav-group-label">{g.label}</div>}
-            {g.sections.map(({ id, title }) => (
-              <button
-                key={id}
-                className={id === active.id ? 'active' : undefined}
-                onClick={() => {
-                  onSelect(id)
-                  document.querySelector('.page')?.scrollTo(0, 0)
-                }}
-              >
-                {title}
-              </button>
-            ))}
-          </div>
-        ))}
+        {groups.map((g) => {
+          const open = !g.label || g.label === shown
+          return (
+            <div key={g.label ?? PROJECT_ID} className="sidenav-group">
+              {g.label && (
+                <button
+                  type="button"
+                  className="sidenav-group-label"
+                  aria-expanded={open}
+                  onClick={() => setOpened(open ? '' : g.label)}
+                >
+                  <Icon name={open ? 'chevron-down' : 'chevron-right'} size={14} />
+                  <span>{g.label}</span>
+                </button>
+              )}
+              {open &&
+                g.sections.map(({ id, title }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={id === active.id ? 'active' : undefined}
+                    onClick={() => {
+                      onSelect(id)
+                      setOpened(undefined)
+                      document.querySelector('.page')?.scrollTo(0, 0)
+                    }}
+                  >
+                    {title}
+                  </button>
+                ))}
+            </div>
+          )
+        })}
       </nav>
       <article className="sidenav-body help">
         <Section id={active.id} title={active.title}>

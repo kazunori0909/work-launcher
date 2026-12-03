@@ -27,7 +27,7 @@ export function Variables({ launcherDir, workDir }: SectionProps): React.JSX.Ele
           ],
           [
             '${select:ID}',
-            'select・radio・checkbox で選んでいる値（「ボタン以外の要素」の章）',
+            'select・radio・checkbox で選んでいる値（「選択肢」の章）',
             '押したときに決まる'
           ],
           ['$${launcherDir}', '置き換えずに ${launcherDir} という文字のまま出す', '']

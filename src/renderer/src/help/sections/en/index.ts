@@ -12,6 +12,7 @@ import { Info } from './Info'
 import { Items } from './Items'
 import { LicensesSection } from './LicensesSection'
 import { Look } from './Look'
+import { Media } from './Media'
 import { SetValues } from './SetValues'
 import { Start } from './Start'
 import { Variables } from './Variables'
@@ -32,9 +33,10 @@ export const HELP_EN: readonly HelpGroup[] = [
     label: 'Adding elements',
     sections: [
       { id: 'items', title: 'Adding buttons', Body: Items },
-      { id: 'elements', title: 'Other elements', Body: Elements },
-      { id: 'git', title: 'Git repositories', Body: Git },
+      { id: 'elements', title: 'Choices', Body: Elements },
       { id: 'display', title: 'Layout and decoration', Body: Display },
+      { id: 'media', title: 'Media', Body: Media },
+      { id: 'git', title: 'Git repositories', Body: Git },
       { id: 'functions', title: 'Calling from functions', Body: Functions }
     ]
   },

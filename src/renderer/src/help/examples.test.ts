@@ -1,13 +1,23 @@
 /// <reference types="node" />
 import { describe, expect, it } from 'vitest'
 import { loadItems } from '../../../core/load/testing'
-import { ELEMENT_CHEATS, EXAMPLES, ITEM_CHEATS, LAYOUT_CHEATS } from './examples'
+import { ELEMENT_CHEATS, EXAMPLES, ITEM_CHEATS, LAYOUT_CHEATS, MEDIA_CHEATS } from './examples'
 import type { Cheat, Example } from './examples'
-import { ELEMENT_CHEATS_EN, EXAMPLES_EN, ITEM_CHEATS_EN, LAYOUT_CHEATS_EN } from './examples.en'
+import {
+  ELEMENT_CHEATS_EN,
+  EXAMPLES_EN,
+  ITEM_CHEATS_EN,
+  LAYOUT_CHEATS_EN,
+  MEDIA_CHEATS_EN
+} from './examples.en'
 
 const LANGS: [string, Record<string, Example>, Cheat[]][] = [
-  ['ja', EXAMPLES, [...ITEM_CHEATS, ...ELEMENT_CHEATS, ...LAYOUT_CHEATS]],
-  ['en', EXAMPLES_EN, [...ITEM_CHEATS_EN, ...ELEMENT_CHEATS_EN, ...LAYOUT_CHEATS_EN]]
+  ['ja', EXAMPLES, [...ITEM_CHEATS, ...ELEMENT_CHEATS, ...LAYOUT_CHEATS, ...MEDIA_CHEATS]],
+  [
+    'en',
+    EXAMPLES_EN,
+    [...ITEM_CHEATS_EN, ...ELEMENT_CHEATS_EN, ...LAYOUT_CHEATS_EN, ...MEDIA_CHEATS_EN]
+  ]
 ]
 
 describe.each(LANGS)('ヘルプの書き方の例（%s）', (_, examples, cheats) => {
@@ -30,5 +40,6 @@ describe('英語の早見表', () => {
     expect(names(ITEM_CHEATS_EN)).toEqual(names(ITEM_CHEATS))
     expect(names(ELEMENT_CHEATS_EN)).toEqual(names(ELEMENT_CHEATS))
     expect(names(LAYOUT_CHEATS_EN)).toEqual(names(LAYOUT_CHEATS))
+    expect(names(MEDIA_CHEATS_EN)).toEqual(names(MEDIA_CHEATS))
   })
 })

@@ -1,0 +1,73 @@
+import { CheatSheet, Code, Fold, Table } from '../../parts'
+import type { SectionProps } from '../../parts'
+import { MEDIA_CHEATS_EN } from '../../examples.en'
+
+/** ヘルプの章「メディア」（英語） */
+export function Media({ platform }: SectionProps): React.JSX.Element {
+  return (
+    <>
+      <h3>Cheat sheet</h3>
+      <CheatSheet cheats={MEDIA_CHEATS_EN} platform={platform} />
+
+      <h3>Image (image)</h3>
+      <p>
+        Shows an image. Clicking it shows it large inside the window (close it with the close
+        button, Esc, or by clicking the background).
+      </p>
+      <Code lang="yaml">{`- image: launcher/img/diagram.png
+  width: 50%      # a number means px (width: 300); % is a share of the page width
+  label: Diagram  # text shown if the image cannot be loaded (optional)
+- image: launcher/img/logo.svg
+  width: 96
+  zoom: false     # do not enlarge on click`}</Code>
+      <p>
+        Images line up side by side like other items. Two images with <code>width: 50%</code> fit on
+        one line. Without width, the image is shown at its own size. The same images as in md can be
+        shown: files inside the launcher folder and <code>https</code> URLs.
+      </p>
+
+      <h3>Gallery (gallery)</h3>
+      <p>
+        Give a folder and its images and videos are shown as tiles. Clicking one shows it large
+        inside the window; use ← → to move to the previous or next one. Videos play in place.
+      </p>
+      <Code lang="yaml">{`- gallery: docs/screenshots   # relative to the working folder; absolute paths such as C:\\… also work
+  layout: justified           # layout (see the table below)
+  size: 200                   # tile width in px (default 160); row height for justified
+  aspect: 16/9                # tile ratio for grid (default 1/1)
+  caption: false              # hide file names (default true)
+  sort: date                  # newest first (default name: by name)
+  subfolders: true            # include subfolders, each under its own heading
+  files: ['*.png', '*.pdf']   # files to show (default: images and videos)`}</Code>
+      <Table
+        head={['layout', 'Arrangement']}
+        rows={[
+          ['grid', 'Tiles cropped to the same size (default)'],
+          ['justified', 'Keeps aspect ratio; rows of equal height, read left to right'],
+          ['masonry', 'Keeps aspect ratio; packed into columns, top to bottom']
+        ]}
+      />
+      <Table
+        head={['Type', 'Extensions', 'On click']}
+        rows={[
+          ['Image', 'png, jpg, gif, webp, svg, avif, bmp, ico', 'Shown large'],
+          ['Video', 'mp4, webm, m4v, ogv', 'Shown large and played'],
+          ['Other', 'Those chosen with files', 'Opened in the default app']
+        ]}
+      />
+      <p>
+        Unlike image, the folder may be outside the launcher folder. When files are added to or
+        removed from the folder, the gallery updates. To make a whole page a gallery, put only a
+        gallery on that page.
+      </p>
+      <Fold title="Details">
+        <p>
+          <code>files</code> are wildcards matched against file names: <code>*</code> (any number of
+          characters) and <code>?</code> (one character), ignoring case. Files and folders starting
+          with <code>.</code> are not shown. A gallery shows up to 2000 files. Only videos the app
+          (Chromium) can play are played; for mp4, that means formats such as H.264.
+        </p>
+      </Fold>
+    </>
+  )
+}

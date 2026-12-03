@@ -6,6 +6,8 @@ import type { Item } from '../../../core/types'
 export interface Example {
   yaml: string
   items: Item[]
+  /** 見本で描けない項目（案件のファイルを読む image など）の代わりに、表示の欄へ出す文 */
+  preview?: string
 }
 
 export const EXAMPLES = {
@@ -505,7 +507,7 @@ export const ITEM_CHEATS: Cheat[] = [
   }
 ]
 
-/** 「ボタン以外の要素」の先頭に出す早見表。値は ${select:ID} で使う */
+/** 「選択肢」の先頭に出す早見表。値は ${select:ID} で使う */
 export const ELEMENT_CHEATS: Cheat[] = [
   {
     name: 'select',
@@ -639,5 +641,34 @@ export const LAYOUT_CHEATS: Cheat[] = [
     note: 'HTML の文章',
     yaml: '- html: <b>注意</b>',
     items: [{ kind: 'html', content: '<b>注意</b>' }]
+  }
+]
+
+export const MEDIA_CHEATS: Cheat[] = [
+  {
+    name: 'image',
+    note: '画像を出す',
+    yaml: `- image: launcher/img/構成図.png
+  width: 50%`,
+    items: [{ kind: 'image', path: 'launcher/img/構成図.png', width: '50%', zoom: true }],
+    preview: '画像: launcher/img/構成図.png（ページの幅の半分で出します）'
+  },
+  {
+    name: 'gallery',
+    note: 'フォルダの画像と動画を並べる',
+    yaml: `- gallery: docs/screenshots
+  layout: justified`,
+    items: [
+      {
+        kind: 'gallery',
+        path: 'docs/screenshots',
+        layout: 'justified',
+        size: 160,
+        aspect: '1 / 1',
+        caption: true,
+        sort: 'name',
+        subfolders: false
+      }
+    ]
   }
 ]
