@@ -19,7 +19,7 @@ export function mediaOf(name: string): GalleryFile['media'] {
 export function matchGlob(pattern: string, name: string): boolean {
   const re = pattern
     .split('')
-    .map((c) => (c === '*' ? '.*' : c === '?' ? '.' : c.replace(/[.+^${}()|[\]\\]/, '\\$&')))
+    .map((c) => (c === '*' ? '.*' : c === '?' ? '.' : c.replace(/[.+^${}()|[\]\\]/g, '\\$&')))
     .join('')
   return new RegExp(`^${re}$`, 'i').test(name)
 }
