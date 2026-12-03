@@ -49,6 +49,20 @@ const pageTitle = title ? `${title} | WorkLauncher` : 'WorkLauncher'
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
       } catch {}
     </script>
+    <!-- 言語を決めて、URL の言語と違えば描く前に移す（→ menus.ts の LANG_KEY）。
+         記憶できないブラウザでは移さない（選んでも戻されるため）。クローラーも移さない -->
+    <script is:inline define:vars={{ lang, urls: { ja: href('ja', path), en: href('en', path) } }}>
+      try {
+        if (!/bot|crawl|spider|slurp/i.test(navigator.userAgent)) {
+          let want = localStorage.getItem('lang')
+          if (!(want in urls)) {
+            const primary = (navigator.languages && navigator.languages[0]) || navigator.language || ''
+            want = primary.toLowerCase().startsWith('ja') ? 'ja' : 'en'
+          }
+          if (want !== lang) location.replace(urls[want] + location.search + location.hash)
+        }
+      } catch {}
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -75,7 +89,7 @@ const pageTitle = title ? `${title} | WorkLauncher` : 'WorkLauncher'
             <div class="s-menu-list">
               {
                 LANGS.map((l) => (
-                  <a href={href(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+                  <a href={href(l, path)} hreflang={l} lang={l} data-lang-choice={l} aria-current={l === lang ? 'true' : undefined}>
                     <Check size={14} aria-hidden="true" className="s-menu-check" />
                     {LANG_NAMES[l]}
                   </a>
