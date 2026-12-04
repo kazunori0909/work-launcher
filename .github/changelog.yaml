@@ -6,7 +6,11 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
-- version: unreleased
+- version: 0.8.0
+  date: 2026-12-04
+  summary:
+    ja: Info ページから、新しいバージョンを確かめてアップデートできるようにしました。
+    en: You can now check for and install a new version from the Info page.
   added:
     - ja: Info ページの右上で、新しいバージョンを確かめられるようにしました。押したときだけ GitHub に問い合わせ、自動では確かめません。新しいバージョンがあれば、Windows のインストール版はインストーラーを、Mac は dmg をダウンロードし、確認のあとで WorkLauncher を終了して開きます。ポータブル版は Release のページを開きます。
       en: You can now check for a new version at the top right of the Info page. It asks GitHub only when you click, never automatically. If there is one, the Windows installer version downloads the installer and the Mac version downloads the dmg, then after you confirm, quits WorkLauncher and opens it. The portable version opens the Release page.
