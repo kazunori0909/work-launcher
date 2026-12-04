@@ -70,6 +70,14 @@ export function Callout({
 }
 
 /**
+ * 文ごとに行を変える段落。2文目が行末から始まって読みにくい短い段落にだけ使う
+ * （本文は普通に折る。→ docs/writing.md「画面での改行」）
+ */
+export function Sentences({ children }: { children: ReactNode }): React.JSX.Element {
+  return <p>{bySentence(children)}</p>
+}
+
+/**
  * 日本語の文ごとに .help-sentence で包み、入りきらない文を次の行から始める（→ docs/writing.md「画面での改行」）。
  * 「。」が無い文（英語など）はそのまま返す
  */

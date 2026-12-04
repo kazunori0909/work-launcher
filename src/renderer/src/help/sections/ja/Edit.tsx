@@ -1,5 +1,5 @@
 import { t } from '../../../../../core/i18n'
-import { Callout, Code, OnlyApp, Table } from '../../parts'
+import { Callout, Code, OnlyApp, Sentences, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 
 /** ヘルプの章「設定ファイルの編集」 */
@@ -30,11 +30,11 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
       </p>
 
       <h3>自分だけの設定</h3>
-      <p>
+      <Sentences>
         自分の PC だけで使いたいボタンは <code>launcher/config.local.yaml</code>{' '}
         に書きます。書き方は <code>config.yaml</code>{' '}
         と同じで、アプリは共通の設定にこのファイルを重ねて読みます。
-      </p>
+      </Sentences>
       <Callout kind="warning">
         <code>config.local.yaml</code> は <code>.gitignore</code>{' '}
         に入れてください。入れ忘れてコミットすると、ほかの人の画面にも出ます。
@@ -69,16 +69,19 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
       </p>
       <p>
         ページが増えて <code>config.yaml</code> が長くなったら、<code>include</code>{' '}
-        で別のファイルに分けられます。1つのファイルには1ページ分を書きます。
+        で別のファイルに分けられます。
       </p>
-      <Code lang="yaml">{`pages:
+      <Code lang="yaml">{`# launcher/config.yaml
+pages:
   - id: top
     title: メイン
     icon: house
     items: [...]
-  - include: launcher/pages/tools.yaml
-
-# launcher/pages/tools.yaml
+  - include: launcher/pages/tools.yaml`}</Code>
+      <p>
+        分けたファイルには1ページ分を書きます。<code>pages</code> の中の1ページと同じ書き方です。
+      </p>
+      <Code lang="yaml">{`# launcher/pages/tools.yaml
 id: tools
 title: ツール
 cwd: tools        # このページのコマンドを動かすフォルダ
@@ -110,10 +113,10 @@ items: [...]`}</Code>
       </p>
 
       <h3>作業フォルダを変える（cwd）</h3>
-      <p>
+      <Sentences>
         <code>config.yaml</code> の最上位に <code>cwd</code> を書くと、作業フォルダ（
         <code>{'${workDir}'}</code>）が変わります。ランチャーを案件の外に置くときに使います。
-      </p>
+      </Sentences>
       <Code>{`root/
   work-launcher/          ← \${launcherDir}（ランチャーのフォルダ）
     work.launcher
