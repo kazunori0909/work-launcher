@@ -30,6 +30,10 @@
 - Cursor のバンドル ID は会社名の入らない形（`com.todesktop.…`）。Spotlight で探すときは実物の Info.plist で確かめる（由来: [Phase 33](archive/phase33-editor-ai-tools/KNOWLEDGE.md)）
 - Homebrew の `gemini-cli` は Homebrew の node に依存し、入れると node が上がる（消しても戻らない）（由来: [Phase 33](archive/phase33-editor-ai-tools/KNOWLEDGE.md)）
 - VS Code の `code` は、コマンドパレットから入れるまで PATH に無い（Windows はインストーラーが既定で足す）（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
+- `net.fetch` で落としたファイルには `com.apple.quarantine` が付かない。`shell.openPath` で開いた dmg は Gatekeeper の確認なしにマウントされる（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
+- 動いているアプリは、Finder のドラッグで置き換えられない（「起動中」で断られる）。ウィンドウを全部閉じてもアプリは終わらないので、⌘Q で終える（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
+- ad-hoc 署名のアプリを置き換えて起動すると、「work-launcher Safe Storage」のキーチェーンの確認が出ることがある。
+  Chromium の Cookie の暗号化の鍵は、作ったアプリの署名でしか読めず、ad-hoc 署名はビルドごとに変わるため（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
 
 ## Windows
 
@@ -48,9 +52,13 @@
 - `start` の引数を Node に引用符でくくらせると、`""` が `"\"\""` になり、タイトルが `\\` になる。`windowsVerbatimArguments: true` にして自分でくくる。
   タイトルを空（`""`）にすると、開いた cmd が「メモリ リソースが足りません」と出すので、名前を入れる（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
 - cmd の「コマンドが見つからない」エラーは2行に分かれる。最後の1行だけでは何が無いのかわからない（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
+- `net.fetch` で落としたファイルには Mark of the Web（`Zone.Identifier`）が付かない。署名の無い setup.exe でも SmartScreen の警告なしで起動する（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
+- `shell.openPath(<setup.exe>)` のすぐあとに `app.quit()` しても、NSIS のインストーラーとはぶつからない（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
 - 日本語のフォントでは `\`（U+005C）が `¥` の字形で描かれる。画面やヘルプでパスを見せると `¥` に見える（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
 
 ## electron-builder と配布
+
+- GitHub の `releases/latest` の配布物には `digest`（`sha256:<16進>`）が付く。下書き・プレリリースは `releases/latest` に出ない（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
 
 ## GitHub Actions
 

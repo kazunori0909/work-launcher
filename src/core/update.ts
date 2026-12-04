@@ -1,5 +1,5 @@
 // アプリのアップデート。GitHub の releases/latest の応答から、新しいバージョンと落とす配布物を選ぶ。
-// 画面とメインの両方から使うため、型と純粋な関数だけを置く（→ docs/phase44-app-update/PLAN.md）
+// 画面とメインの両方から使うため、型と純粋な関数だけを置く（→ docs/design.md「配布とリリース」）
 
 /** 最新のリリースを読む API（下書き・プレリリースは返らない） */
 export const LATEST_RELEASE_API =

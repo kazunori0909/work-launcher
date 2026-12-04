@@ -23,7 +23,7 @@ import { handle, send } from './ipc'
 import { isPortable } from './project'
 
 // アプリのアップデート。新しいバージョンを知らせ、インストーラー・dmg を落として開く
-// （決め方は docs/phase44-app-update/PLAN.md）
+// （決め方は docs/design.md「配布とリリース」）
 
 function target(): UpdateTarget {
   return {
