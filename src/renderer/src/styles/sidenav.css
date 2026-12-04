@@ -39,6 +39,41 @@
   font-weight: 600;
 }
 
+/* 開閉は高さを 0fr ⇄ 1fr で動かす（HelpPage.tsx は閉じた分類の章も描いておく） */
+.sidenav-sections {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s ease;
+}
+
+.sidenav-group.open > .sidenav-sections {
+  grid-template-rows: 1fr;
+}
+
+.sidenav-sections > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidenav-group-label > .icon {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.sidenav-group.open > .sidenav-group-label > .icon {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidenav-sections,
+  .sidenav-group-label > .icon {
+    transition: none;
+  }
+}
+
 .sidenav-list button {
   margin-left: 8px;
   padding: 4px 10px;
