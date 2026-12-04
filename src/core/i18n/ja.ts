@@ -286,11 +286,16 @@ export const ja = {
     available: (version: string) => `${version} があります`,
     download: 'ダウンロード',
     downloading: (percent: string) => `ダウンロード中 ${percent}`,
-    installNote: 'インストーラーを起動して、WorkLauncher を終了します',
+    installNote:
+      'ダウンロードしたあと、WorkLauncher を終了してインストーラーを起動するか確かめます',
     openNote:
-      '開いたウィンドウで、WorkLauncher を「アプリケーション」フォルダへドラッグして入れ替えてください',
+      'ダウンロードしたあと、WorkLauncher を終了して dmg を開くか確かめます。開いたウィンドウで、WorkLauncher を「アプリケーション」フォルダへドラッグして置き換えてください',
     pageNote: 'Release のページを開きます。ポータブル版は、新しい exe に置き換えて使います',
     releaseNotes: '変更内容を見る',
+    confirmInstall:
+      'ダウンロードしました。\nWorkLauncher を終了して、インストーラーを起動しますか？\n\nキャンセルすると、ダウンロードしたファイルのフォルダを開きます。',
+    confirmOpen:
+      'ダウンロードしました。\nWorkLauncher を終了して、dmg を開きますか？\n\nキャンセルすると、ダウンロードしたファイルのフォルダを開きます。',
     badResponse: 'GitHub の応答を読めません',
     digestMismatch: 'ダウンロードしたファイルが壊れています。もう一度試してください'
   },

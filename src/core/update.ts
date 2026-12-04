@@ -87,7 +87,7 @@ export interface UpdateTarget {
 export type UpdateAction =
   /** インストーラーを落として起動し、アプリを終える */
   | 'install'
-  /** dmg を落として開く（入れ替えは利用者） */
+  /** dmg を落として開き、アプリを終える（置き換えは利用者がドラッグで） */
   | 'open'
   /** Release のページを開くだけ */
   | 'page'

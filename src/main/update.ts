@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { createWriteStream } from 'node:fs'
+import { createWriteStream, existsSync } from 'node:fs'
 import { mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { app, BrowserWindow, net, shell } from 'electron'
@@ -115,8 +115,11 @@ async function download(
   return `sha256:${hash.digest('hex')}`
 }
 
-/** 新しいバージョンを入れる（配布物ごとの動きは core/update.ts の updateAction） */
-async function install(): Promise<{ error?: string }> {
+/** 落として digest と照らした配布物（開くのは、画面で終了を確かめてから） */
+let downloaded: string | undefined
+
+/** 新しいバージョンを落として照らす（配布物ごとの動きは core/update.ts の updateAction） */
+async function downloadUpdate(): Promise<{ error?: string; ready?: boolean }> {
   if (state.status !== 'available' || !latest) return {}
   const available = state
   const asset = pickAsset(latest.assets, target())
@@ -127,6 +130,8 @@ async function install(): Promise<{ error?: string }> {
   }
   const dir = path.join(app.getPath('temp'), 'WorkLauncher-update')
   const dest = path.join(dir, path.basename(asset.name))
+  // 前にキャンセルした分が残っていれば、落とし直さない
+  if (downloaded === dest && existsSync(dest)) return { ready: true }
   setState({ ...available, status: 'downloading', received: 0 })
   try {
     // 前に落とした配布物は消す（入れ替えたあとは要らない。マウント中の dmg などは消せなくても続ける）
@@ -139,22 +144,35 @@ async function install(): Promise<{ error?: string }> {
       await rm(dest, { force: true })
       throw new Error(t().update.digestMismatch)
     }
-    // インストーラーは ShellExecute で起動する（管理者の確認が要る場合も OS が出す）。dmg はマウントして Finder で開く
-    const failed = await shell.openPath(dest)
-    if (failed) throw new Error(failed)
-    setState(available)
-    if (updateAction(target()) === 'install') app.quit()
-    return {}
+    downloaded = dest
+    return { ready: true }
   } catch (e) {
-    setState(available)
     return { error: (e as Error).message }
+  } finally {
+    setState(available)
   }
+}
+
+/** 落とした配布物を開いてアプリを終える。open が false なら終えずに、ファイルをフォルダで見せて利用者に任せる */
+async function applyUpdate(open: boolean): Promise<{ error?: string }> {
+  if (!downloaded) return {}
+  if (!open) {
+    shell.showItemInFolder(downloaded)
+    return {}
+  }
+  // インストーラーは ShellExecute で起動する（管理者の確認が要る場合も OS が出す）。dmg はマウントして Finder で開く
+  const failed = await shell.openPath(downloaded)
+  if (failed) return { error: failed }
+  // 動いたままだと、インストーラーも dmg からの置き換えも「起動中」で断られるので終える
+  app.quit()
+  return {}
 }
 
 export function registerUpdateHandlers(): void {
   handle('getUpdate', () => view())
   handle('checkUpdate', () => check())
-  handle('installUpdate', () => install())
+  handle('downloadUpdate', () => downloadUpdate())
+  handle('applyUpdate', (_, open) => applyUpdate(open === true))
   handle('openUpdatePage', async () => {
     await shell.openExternal(latest?.page ?? LATEST_RELEASE_PAGE)
   })

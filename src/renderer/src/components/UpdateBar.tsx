@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { UpdateView } from '../../../core/update'
 import { Icon } from './Icon'
 import { t } from '../../../core/i18n'
+import { askConfirm } from '../lib/confirm'
 
 /** Info の操作の行の右に出すアップデートの欄。いまのバージョン・確かめた結果・ボタンを1行に収める */
 export function UpdateBar({ view }: { view: UpdateView }): React.JSX.Element {
@@ -10,10 +11,17 @@ export function UpdateBar({ view }: { view: UpdateView }): React.JSX.Element {
   const downloading = state.status === 'downloading'
   const available = state.status === 'available' || downloading
 
+  // 落として照らしたら、終了してよいか確かめる。キャンセルなら終えずに、落としたファイルをフォルダで見せる
   const install = async (): Promise<void> => {
     setError(undefined)
-    const r = await window.launcher.installUpdate()
-    if (r.error) setError(r.error)
+    const r = await window.launcher.downloadUpdate()
+    if (r.error) return setError(r.error)
+    if (!r.ready) return
+    const ok = await askConfirm(
+      action === 'install' ? t().update.confirmInstall : t().update.confirmOpen
+    )
+    const applied = await window.launcher.applyUpdate(ok)
+    if (applied.error) setError(applied.error)
   }
 
   const status = (): string | undefined => {

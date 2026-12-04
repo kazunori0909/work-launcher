@@ -130,8 +130,13 @@ export interface InvokeApi {
   getUpdate(): Promise<UpdateView>
   /** 新しいバージョンを確かめる。結果は onUpdateChanged で届く */
   checkUpdate(): Promise<void>
-  /** 新しいバージョンを落として開く（Windows のインストール版はインストーラーを起動してアプリを終える） */
-  installUpdate(): Promise<ActionResult>
+  /**
+   * 新しいバージョンを落として digest と照らす。ready なら、画面で終了してよいか確かめてから applyUpdate を呼ぶ。
+   * 落とす配布物が無い（ポータブル版など）ときは Release のページを開いて終える
+   */
+  downloadUpdate(): Promise<ActionResult & { ready?: boolean }>
+  /** 落とした配布物を開いてアプリを終える（open が false なら、終えずにファイルをフォルダで見せる） */
+  applyUpdate(open: boolean): Promise<ActionResult>
   /** Release のページを既定のブラウザで開く */
   openUpdatePage(): Promise<void>
 }
@@ -162,7 +167,8 @@ export const INVOKE_CHANNELS = {
   galleryOpen: 'gallery:open',
   getUpdate: 'update:get',
   checkUpdate: 'update:check',
-  installUpdate: 'update:install',
+  downloadUpdate: 'update:download',
+  applyUpdate: 'update:apply',
   openUpdatePage: 'update:openPage'
 } as const satisfies Record<keyof InvokeApi, string>
 

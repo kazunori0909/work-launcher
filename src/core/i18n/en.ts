@@ -280,11 +280,15 @@ export const en: Messages = {
     available: (version: string) => `${version} available`,
     download: 'Download',
     downloading: (percent: string) => `Downloading ${percent}`,
-    installNote: 'Starts the installer and quits WorkLauncher',
+    installNote: 'After downloading, asks whether to quit WorkLauncher and start the installer',
     openNote:
-      'In the window that opens, drag WorkLauncher to the Applications folder to replace it',
+      'After downloading, asks whether to quit WorkLauncher and open the dmg. In the window that opens, drag WorkLauncher to the Applications folder to replace it',
     pageNote: 'Opens the Release page. For the portable version, replace the exe with the new one',
     releaseNotes: 'See what changed',
+    confirmInstall:
+      'Download complete.\nQuit WorkLauncher and start the installer?\n\nIf you cancel, the folder with the downloaded file opens.',
+    confirmOpen:
+      'Download complete.\nQuit WorkLauncher and open the dmg?\n\nIf you cancel, the folder with the downloaded file opens.',
     badResponse: 'Could not read the response from GitHub',
     digestMismatch: 'The downloaded file is corrupted. Please try again'
   },
