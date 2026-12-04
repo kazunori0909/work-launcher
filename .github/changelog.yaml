@@ -12,6 +12,11 @@
       en: You can now check for a new version at the top right of the Info page. It asks GitHub only when you click, never automatically. If there is one, the Windows installer version downloads the installer and the Mac version downloads the dmg, then after you confirm, quits WorkLauncher and opens it. The portable version opens the Release page.
     - ja: ヘルプの「まず読む」に、「アップデート」「ネットワーク」「セキュリティと個人情報」の章を足しました。
       en: Added the Updates, Network, and Security and privacy chapters to "Start here" in the help.
+  changed:
+    - ja: ヘルプの「エラーが出たとき」を、エラーの出る場所ごとの表と見本で組み直しました。
+      en: Reorganized "When errors appear" in the help into a table of where errors appear, with examples for each.
+    - ja: ヘルプの左の一覧で、分類を開け閉めするときに動くようにしました。
+      en: Categories in the chapter list on the left of the help now animate when they open and close.
 
 - version: 0.7.0
   date: 2026-12-04
