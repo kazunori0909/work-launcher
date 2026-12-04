@@ -272,6 +272,23 @@ export const en: Messages = {
     registryHint: ['List value paths in', 'to show them']
   },
 
+  update: {
+    check: 'Check for updates',
+    checking: 'Checking…',
+    latest: 'Up to date',
+    failed: 'Check failed',
+    available: (version: string) => `${version} available`,
+    download: 'Download',
+    downloading: (percent: string) => `Downloading ${percent}`,
+    installNote: 'Starts the installer and quits WorkLauncher',
+    openNote:
+      'In the window that opens, drag WorkLauncher to the Applications folder to replace it',
+    pageNote: 'Opens the Release page. For the portable version, replace the exe with the new one',
+    releaseNotes: 'See what changed',
+    badResponse: 'Could not read the response from GitHub',
+    digestMismatch: 'The downloaded file is corrupted. Please try again'
+  },
+
   alert: {
     note: 'Note',
     tip: 'Tip',

@@ -11,10 +11,12 @@ import {
 import type { InfoSection, InfoSectionKey, SystemInfo } from '../../../core/info'
 import { EmbedContext } from './embedContext'
 import { Icon } from './Icon'
+import { UpdateBar } from './UpdateBar'
+import type { UpdateView } from '../../../core/update'
 import { t } from '../../../core/i18n'
 
-/** PC の情報。タブを開いたときと「更新」で取り直す */
-export function InfoPage(): React.JSX.Element {
+/** PC の情報。タブを開いたときと「更新」で取り直す。上にアプリのアップデートの枠を出す */
+export function InfoPage({ update }: { update?: UpdateView }): React.JSX.Element {
   const [info, setInfo] = useState<SystemInfo>()
   const [loading, setLoading] = useState(true)
   const [copied, setCopied] = useState(false)
@@ -56,6 +58,7 @@ export function InfoPage(): React.JSX.Element {
           <Icon name={copied ? 'check' : 'copy'} />
           {copied ? t().info.copied : t().info.copyText}
         </button>
+        {update && <UpdateBar view={update} />}
       </div>
       {info && <InfoView info={info} />}
     </div>

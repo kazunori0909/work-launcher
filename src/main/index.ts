@@ -20,6 +20,7 @@ import {
 } from './windows'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { initLang } from './lang'
+import { registerUpdateHandlers } from './update'
 
 // Windows のインストール版は1つのプロセスにまとめ、2つめの起動は案件を渡して終える。
 // ポータブル版・開発中はまとめない（→ docs/archive/phase8-release-build/PLAN.md）
@@ -70,6 +71,7 @@ app.whenReady().then(() => {
   registerInfoHandlers(viewOf)
   registerSelectionHandlers(sessionOf)
   registerLicenseHandlers()
+  registerUpdateHandlers()
 
   // 案件を指定しなければ、開発中は同梱のサンプル、配布版はアプリと同じフォルダの案件を開く。
   // どれも無ければ開始画面

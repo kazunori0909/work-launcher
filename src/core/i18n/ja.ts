@@ -277,6 +277,24 @@ export const ja = {
     registryHint: ['設定の', 'に値のパスを並べると表示します']
   },
 
+  /** アプリのアップデート（Info の枠） */
+  update: {
+    check: 'アップデートを確かめる',
+    checking: '確かめています…',
+    latest: '最新です',
+    failed: '確かめられませんでした',
+    available: (version: string) => `${version} があります`,
+    download: 'ダウンロード',
+    downloading: (percent: string) => `ダウンロード中 ${percent}`,
+    installNote: 'インストーラーを起動して、WorkLauncher を終了します',
+    openNote:
+      '開いたウィンドウで、WorkLauncher を「アプリケーション」フォルダへドラッグして入れ替えてください',
+    pageNote: 'Release のページを開きます。ポータブル版は、新しい exe に置き換えて使います',
+    releaseNotes: '変更内容を見る',
+    badResponse: 'GitHub の応答を読めません',
+    digestMismatch: 'ダウンロードしたファイルが壊れています。もう一度試してください'
+  },
+
   /** アラートの見出し（docs.github.com の日本語版の呼び方） */
   alert: { note: 'メモ', tip: 'ヒント', important: '重要', warning: '警告', caution: '注意' },
   ui: {

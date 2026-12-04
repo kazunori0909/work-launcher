@@ -25,6 +25,7 @@ import { useConsole } from './hooks/useConsole'
 import { useClosing, useProjectView, useWindowTitle } from './hooks/useProjectView'
 import { useSelections } from './hooks/useSelections'
 import { useTheme } from './hooks/useTheme'
+import { useUpdate } from './hooks/useUpdate'
 import { findIcon } from './lib/icons'
 import { t } from '../../core/i18n'
 
@@ -54,6 +55,7 @@ function App(): React.JSX.Element {
   const selections = useSelections(view, reportError)
   const disabled = view?.state?.disabled ?? NO_DISABLED
   const [theme, setTheme] = useTheme(view)
+  const update = useUpdate()
 
   const onLink = useCallback(
     async (href: string, baseDir: string) => {
@@ -185,7 +187,7 @@ function App(): React.JSX.Element {
               />
             ) : (
               <>
-                {infoOpen && <InfoPage key={view.lang} />}
+                {infoOpen && <InfoPage key={view.lang} update={update} />}
                 {current ? (
                   <DisabledContext.Provider value={disabled}>
                     <PageContext.Provider
