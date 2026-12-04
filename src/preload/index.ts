@@ -23,7 +23,8 @@ const events: EventApi = {
   onRunEvent: subscribe(EVENT_CHANNELS.onRunEvent),
   onProjectChanged: subscribe(EVENT_CHANNELS.onProjectChanged),
   onClosing: subscribe(EVENT_CHANNELS.onClosing),
-  onStateChanged: subscribe(EVENT_CHANNELS.onStateChanged)
+  onStateChanged: subscribe(EVENT_CHANNELS.onStateChanged),
+  onUpdateChanged: subscribe(EVENT_CHANNELS.onUpdateChanged)
 }
 
 const api: LauncherApi = { ...invoke, ...events }

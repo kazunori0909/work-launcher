@@ -5,6 +5,7 @@ import type { SystemInfo } from './info'
 import type { ExecKind, ItemState, ProjectView, ThirdPartyLicense } from './types'
 import type { Lang } from './i18n'
 import type { Theme } from './theme'
+import type { UpdateView } from './update'
 
 export type RunEvent =
   /** function（scripts.js）からの知らせ。error のときだけコンソールを開く */
@@ -125,6 +126,19 @@ export interface InvokeApi {
   galleryOpen(pageId: string, path: number[], file: string): Promise<ActionResult>
   /** 開いている案件のテーマを記憶する（画面にはその画面が当てる）。案件を開いていなければ何もしない */
   setTheme(theme: Theme): Promise<void>
+  /** アプリのアップデートの状態（いまのバージョン・確かめた結果） */
+  getUpdate(): Promise<UpdateView>
+  /** 新しいバージョンを確かめる。結果は onUpdateChanged で届く */
+  checkUpdate(): Promise<void>
+  /**
+   * 新しいバージョンを落として digest と照らす。ready なら、画面で終了してよいか確かめてから applyUpdate を呼ぶ。
+   * 落とす配布物が無い（ポータブル版など）ときは Release のページを開いて終える
+   */
+  downloadUpdate(): Promise<ActionResult & { ready?: boolean }>
+  /** 落とした配布物を開いてアプリを終える（open が false なら、終えずにファイルをフォルダで見せる） */
+  applyUpdate(open: boolean): Promise<ActionResult>
+  /** Release のページを既定のブラウザで開く */
+  openUpdatePage(): Promise<void>
 }
 
 export const INVOKE_CHANNELS = {
@@ -150,7 +164,12 @@ export const INVOKE_CHANNELS = {
   gitLog: 'git:log',
   gitOpen: 'git:open',
   gitTool: 'git:tool',
-  galleryOpen: 'gallery:open'
+  galleryOpen: 'gallery:open',
+  getUpdate: 'update:get',
+  checkUpdate: 'update:check',
+  downloadUpdate: 'update:download',
+  applyUpdate: 'update:apply',
+  openUpdatePage: 'update:openPage'
 } as const satisfies Record<keyof InvokeApi, string>
 
 /** メインから画面への知らせ（チャンネル → 中身） */
@@ -162,6 +181,8 @@ export interface EventPayloads {
   'project:closing': undefined
   /** JS（ctx.set・ctx.enable・ctx.disable）が項目の状態を変えた */
   'project:state': ItemState
+  /** アップデートの状態が変わった（すべてのウィンドウに送る） */
+  'update:changed': UpdateView
 }
 
 /** 知らせを受ける関数。戻り値を呼ぶと購読をやめる */
@@ -170,13 +191,15 @@ export interface EventApi {
   onProjectChanged(listener: (view: ProjectView) => void): () => void
   onClosing(listener: () => void): () => void
   onStateChanged(listener: (state: ItemState) => void): () => void
+  onUpdateChanged(listener: (view: UpdateView) => void): () => void
 }
 
 export const EVENT_CHANNELS = {
   onRunEvent: 'run:event',
   onProjectChanged: 'project:changed',
   onClosing: 'project:closing',
-  onStateChanged: 'project:state'
+  onStateChanged: 'project:state',
+  onUpdateChanged: 'update:changed'
 } as const satisfies Record<keyof EventApi, keyof EventPayloads>
 
 export type LauncherApi = InvokeApi & EventApi

@@ -169,3 +169,50 @@
 .usage > span.high {
   background: var(--error);
 }
+
+/* アップデートの枠。新しいバージョンがあるときは色で目立たせる */
+.update-bar {
+  display: flex;
+  font-size: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-left: auto;
+}
+
+.update-app {
+  color: var(--muted);
+}
+
+.update-status {
+  color: var(--muted);
+}
+
+.update-status.available {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-status.available:hover {
+  text-decoration: underline;
+}
+
+.update-status.error {
+  color: var(--error);
+}
+
+/* 案件のボタンより控えめにする（同じ大きさだと目立ちすぎる） */
+.update-bar .item {
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.update-bar .item.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}

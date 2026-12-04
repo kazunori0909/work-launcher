@@ -13,8 +13,11 @@ import { Items } from './Items'
 import { LicensesSection } from './LicensesSection'
 import { Look } from './Look'
 import { Media } from './Media'
+import { Network } from './Network'
+import { Security } from './Security'
 import { SetValues } from './SetValues'
 import { Start } from './Start'
+import { Update } from './Update'
 import { Variables } from './Variables'
 
 /** 英語のヘルプの章の一覧（ID と並びは ja/index.ts に合わせる） */
@@ -26,6 +29,9 @@ export const HELP_EN: readonly HelpGroup[] = [
       { id: 'variables', title: 'Variables', Body: Variables },
       { id: 'edit', title: 'Editing the settings', Body: Edit },
       { id: 'errors', title: 'When errors appear', Body: Errors },
+      { id: 'update', title: 'Updates', Body: Update },
+      { id: 'network', title: 'Network', Body: Network },
+      { id: 'security', title: 'Security and privacy', Body: Security },
       { id: 'licenses', title: 'Licenses', Body: LicensesSection }
     ]
   },
