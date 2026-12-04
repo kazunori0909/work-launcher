@@ -1,20 +1,73 @@
+import { t } from '../../../../../core/i18n'
+import { Callout, Code, SampleView, Table } from '../../parts'
+import type { SectionProps } from '../../parts'
+import type { Example } from '../../examples'
+
+/** 項目のエラーの見本。赤い枠の文言はアプリと同じものを出す */
+const itemError = (): Example => ({
+  yaml: `- open: docs/manual.pdf
+  label: マニュアル
+  icon: book-open
+- bat: test.bat
+  open: docs/test.md     # 種類キーが2つある
+  label: テスト`,
+  items: [
+    { kind: 'open', path: 'docs/manual.pdf', label: 'マニュアル', icon: 'book-open' },
+    { kind: 'error', message: `テスト: ${t().load.manyTypeKeys(['open', 'bat'])}` }
+  ]
+})
+
 /** ヘルプの章「エラーが出たとき」 */
-export function Errors(): React.JSX.Element {
+export function Errors({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <p>書き間違いの種類によって、エラーの出る場所が変わります。</p>
       <p>
-        YAML
-        として読めないときは、ページの代わりにエラー画面が出ます。ファイル名と行番号が出るので、まずその行を見てください。字下げのずれや、コロンの後の空白の書き忘れがよくある原因です。
+        間違いの大きさによって、エラーの出る場所が変わります。まず、どこに出たかを見てください。
       </p>
+      <Table
+        plain
+        head={['出る場所', 'よくある原因', '画面']}
+        rows={[
+          ['「設定を読み込めませんでした」', 'YAML の書き方', '使えない'],
+          ['項目の位置の赤い枠', 'その項目の書き間違い', 'ほかの項目は使える'],
+          ['上部の「設定の問題」', '知らないキー・無いアイコン名', 'そのまま使える'],
+          ['コンソール', 'コマンドの失敗・開けないファイル', 'そのまま使える']
+        ]}
+      />
+
+      <h3>設定を読み込めないとき</h3>
       <p>
-        項目1つだけの間違いなら、その位置に赤いエラーが出ます。たとえば種類のキー（
-        <code>bat</code> や <code>open</code>
-        ）が無い、2つ書いてある、といったときです。ほかの項目はふだんどおり使えます。
+        ファイル名と行番号が出ます。その行と、1つ上の行を見てください。よくある原因は次の2つです。
       </p>
+      <Code lang="yaml">{`title:メイン            # ✗ コロンの後に空白が無い
+title: メイン           # ○
+
+- bat: build.bat
+   label: ビルド        # ✗ 字下げが上の行とずれている
+- bat: build.bat
+  label: ビルド         # ○`}</Code>
+
+      <h3>項目の位置に赤い枠が出たとき</h3>
       <p>
-        知らないキーや、無いアイコン名を書いたときは、画面上部の「設定の問題」に警告が出ます。画面はそのまま使えるので、綴りを確かめて直してください。
+        使えないのはその項目だけで、ほかの項目はふだんどおり使えます。よくあるのは、種類キー（
+        <code>bat</code>・<code>open</code> など）が無い・2つあるときです。
       </p>
+      <SampleView example={itemError()} platform={platform} />
+
+      <h3>「設定の問題」に警告が出たとき</h3>
+      <p>
+        知らないキーや、無いアイコン名を書いたときです。画面は使えますが、その行は効いていません。
+      </p>
+      <Code lang="yaml">{`- bat: deploy.bat
+  # 知らないキー → ボタンにはファイル名が出る
+  lable: デプロイ
+  # 無いアイコン → アイコンが出ない
+  icon: rockett`}</Code>
+      <Callout kind="warning">
+        「設定の問題」は畳まれていて目立ちません。ボタンが書いたとおりに出ないときは、開いて確かめてください。
+      </Callout>
+
+      <h3>コマンドが失敗したとき</h3>
       <p>
         コマンドが失敗したときや、ファイルを開けなかったときは、コンソールが開いて理由が出ます。
       </p>
