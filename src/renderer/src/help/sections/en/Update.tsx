@@ -19,15 +19,28 @@ export function Update(): React.JSX.Element {
         rows={[
           [
             'Windows (installer)',
-            'Downloads the installer. After you confirm, quits WorkLauncher and starts the installer'
+            <ol key="install">
+              <li>Downloads the installer</li>
+              <li>After you confirm, quits WorkLauncher</li>
+              <li>Starts the installer</li>
+            </ol>
           ],
           [
             'Windows (portable)',
-            'Opens the Release page. Download the new exe and replace the old one'
+            <ol key="portable">
+              <li>Opens the Release page</li>
+              <li>Download the new exe yourself</li>
+              <li>Replace the old exe with it</li>
+            </ol>
           ],
           [
             'Mac',
-            'Downloads the dmg for your CPU. After you confirm, quits WorkLauncher and opens the dmg. In the window that opens, drag WorkLauncher to the Applications folder'
+            <ol key="mac">
+              <li>Downloads the dmg for your CPU</li>
+              <li>After you confirm, quits WorkLauncher</li>
+              <li>Opens the dmg</li>
+              <li>Drag it to Applications yourself</li>
+            </ol>
           ]
         ]}
       />

@@ -53,7 +53,10 @@ export function HelpPage({
         {groups.map((g) => {
           const open = !g.label || g.label === shown
           return (
-            <div key={g.label ?? PROJECT_ID} className="sidenav-group">
+            <div
+              key={g.label ?? PROJECT_ID}
+              className={open ? 'sidenav-group open' : 'sidenav-group'}
+            >
               {g.label && (
                 <button
                   type="button"
@@ -61,25 +64,29 @@ export function HelpPage({
                   aria-expanded={open}
                   onClick={() => setOpened(open ? '' : g.label)}
                 >
-                  <Icon name={open ? 'chevron-down' : 'chevron-right'} size={14} />
+                  <Icon name="chevron-right" size={14} />
                   <span>{g.label}</span>
                 </button>
               )}
-              {open &&
-                g.sections.map(({ id, title }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={id === active.id ? 'active' : undefined}
-                    onClick={() => {
-                      onSelect(id)
-                      setOpened(undefined)
-                      document.querySelector('.page')?.scrollTo(0, 0)
-                    }}
-                  >
-                    {title}
-                  </button>
-                ))}
+              {/* 閉じた分類も描いておき、高さを動かして開閉する。閉じている間は Tab で移らない */}
+              <div className="sidenav-sections" inert={!open}>
+                <div>
+                  {g.sections.map(({ id, title }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={id === active.id ? 'active' : undefined}
+                      onClick={() => {
+                        onSelect(id)
+                        setOpened(undefined)
+                        document.querySelector('.page')?.scrollTo(0, 0)
+                      }}
+                    >
+                      {title}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )
         })}

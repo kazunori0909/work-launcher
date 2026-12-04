@@ -1,4 +1,4 @@
-import { Code } from '../../parts'
+import { Code, Sentences } from '../../parts'
 
 /** ヘルプの章「セキュリティと個人情報」 */
 export function Security(): React.JSX.Element {
@@ -14,14 +14,14 @@ export function Security(): React.JSX.Element {
         <li>
           Info ページを開くと、<code>info.tools</code> の <code>command</code> を実行します
         </li>
-        <li>
+        <Sentences as="li">
           <code>scripts</code>
           （JavaScript）は、動かす前に案件フォルダごとに1回確かめます。一度許可すると、あとでファイルが変わっても聞き直しません
-        </li>
-        <li>
+        </Sentences>
+        <Sentences as="li">
           <code>url</code> とリンクが開くのは、<code>openSchemes</code> に並べたスキームの URL
-          だけです（既定は <code>http</code>・<code>https</code>・<code>mailto</code>）
-        </li>
+          だけです。既定は <code>http</code>・<code>https</code>・<code>mailto</code> です
+        </Sentences>
       </ul>
       <p>
         md・html
@@ -48,9 +48,9 @@ Mac:     ~/Library/Application Support/work-launcher`}</Code>
         アドレスなどを出します。画面に出すだけで、送りません。「テキストでコピー」で貼り付けるときは、相手に見せてよい情報か確かめてください。
       </p>
 
-      <h3>配布物を確かめる</h3>
+      <h3>署名とハッシュ値</h3>
       <p>
-        配布物には署名がないので、初めて起動するときに OS が警告を出します。代わりに、どの Release
+        アプリには署名がないので、初めて起動するときに OS が警告を出します。代わりに、どの Release
         にも <code>SHA256SUMS.txt</code>{' '}
         とビルド元の証明（attestation）を付けています。アプリからのアップデートでも、ダウンロードしたファイルをハッシュ値と照らしてから開きます。
       </p>

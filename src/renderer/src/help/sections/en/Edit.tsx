@@ -70,16 +70,19 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
       </p>
       <p>
         When <code>config.yaml</code> gets long, you can move pages to other files with{' '}
-        <code>include</code>. Each file holds one page.
+        <code>include</code>.
       </p>
-      <Code lang="yaml">{`pages:
+      <Code lang="yaml">{`# launcher/config.yaml
+pages:
   - id: top
     title: Main
     icon: house
     items: [...]
-  - include: launcher/pages/tools.yaml
-
-# launcher/pages/tools.yaml
+  - include: launcher/pages/tools.yaml`}</Code>
+      <p>
+        Each included file holds one page, written the same way as a page in <code>pages</code>.
+      </p>
+      <Code lang="yaml">{`# launcher/pages/tools.yaml
 id: tools
 title: Tools
 cwd: tools        # folder where this page's commands run

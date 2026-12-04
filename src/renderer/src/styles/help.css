@@ -130,6 +130,12 @@
   vertical-align: top;
 }
 
+/* 表のセルの中の手順（Table に ol を置いたとき） */
+.help td ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
 .help th {
   color: var(--muted);
   font-weight: 600;

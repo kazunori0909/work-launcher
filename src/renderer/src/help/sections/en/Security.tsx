@@ -20,8 +20,8 @@ export function Security(): React.JSX.Element {
           allowed, they are not asked again even if the files change
         </li>
         <li>
-          <code>url</code> and links open only URLs with a scheme listed in <code>openSchemes</code>{' '}
-          (by default <code>http</code>, <code>https</code>, and <code>mailto</code>)
+          <code>url</code> and links open only URLs with a scheme listed in <code>openSchemes</code>
+          . By default these are <code>http</code>, <code>https</code>, and <code>mailto</code>
         </li>
       </ul>
       <p>
@@ -51,11 +51,11 @@ Mac:     ~/Library/Application Support/work-launcher`}</Code>
         fine to share.
       </p>
 
-      <h3>Verify the downloads</h3>
+      <h3>Signing and checksums</h3>
       <p>
-        The packages are not signed, so the OS shows a warning on first launch. Instead, every
-        Release comes with <code>SHA256SUMS.txt</code> and a build provenance attestation. Updates
-        from the app are also checked against the hash before they are opened.
+        The app is not signed, so the OS shows a warning on first launch. Instead, every Release
+        comes with <code>SHA256SUMS.txt</code> and a build provenance attestation. Updates from the
+        app are also checked against the hash before they are opened.
       </p>
 
       <h3>If you find a problem</h3>
