@@ -70,11 +70,17 @@ export function Callout({
 }
 
 /**
- * 文ごとに行を変える段落。2文目が行末から始まって読みにくい短い段落にだけ使う
+ * 文ごとに行を変える段落（as="li" なら箇条書きの項目）。2文目が行末から始まって読みにくい短いものにだけ使う
  * （本文は普通に折る。→ docs/writing.md「画面での改行」）
  */
-export function Sentences({ children }: { children: ReactNode }): React.JSX.Element {
-  return <p>{bySentence(children)}</p>
+export function Sentences({
+  as: Tag = 'p',
+  children
+}: {
+  as?: 'p' | 'li'
+  children: ReactNode
+}): React.JSX.Element {
+  return <Tag>{bySentence(children)}</Tag>
 }
 
 /**
@@ -129,10 +135,10 @@ export function Code({ children, lang }: { children: string; lang?: CodeLang }):
   return <pre className={`code lang-${lang}`} dangerouslySetInnerHTML={{ __html: html }} />
 }
 
-/** 1列目はキー名としてコード書式にする（plain なら普通の文字） */
+/** 1列目はキー名としてコード書式にする（plain なら普通の文字）。2列目からは手順の ol なども置ける */
 export function Table(props: {
   head: string[]
-  rows: string[][]
+  rows: [string, ...ReactNode[]][]
   plain?: boolean
 }): React.JSX.Element {
   return (

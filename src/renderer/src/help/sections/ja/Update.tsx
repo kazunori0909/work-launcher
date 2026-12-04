@@ -21,15 +21,28 @@ export function Update(): React.JSX.Element {
         rows={[
           [
             'Windows（インストール版）',
-            'インストーラーをダウンロードする。確認のあと、WorkLauncher を終了してインストーラーを起動する'
+            <ol key="install">
+              <li>インストーラーをダウンロードする</li>
+              <li>確認のあと、WorkLauncher を終了する</li>
+              <li>インストーラーを起動する</li>
+            </ol>
           ],
           [
             'Windows（ポータブル版）',
-            'Release のページを開く。新しい exe をダウンロードして置き換える'
+            <ol key="portable">
+              <li>Release のページを開く</li>
+              <li>新しい exe をダウンロードする（自分で）</li>
+              <li>古い exe と置き換える（自分で）</li>
+            </ol>
           ],
           [
             'Mac',
-            'CPU に合う dmg をダウンロードする。確認のあと、WorkLauncher を終了して dmg を開く。開いたウィンドウで、WorkLauncher を「アプリケーション」フォルダへドラッグする'
+            <ol key="mac">
+              <li>CPU に合う dmg をダウンロードする</li>
+              <li>確認のあと、WorkLauncher を終了する</li>
+              <li>dmg を開く</li>
+              <li>「アプリケーション」へドラッグする（自分で）</li>
+            </ol>
           ]
         ]}
       />

@@ -20,8 +20,8 @@ export function Security(): React.JSX.Element {
           allowed, they are not asked again even if the files change
         </li>
         <li>
-          <code>url</code> and links open only URLs with a scheme listed in <code>openSchemes</code>{' '}
-          (by default <code>http</code>, <code>https</code>, and <code>mailto</code>)
+          <code>url</code> and links open only URLs with a scheme listed in <code>openSchemes</code>
+          . By default these are <code>http</code>, <code>https</code>, and <code>mailto</code>
         </li>
       </ul>
       <p>
