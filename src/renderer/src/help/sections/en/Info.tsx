@@ -11,6 +11,10 @@ export function Info(): React.JSX.Element {
         copy one box, press the button at its top right.
       </p>
       <p>
+        The top right shows the current version of WorkLauncher and a button to check for a new one.
+        It asks GitHub only when you click it (see the Updates section).
+      </p>
+      <p>
         Environment variables, tool versions and registry values are shown only if listed in the
         settings.
       </p>

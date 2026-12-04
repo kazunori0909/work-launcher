@@ -254,8 +254,9 @@ WorkLauncher は、個人やチームの中で使う前提で作っています�
 
 知らない人から受け取ったファイルは使わないでください。`launcher/` の変更は、コードと同じようにレビューしてください。ほかの人も書き込める共有フォルダに置いた案件は、特に気をつけてください。
 
-WorkLauncher が自分からインターネットに何かを送ることはありません。テレメトリも自動更新もありません。ネットワークを使うのは、次の場合だけです。
+WorkLauncher が自分からインターネットに何かを送ることはありません。テレメトリも、アップデートの自動の確認もありません。ネットワークを使うのは、次の場合だけです。
 
+- Info タブの右上のボタンで、新しいバージョンを確かめたとき・ダウンロードしたとき（GitHub）
 - md / html の埋め込みに `https://` の画像があり、そのページを表示したとき
 - リンクや `url` のボタンを押して、ブラウザで開いたとき
 - git の表でクローン・pull をしたとき。`scm.git.fetch` を書いたときは、そのページを開いている間、決めた間隔で fetch する
@@ -547,8 +548,9 @@ Only `scripts` (JavaScript) asks before running, once per project folder. After 
 
 Do not use files from people you do not know. Review changes to `launcher/` the way you review code, and take extra care with projects in shared folders that others can write to.
 
-WorkLauncher never sends anything to the internet on its own. There is no telemetry and no automatic update. It uses the network only when:
+WorkLauncher never sends anything to the internet on its own. There is no telemetry and no automatic update check. It uses the network only when:
 
+- you check for or download a new version with the button at the top right of the Info tab (GitHub)
 - an md / html embed has an image from an `https://` URL and you view that page
 - you click a link or a `url` button and it opens in your browser
 - you clone or pull in a Git table; with `scm.git.fetch`, it also fetches at that interval while the page is open
