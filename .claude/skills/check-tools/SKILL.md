@@ -12,7 +12,7 @@ node scripts/check-tools.mjs ruby go rust php        # 表で出す
 node scripts/check-tools.mjs ruby --json             # status: installed / missing / mismatch / unsupported
 ```
 
-- アプリを起動せずに Info と同じ判定（`src/main/toolVersion.ts`）を動かす
+- アプリを起動せずに Info と同じ判定（`src/main/info/toolVersion.ts`）を動かす
 - PATH はアプリを新しく起動したときと同じにする（Mac はログインシェル、Windows はレジストリの Machine + User）。
   なので Windows でインストール後にターミナルを開き直さなくてよい
 - 最後の列は、コマンドが見つかった場所（判定がおかしいときの手がかり）

@@ -1,13 +1,13 @@
 import { icons } from 'lucide-react'
 import { describe, expect, it } from 'vitest'
-import { ALERT_ICONS } from '../src/core/alert'
-import { defaultIcon } from '../src/core/items'
-import type { Item } from '../src/core/types'
+import { ALERT_ICONS } from '../src/core/embed/alert'
+import { defaultIcon } from '../src/core/page/items'
+import type { Item } from '../src/core/page/types'
 import { examplesOf } from '../scripts/helpItems'
 import { itemsOf } from '../src/renderer/src/help/exampleItems'
 import * as ja from '../src/renderer/src/help/examples'
 import * as en from '../src/renderer/src/help/examples.en'
-import { lookupIcon } from '../src/renderer/src/lib/iconNames'
+import { lookupIcon } from '../src/renderer/src/shared/iconNames'
 import { helpIconKeys } from './helpIcons'
 
 // サイトに入れるアイコン（ソースから拾ったもの）に、見本で描くアイコンが全部入っているか。

@@ -1,6 +1,6 @@
 import pkg from '../../../package.json'
-import { LATEST_RELEASE_PAGE } from '../../../src/core/update'
-import type { UpdateState } from '../../../src/core/update'
+import { LATEST_RELEASE_PAGE } from '../../../src/core/update/update'
+import type { UpdateState } from '../../../src/core/update/update'
 
 // 体験ページ（/try/）の Info のアップデートの欄。GitHub には問い合わせず、新しいバージョンがあることにして
 // 確かめる → ダウンロード → 終了の確認までを仮に動かす。押したときの説明は TryLauncher.tsx で作る

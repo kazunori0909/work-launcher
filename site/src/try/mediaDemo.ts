@@ -1,7 +1,8 @@
-import { galleryKey, listGallery } from '../../../src/core/gallery'
-import type { DirEntry, ListDir } from '../../../src/core/gallery'
+import { galleryKey, listGallery } from '../../../src/core/media/gallery'
+import type { DirEntry, ListDir } from '../../../src/core/media/gallery'
 import type { Lang } from '../../../src/core/i18n'
-import type { GalleryFile, GalleryListing, Item } from '../../../src/core/types'
+import type { GalleryFile, GalleryListing } from '../../../src/core/media/types'
+import type { Item } from '../../../src/core/page/types'
 
 // 体験ページのギャラリー・サウンドのタブ。中身はサンプル案件（examples/sample）の絵と音を
 // ビルドで Web に置き、並べ方はアプリと同じ listGallery で決める。

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Icon } from '../components/Icon'
+import { Icon } from '../shared/ui/Icon'
 import { Section } from './parts'
 import type { SectionProps } from './parts'
 import { getLang } from '../../../core/i18n'

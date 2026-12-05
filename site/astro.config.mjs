@@ -11,9 +11,9 @@ const path = (p) => fileURLToPath(new URL(p, import.meta.url))
 
 /** アプリのモジュール → サイト用の差し替え（JS を小さくする・体験ページに合わせる。それぞれのファイルの冒頭を参照） */
 const REPLACE = new Map([
-  [path('../src/renderer/src/lib/icons.ts'), path('./src/icons.ts')],
-  [path('../src/renderer/src/components/embed.tsx'), path('./src/embed.tsx')],
-  [path('../src/renderer/src/lib/confirm.ts'), path('./src/confirm.ts')]
+  [path('../src/renderer/src/shared/icons.ts'), path('./src/icons.ts')],
+  [path('../src/renderer/src/features/embed/embed.tsx'), path('./src/embed.tsx')],
+  [path('../src/renderer/src/shared/confirm.ts'), path('./src/confirm.ts')]
 ])
 const SITE_FILES = new Set(REPLACE.values())
 

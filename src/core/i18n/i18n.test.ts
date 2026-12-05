@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { runEventEntries } from '../consoleEntries'
+import { runEventEntries } from '../console/entries'
 import { en } from './en'
 import { ja } from './ja'
 import { getLang, isLang, langFromLocale, setLang, t } from '.'

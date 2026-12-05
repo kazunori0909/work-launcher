@@ -26,14 +26,25 @@ docs/        # 開発フェーズの記録（README.md が索引）
   knowledge.md  # 実機・OS・外部ツールで確かめた挙動（トピックごと）
   writing.md  # 日本語の文章の書き方と、画面での改行（出典つき）
   archive/   # 閉じたフェーズの当時の記録（編集しない）
-src/core/      # Electron 非依存のロジック（vitest でテスト）
-  i18n/        #   表示の言語と辞書（ja.ts が正、en.ts は型で揃える）
-  load/        #   設定の読み込み（項目の種類の表は items.ts）
-  builtinTools.ts #   Info の組み込みのツールの表（ツールを足すときはここだけ直す）
-  ipc.ts       #   メイン ↔ 画面の IPC の約束（チャンネル名と型）。引数の確かめ方は ipcArgs.ts
-src/main/      # Electron メインプロセス。ウィンドウごとの状態は session.ts。Info のツールの取り方は toolVersion.ts（Electron 非依存）
-src/preload/   # プリロード（core/ipc.ts の約束を ipcRenderer につなぐだけ）
-src/renderer/  # 画面（React）。hooks/ は App の状態、lib/ はコンポーネントでない処理（アイコン・色付け）、styles/ は画面ごとの CSS
+src/core/      # Electron 非依存のロジック（vitest でテスト）。機能ごとのフォルダに分け、型はそのフォルダの types.ts に置く
+  config/      #   設定の読み込み（load/。項目の種類の表は load/items.ts）・合成・変数の置き換え。Project などの型
+  page/        #   項目とページ（Item・Page の型、押せるか、select の値）
+  run/ script/ #   コマンドの実行／scripts の JS の呼び出し（ctx）
+  open/ embed/ #   外部に開く（スキーム・Office）／埋め込み（リンクの解決・アラート）
+  console/ git/ info/ media/ update/ app/  #   それぞれの機能（media は gallery・sounds、app は最近の案件・テーマ）
+  info/builtinTools.ts #   Info の組み込みのツールの表（ツールを足すときはここだけ直す）
+  ipc/         #   メイン ↔ 画面の IPC の約束（contract.ts。チャンネル名と型）。引数の確かめ方は args.ts
+  i18n/ shared/ #   表示の言語と辞書（ja.ts が正、en.ts は型で揃える）／機能をまたぐ小物
+src/main/      # Electron メインプロセス。core と同じ名前の機能のフォルダに分ける（index.ts は入口、ipc.ts は IPC のつなぎ）
+  app/session.ts #   ウィンドウごとの状態
+  info/toolVersion.ts #   Info のツールの取り方（Electron 非依存）
+  infra/       #   機能をまたぐ OS まわり（JSON の保存・シェルの PATH・exec・ファイルの見張り）
+src/preload/   # プリロード（core/ipc/contract.ts の約束を ipcRenderer につなぐだけ）
+src/renderer/  # 画面（React）。機能のフォルダに、表示（*.tsx）・状態と操作の hook（use*.ts）・CSS を一緒に置く
+  app/         #   App・開始画面・言語とテーマの切り替え・設定の誤りの一覧
+  features/    #   page（項目を描く PageView）・embed・console・git・info・media・update
+  shared/      #   機能をまたぐ部品（ui/）と処理（アイコン・確認・オーバーレイ・色付け）
+  styles/      #   全体の CSS（base.css・code.css）。index.css が各フォルダの CSS を後勝ちの順に並べる
   help/        #   組み込みのヘルプ（Web サイトでも描く）。章は sections/<言語>/（一覧は各 index.ts）、書き方の例は examples.ts と examples.en.ts（YAML だけを書き、項目はビルドで作る: scripts/helpItems.ts）。アプリ / Web の出し分けは parts.tsx の OnlyApp・OnlyWeb
 build/ resources/  # アイコン等（electron-builder 用）。アイコンの元は build/icons/*.svg（npm run icons で書き出す）
 scripts/     # 開発用のスクリプト（make-icons.mjs・ビルドでライセンス一覧を作る licenses.mjs・個人情報チェック check-personal-info.mjs・ツールの取得の確認 check-tools.mjs・Release 本文を作る release-notes.mjs・ヘルプの例の YAML を項目にする helpItems.ts）
@@ -42,6 +53,6 @@ site/        # GitHub Pages のサイト（Astro）。章の本文はヘルプ�
 examples/sample/  # 動作確認用の案件（開発中は既定でこれを開く）
 mise.toml    # Node.js のバージョン固定
 .claude/skills/  # phase-new / phase-close / run-app（実機を Playwright で動かす）/ handoff（Mac ⇄ Windows）/ check-tools（ツールを入れて消して取得を確かめる）
-.github/changelog.yaml  # リリースノートの正（サイトのリリースノートと Release 本文の「主な変更」を作る。読み込みは src/core/changelog.ts）
+.github/changelog.yaml  # リリースノートの正（サイトのリリースノートと Release 本文の「主な変更」を作る。読み込みは src/core/update/changelog.ts）
 .claude/settings.json  # hook（commit・push の前の個人情報チェック）
 ```

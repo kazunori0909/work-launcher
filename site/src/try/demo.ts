@@ -1,8 +1,8 @@
-import type { SystemInfo } from '../../../src/core/info'
+import type { SystemInfo } from '../../../src/core/info/info'
 import { t } from '../../../src/core/i18n'
 import type { Lang } from '../../../src/core/i18n'
-import type { ConsoleRule } from '../../../src/core/console'
-import type { Item } from '../../../src/core/types'
+import type { ConsoleRule } from '../../../src/core/console/rules'
+import type { Item } from '../../../src/core/page/types'
 import pkg from '../../../package.json'
 
 // 体験ページ（/try/）で描くボタンと、Info に出す仮の値。

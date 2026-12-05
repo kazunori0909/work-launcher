@@ -1,4 +1,4 @@
-import type { Item } from '../../../core/types'
+import type { Item } from '../../../core/page/types'
 
 // ヘルプに載せる書き方の例。yaml は items: の下に書く内容。
 // 見本のボタンは、yaml をビルドのときに読み込んだ項目から描く（→ exampleItems.ts）

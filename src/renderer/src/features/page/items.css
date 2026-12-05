@@ -1,0 +1,431 @@
+/* 項目（ボタン・グループ・ボタングループ・select） */
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.item {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.item,
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.item:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.item:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.item-break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+.item-heading {
+  flex-basis: 100%;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.item-heading:first-child {
+  margin-top: 0;
+}
+
+.item-error {
+  flex-basis: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.item-error {
+  border: 1px solid var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.item-embed {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+/* グループ（枠）。中身に合わせた幅で、ほかの項目と同じく横に並ぶ */
+.item-group {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.item-group > legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 折りたたみ。1行を占める。既定は枠を付けず、開いた中身の左に線を引いて範囲を示す。frame: true で枠で囲む */
+.item-details {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.item-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px 0;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+  user-select: none;
+}
+
+.item-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.item-details > summary > .icon:first-child {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.item-details[open] > summary > .icon:first-child {
+  transform: rotate(90deg);
+}
+
+.item-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 4px 7px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--border);
+}
+
+.item-details-text {
+  white-space: pre-wrap;
+}
+
+.item-details.framed {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.item-details.framed > summary {
+  width: auto;
+  padding: 6px 10px;
+}
+
+.item-details.framed > .item-details-body {
+  margin: 0;
+  padding: 0 12px 12px;
+  border-left: none;
+}
+
+/* アラートの項目。md の中のアラートと同じく1行を占める */
+.item-alert {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.wl-alert-text {
+  white-space: pre-wrap;
+}
+
+/* 画像。width の % は、項目の間の隙間（8px）を割合に応じて引き、同じ割合で並べたときに1行に収める */
+.item-image {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: 0;
+}
+
+/* width の %（features/media/itemWidth.ts）。項目の間の隙間（8px）を割合で引き、50% を2つ並べると1行に収まる */
+[style*='--item-percent'] {
+  width: calc(var(--item-percent) * 1% - 8px * (1 - var(--item-percent) / 100));
+}
+
+.item-image img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.item-image[style] img {
+  width: 100%;
+}
+
+.item-image.zoomable {
+  cursor: zoom-in;
+}
+
+.item-image.zoomable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 拡大表示。ウィンドウいっぱいに暗い背景を敷き、画像を収まる大きさで真ん中に出す */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: rgb(0 0 0 / 75%);
+  cursor: zoom-out;
+}
+
+.lightbox > img,
+.lightbox > video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 50%);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgb(255 255 255 / 30%);
+}
+
+.lightbox > video {
+  cursor: default;
+}
+
+/* 前後に送るボタン（ギャラリー） */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  padding: 8px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.lightbox-nav.prev {
+  left: 8px;
+}
+
+.lightbox-nav.next {
+  right: 8px;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  max-width: calc(100% - 96px);
+  overflow: hidden;
+  color: rgb(255 255 255 / 85%);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ボタングループ。隣り合うボタンの枠をつなげて1つの塊に見せる */
+.item-buttons {
+  display: inline-flex;
+}
+
+.item-buttons > .item {
+  border-radius: 0;
+}
+
+/* 2つ目以降は操作ボタンなので詰める */
+.item-buttons > .item + .item {
+  margin-left: -1px;
+  padding-inline: 10px;
+}
+
+.item-buttons > .item:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.item-buttons > .item:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.item-buttons > .item:only-child {
+  border-radius: 6px;
+}
+
+.item-buttons > .item:hover:not(:disabled) {
+  position: relative;
+  z-index: 1;
+}
+
+.item-buttons > .item-error {
+  flex-basis: auto;
+}
+
+.item-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-select-label {
+  color: var(--muted);
+}
+
+/* select・radio・checkbox が続くときは間を広げる（ラベルが左の項目に付いて見えないように） */
+.item-select + .item-select {
+  margin-left: 12px;
+}
+
+.item-select select {
+  padding: 9px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.item-select select:hover:not(:disabled),
+.item-select select:focus:not(:disabled) {
+  border-color: var(--accent);
+}
+
+/* JS で押せなくした select・radio・checkbox（ボタンの .item:disabled と同じ見た目） */
+.item-select:has(:disabled) {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.item-select:has(:disabled) select,
+.item-select label:has(:disabled),
+.item-checkbox:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.item-radio,
+.item-checkbox {
+  padding-block: 9px;
+}
+
+.item-radio {
+  gap: 12px;
+}
+
+.item-radio label,
+.item-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.item-radio input,
+.item-checkbox input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* 確認（shared/confirm.ts）。画面に重ねて出す */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.confirm {
+  width: min(520px, 100%);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+}
+
+.confirm p {
+  margin: 0 0 20px;
+  line-height: 1.6;
+  /* 文節で折り、行頭の句読点を防ぐ（→ docs/writing.md「画面での改行」） */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.confirm-line {
+  display: block;
+  min-height: 1lh;
+}
+
+.confirm-sentence {
+  display: inline-block;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-buttons .item {
+  min-width: 96px;
+  justify-content: center;
+}
+
+/* どれが選ばれているか（Enter で押されるか）が見えるよう、マウスで開いたときも枠を出す */
+.confirm-buttons .item:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

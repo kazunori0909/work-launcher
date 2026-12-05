@@ -2,9 +2,9 @@ import { fileURLToPath } from 'node:url'
 import { runnerImport } from 'vite'
 import type { Plugin } from 'vite'
 import type * as Examples from '../src/renderer/src/help/examples'
-import type * as Snippet from '../src/core/load/snippet'
+import type * as Snippet from '../src/core/config/load/snippet'
 import type { Example } from '../src/renderer/src/help/examples'
-import type { Item } from '../src/core/types'
+import type { Item } from '../src/core/page/types'
 
 // ヘルプの書き方の例（examples.ts・examples.en.ts）の YAML を、ビルドのときに設定の読み込みで項目にする。
 // 画面は仮想モジュール virtual:help-items（YAML の文字列 → 項目）から引く（→ src/renderer/src/help/exampleItems.ts）。
@@ -38,7 +38,7 @@ async function load<T>(path: string): Promise<T> {
 
 /** YAML → 項目。読み込みで診断が出た例があれば、ビルドを止める */
 export async function helpItemsMap(): Promise<Record<string, Item[]>> {
-  const { loadItems } = await load<typeof Snippet>(file('src/core/load/snippet.ts'))
+  const { loadItems } = await load<typeof Snippet>(file('src/core/config/load/snippet.ts'))
   const map: Record<string, Item[]> = {}
   for (const source of SOURCES) {
     for (const { yaml } of examplesOf(await load(source))) {

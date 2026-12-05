@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { t } from '../../../core/i18n'
-import type { ThirdPartyLicense } from '../../../core/types'
+import type { ThirdPartyLicense } from '../../../core/app/types'
 import appLicense from '../../../../LICENSE?raw'
 import { useHelpTarget } from './target'
 

@@ -1,9 +1,9 @@
-import { commandLine, gitRunCommands, LOG_COMMAND, repoName } from '../../../src/core/git'
-import type { GitCommit, GitRepo, GitRepoStatus, GitRunAction } from '../../../src/core/git'
+import { commandLine, gitRunCommands, LOG_COMMAND, repoName } from '../../../src/core/git/git'
+import type { GitCommit, GitRepo, GitRepoStatus, GitRunAction } from '../../../src/core/git/git'
 import type { Lang } from '../../../src/core/i18n'
-import type { RunEvent } from '../../../src/core/ipc'
-import { folderName } from '../../../src/core/paths'
-import type { Item } from '../../../src/core/types'
+import type { RunEvent } from '../../../src/core/ipc/contract'
+import { folderName } from '../../../src/core/shared/paths'
+import type { Item } from '../../../src/core/page/types'
 import { DEMO_WORK_DIR } from './demo'
 
 // 体験ページの「git」タブ。アプリの git の表（GitTable）をそのまま描き、window.launcher の git の呼び出しに

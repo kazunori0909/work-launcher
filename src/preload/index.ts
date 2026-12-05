@@ -1,9 +1,9 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { IpcRendererEvent } from 'electron'
-import { EVENT_CHANNELS, INVOKE_CHANNELS } from '../core/ipc'
-import type { EventApi, EventPayloads, InvokeApi, LauncherApi } from '../core/ipc'
+import { EVENT_CHANNELS, INVOKE_CHANNELS } from '../core/ipc/contract'
+import type { EventApi, EventPayloads, InvokeApi, LauncherApi } from '../core/ipc/contract'
 
-// 約束（チャンネル名と型）は core/ipc.ts。ここはそれを ipcRenderer につなぐだけ
+// 約束（チャンネル名と型）は core/ipc/contract.ts。ここはそれを ipcRenderer につなぐだけ
 const invoke = Object.fromEntries(
   Object.entries(INVOKE_CHANNELS).map(([name, channel]) => [
     name,

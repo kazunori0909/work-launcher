@@ -56,7 +56,7 @@
 
 ## Info
 
-- ツールの取り方（`src/main/toolVersion.ts`）は Electron に依存させない。アプリを起動せずに同じ判定を動かす
+- ツールの取り方（`src/main/info/toolVersion.ts`）は Electron に依存させない。アプリを起動せずに同じ判定を動かす
   `scripts/check-tools.mjs` から使い、Claude が Mac・Windows で入れて消して確かめられるようにするため（由来: [Phase 28](archive/phase28-more-builtin-tools/PLAN.md)）
 - 組み込みのツールはカテゴリ順（git → 開発用の言語 → スクリプト言語 → docker → ゲームのランチャー → エディタ → AI のアプリ → AI の CLI）に並べる。
   カテゴリ内を名前順にする案は、npm を node の直後に置く例外が要るので採らなかった。
@@ -101,13 +101,28 @@
   （`getInfo` は仮の値を返し、`onRunEvent` には仮の実行の知らせを流す）。体験用に画面を作り直すと、アプリと見た目がずれるため（由来: [Phase 32](archive/phase32-try-page/PLAN.md)）
 - 体験ページでは、暗い背景を敷いて重ねるもの（確認・git の履歴・画像の拡大）を、ブラウザの画面全体ではなくランチャーの枠の中に出す。
   画面全体に出すと、横のチャット（何が起こるかの説明）まで暗くなり、アプリの画面に重なっていることも分かりにくいため。
-  部品は `lib/overlay.ts` の `overlayHost()` に出し、サイトは枠に `data-overlay-host` を付けて、背景の `position` を `absolute` にする。
+  部品は `shared/overlay.ts` の `overlayHost()` に出し、サイトは枠に `data-overlay-host` を付けて、背景の `position` を `absolute` にする。
   オーバーレイを足すときは、この2つに加える。ボタンの下に出すメニュー・ツールチップは、押した場所に出るので対象にしない
 - 体験ページでは、押したボタンの YAML を自分の吹き出しに出し、説明は「アプリで起こること」だけにする（本文を繰り返さない）。
   ボタンは種類ごとの見本に絞り、select は使わない（体験には複雑なため）（由来: [Phase 32](archive/phase32-try-page/PLAN.md)）
 - 言語は、言語メニューで選んだ言語 → ブラウザの第1言語（`ja` なら日本語、それ以外は英語）の順に決め、URL の言語と違えば描く前に同じページへ移す。
   docs の章へのリンクで来た人にも合わせるため、全ページで効かせる（トップだけの案は採らなかった）。自動で決めた言語は記憶しない。
   クローラーは移さない（Googlebot は英語のブラウザとして動き、日本語のページが検索に載りにくくなる）。記憶できないブラウザでも移さない（選んでも戻されるため）（由来: [Phase 42](archive/phase42-site-lang-detect/PLAN.md)）
+
+## コードの構成
+
+- プロセスの区切り（core / main / preload / renderer）を上に残し、その中を同じ名前の機能のフォルダに分ける。
+  機能ごとにプロセスをまたいで置く案（`features/git/{core,main,renderer}/`）は、electron-vite の入口と tsconfig（node 用・web 用）が
+  プロセス単位に分かれていて設定が複雑になり、core を Electron から切り離すこともフォルダで守れなくなるので採らなかった（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- 画面は hook を ViewModel（状態と操作を返す）、コンポーネントを View として扱い、表示・hook・CSS を使う機能のフォルダに一緒に置く。
+  厳密な MVVM（ViewModel のクラスと双方向のバインド）と、状態管理のライブラリは入れない（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- 再 export するだけの `index.ts`（barrel）は作らない（循環参照とビルドの遅さの元になる）。import は相対パスにし、`@core` などの別名は足さない。
+  scripts/ が core・main のファイルを直接読み込んでいて、別名を足すとそちらの解決まで設定することになるため（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- 依存の向きは ESLint の `no-restricted-imports` で見張る（core は electron・main・preload・renderer を、画面は electron・main を読まない）。
+  `features/` どうしの依存は縛らない。page は項目を描く組み立て役として、embed・media・git・console をまとめて使う（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- CSS は機能のフォルダに置き、読み込みは `styles/index.css` に1か所で並べる。並び順が後勝ちの順になっているため（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- `update/changelog.ts` と `update/update.ts` の `compareVersions` は写しのままにする。changelog.ts は release-notes.mjs から
+  Node が型を外して直接読むので、拡張子の無い相対の import が書けない（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
 
 ## CI と開発の進め方
 

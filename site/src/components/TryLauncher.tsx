@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import type { ReactNode } from 'react'
 import { t } from '../../../src/core/i18n'
 import type { Lang } from '../../../src/core/i18n'
-import { expandSelect, expandVariables, usedVariables } from '../../../src/core/expand'
+import { expandSelect, expandVariables, usedVariables } from '../../../src/core/config/expand'
 import {
   buildUrl,
   execKindFor,
@@ -10,28 +10,30 @@ import {
   itemLabel,
   pathKey,
   resolveSelections
-} from '../../../src/core/items'
-import type { RunEvent } from '../../../src/core/ipc'
-import type { ExecKind, Item, Project } from '../../../src/core/types'
-import { LATEST_RELEASE_PAGE } from '../../../src/core/update'
-import type { UpdateState, UpdateView } from '../../../src/core/update'
-import { Console } from '../../../src/renderer/src/components/Console'
-import { EmbedContext } from '../../../src/renderer/src/components/embedContext'
-import type { EmbedContextValue } from '../../../src/renderer/src/components/embedContext'
-import { Icon } from '../../../src/renderer/src/components/Icon'
-import { InfoPage } from '../../../src/renderer/src/components/InfoPage'
-import { ItemList } from '../../../src/renderer/src/components/PageView'
-import { PageContext } from '../../../src/renderer/src/components/pageContext'
-import type { PageContextValue } from '../../../src/renderer/src/components/pageContext'
-import { SelectContext } from '../../../src/renderer/src/components/selectContext'
-import { SoundContext } from '../../../src/renderer/src/components/soundContext'
-import type { SoundContextValue } from '../../../src/renderer/src/components/soundContext'
-import { Tooltip } from '../../../src/renderer/src/components/Tooltip'
-import type { SelectContextValue } from '../../../src/renderer/src/components/selectContext'
-import { DEFAULT_OPEN_SCHEMES } from '../../../src/core/schemes'
+} from '../../../src/core/page/items'
+import type { RunEvent } from '../../../src/core/ipc/contract'
+import type { ExecKind } from '../../../src/core/run/types'
+import type { Item } from '../../../src/core/page/types'
+import type { Project } from '../../../src/core/config/types'
+import { LATEST_RELEASE_PAGE } from '../../../src/core/update/update'
+import type { UpdateState, UpdateView } from '../../../src/core/update/update'
+import { Console } from '../../../src/renderer/src/features/console/Console'
+import { EmbedContext } from '../../../src/renderer/src/features/embed/embedContext'
+import type { EmbedContextValue } from '../../../src/renderer/src/features/embed/embedContext'
+import { Icon } from '../../../src/renderer/src/shared/ui/Icon'
+import { InfoPage } from '../../../src/renderer/src/features/info/InfoPage'
+import { ItemList } from '../../../src/renderer/src/features/page/PageView'
+import { PageContext } from '../../../src/renderer/src/features/page/pageContext'
+import type { PageContextValue } from '../../../src/renderer/src/features/page/pageContext'
+import { SelectContext } from '../../../src/renderer/src/features/page/selectContext'
+import { SoundContext } from '../../../src/renderer/src/features/media/soundContext'
+import type { SoundContextValue } from '../../../src/renderer/src/features/media/soundContext'
+import { Tooltip } from '../../../src/renderer/src/shared/ui/Tooltip'
+import type { SelectContextValue } from '../../../src/renderer/src/features/page/selectContext'
+import { DEFAULT_OPEN_SCHEMES } from '../../../src/core/open/schemes'
 import { Code } from '../../../src/renderer/src/help/parts'
-import { useConsole } from '../../../src/renderer/src/hooks/useConsole'
-import { useSound } from '../../../src/renderer/src/hooks/useSound'
+import { useConsole } from '../../../src/renderer/src/features/console/useConsole'
+import { useSound } from '../../../src/renderer/src/features/media/useSound'
 import { SITE } from '../i18n'
 import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/demo'
 import type { DemoItem } from '../try/demo'
@@ -56,7 +58,7 @@ const PLATFORMS = [
 const osName = (platform: string): string =>
   PLATFORMS.find((p) => p.value === platform)?.label ?? platform
 
-/** Office の種類ごとのアプリの名前（src/core/office.ts。Mac は Microsoft の付く名前） */
+/** Office の種類ごとのアプリの名前（src/core/open/office.ts。Mac は Microsoft の付く名前） */
 const OFFICE_APPS: Record<'excel' | 'powerpoint' | 'word', string> = {
   excel: 'Excel',
   powerpoint: 'PowerPoint',
@@ -69,7 +71,7 @@ function clickedLabel(item: Item, platform: string): string {
   return itemLabel(item, platform)
 }
 
-/** 実行系の種類ごとに、アプリが起動するもの（src/core/runner.ts の commands の先頭の候補） */
+/** 実行系の種類ごとに、アプリが起動するもの（src/core/run/runner.ts の commands の先頭の候補） */
 const SHELLS: Record<ExecKind, Record<string, string>> = {
   bat: { win32: 'cmd.exe', darwin: 'cmd.exe' },
   sh: { win32: 'Git Bash', darwin: 'bash' },
@@ -481,7 +483,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
             </button>
           ))}
         </div>
-        {/* 確認・履歴などのオーバーレイは、この枠の中に重ねる（src/renderer/src/lib/overlay.ts） */}
+        {/* 確認・履歴などのオーバーレイは、この枠の中に重ねる（src/renderer/src/shared/overlay.ts） */}
         <div className="s-try-window" data-overlay-host>
           <div className="s-window-bar">
             <i></i>

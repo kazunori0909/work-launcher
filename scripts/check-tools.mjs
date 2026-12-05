@@ -38,13 +38,13 @@ function windowsRegistryPath() {
 
 if (process.platform === 'win32') process.env.Path = process.env.PATH = windowsRegistryPath()
 if (process.platform === 'darwin') {
-  const { loadShellPath, shellPathReady } = await load('src/main/shellPath.ts')
+  const { loadShellPath, shellPathReady } = await load('src/main/infra/shellPath.ts')
   loadShellPath()
   await shellPathReady()
 }
 
-const { BUILTIN_TOOLS, builtinToolCommand } = await load('src/core/builtinTools.ts')
-const { toolInfo } = await load('src/main/toolVersion.ts')
+const { BUILTIN_TOOLS, builtinToolCommand } = await load('src/core/info/builtinTools.ts')
+const { toolInfo } = await load('src/main/info/toolVersion.ts')
 
 /** コマンドがどこに見つかったか（判定の手がかりに出す） */
 function resolved(command) {
