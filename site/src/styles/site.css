@@ -1211,6 +1211,13 @@ body {
   font-size: 14px;
   line-height: 1.5;
   overflow: hidden;
+  /* 確認（site/src/confirm.ts）をこの枠に重ねる */
+  position: relative;
+}
+
+/* 確認の黒背景は、画面全体ではなくランチャーの枠だけに重ねる */
+.s-try-window .confirm-backdrop {
+  position: absolute;
 }
 
 .s-try-window .header {
