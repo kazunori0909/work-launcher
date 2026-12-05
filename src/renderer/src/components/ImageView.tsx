@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import type { CSSProperties } from 'react'
 import { t } from '../../../core/i18n'
 import { resolveAsset } from '../../../core/markdown'
 import type { Item } from '../../../core/types'
+import { widthStyle } from '../lib/itemWidth'
 import { Lightbox } from './Lightbox'
 
 type ImageItem = Extract<Item, { kind: 'image' }>
@@ -46,10 +46,4 @@ export function ImageView({ item }: { item: ImageItem }): React.JSX.Element {
       )}
     </>
   )
-}
-
-function widthStyle(width: string | undefined): CSSProperties | undefined {
-  if (width === undefined) return undefined
-  if (!width.endsWith('%')) return { width }
-  return { '--image-percent': parseFloat(width) } as CSSProperties
 }

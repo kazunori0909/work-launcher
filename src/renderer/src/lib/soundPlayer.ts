@@ -1,5 +1,6 @@
 // sounds 項目の再生。ウィンドウで1つの Audio を共用し、別の音を鳴らすと前の音は止まる
 import { useSyncExternalStore } from 'react'
+import { DEFAULT_SOUND } from '../../../core/sound'
 import type { SoundSettings } from '../../../core/sound'
 
 export interface PlayerState {
@@ -17,7 +18,7 @@ const STOPPED: PlayerState = { current: 0, duration: 0, failed: false }
 
 let state: PlayerState = STOPPED
 let audio: HTMLAudioElement | undefined
-let settings: SoundSettings = { volume: 1, loop: false }
+let settings: SoundSettings = DEFAULT_SOUND
 /** 長さが分かる前に指定された位置（0〜1）。メタデータを読んだら移る */
 let pendingRatio: number | undefined
 const listeners = new Set<() => void>()
@@ -58,6 +59,8 @@ export function play(owner: string, url: string, ratio?: number): void {
   if (state.url !== url) {
     pendingRatio = ratio
     a.src = url
+    // src を変えると playbackRate は defaultPlaybackRate に戻るので、両方に入れる
+    applyRate(a)
     update({ owner, url, current: 0, duration: 0, failed: false }, true)
   } else if (ratio !== undefined) {
     seekRatio(ratio)
@@ -86,12 +89,13 @@ export function seekRatio(ratio: number): void {
   update({ current: audio.currentTime })
 }
 
-/** 音量とループ（sounds 項目で共用）を、鳴らしている音にもすぐ効かせる */
+/** 音量・ループ・速度（sounds 項目で共用）を、鳴らしている音にもすぐ効かせる */
 export function configure(next: SoundSettings): void {
   settings = next
   if (audio) {
     audio.volume = next.volume
     audio.loop = next.loop
+    applyRate(audio)
   }
 }
 
@@ -163,3 +167,9 @@ export function formatTime(seconds: number, tenths = false): string {
 
 /** 長さがこれより短い音は、0.1 秒まで出す */
 export const SHORT_SOUND = 10
+
+/** 再生速度。音の高さは変えない（preservesPitch は既定で true） */
+function applyRate(a: HTMLAudioElement): void {
+  a.defaultPlaybackRate = settings.rate
+  a.playbackRate = settings.rate
+}

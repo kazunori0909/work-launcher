@@ -3,7 +3,6 @@ import type { AlertKind } from './alert'
 import type { ConsoleRule } from './console'
 import type { GitRepo } from './git'
 import type { Lang } from './i18n'
-import type { SoundSettings } from './sound'
 import type { Theme } from './theme'
 
 export const EXEC_KINDS = ['bat', 'sh', 'powershell', 'python'] as const
@@ -113,6 +112,8 @@ export type Item =
       /** 出すファイル名のワイルドカード。省略時は音声 */
       files?: string[]
       expanded: boolean
+      /** 枠の幅（CSS の px か %）。省略時は既定の幅 */
+      width?: string
     }
   /** アラート（note・tip などの項目）。text は書いたままの文 */
   | { kind: 'alert'; id?: string; level: AlertKind; text: string }
@@ -285,8 +286,6 @@ export interface ProjectView {
   lang?: Lang
   /** 案件で選んだテーマ（アプリのユーザーデータから読む。案件を開いていなければ system） */
   theme?: Theme
-  /** sounds 項目で共用する音量とループ（アプリのユーザーデータから読む） */
-  sound?: SoundSettings
   /** remember: true の select で記憶している値（ID → 値。アプリのユーザーデータから読む） */
   remembered?: Record<string, string>
   /** mdfile に書いたパス（未展開）ごとの中身 */

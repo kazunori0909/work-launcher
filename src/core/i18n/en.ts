@@ -318,6 +318,7 @@ export const en: Messages = {
     soundsMute: 'Mute',
     soundsCount: (n) => `${n} ${n === 1 ? 'file' : 'files'}`,
     soundsLoop: 'Loop',
+    soundsRate: 'Speed',
     soundsPlay: 'Play',
     soundsStop: 'Stop',
     soundsSeek: 'Position',

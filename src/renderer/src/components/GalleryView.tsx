@@ -2,7 +2,6 @@ import { useContext, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { galleryKey, viewableFiles } from '../../../core/gallery'
 import { t } from '../../../core/i18n'
-import { galleryFileUrl } from '../../../core/markdown'
 import type { GalleryFile, GalleryListing, Item } from '../../../core/types'
 import { EmbedContext } from './embedContext'
 import { Icon } from './Icon'
@@ -20,7 +19,8 @@ export function GalleryView({
   path: number[]
 }): React.JSX.Element {
   const { pageId, onError } = useContext(PageContext)
-  const listing = useContext(EmbedContext).galleries[galleryKey(pageId ?? '', path)]
+  const { galleries, fileUrl } = useContext(EmbedContext)
+  const listing = galleries[galleryKey(pageId ?? '', path)]
   if (pageId === undefined || !listing) {
     return <div className="item-gallery-note">{t().ui.galleryPreview(item.path)}</div>
   }
@@ -29,21 +29,22 @@ export function GalleryView({
     const result = await window.launcher.galleryOpen(pageId, path, file)
     if (result.error) onError(`■ ${file || item.path}: ${result.error}`)
   }
-  return <Gallery item={item} listing={listing} onOpen={open} />
+  return <Gallery item={item} listing={listing} src={(f) => fileUrl(listing, f)} onOpen={open} />
 }
 
 function Gallery({
   item,
   listing,
+  src,
   onOpen
 }: {
   item: GalleryItem
   listing: GalleryListing
+  src(file: GalleryFile): string
   onOpen(file: string): void
 }): React.JSX.Element {
   const [zoomed, setZoomed] = useState<number>()
   const viewable = viewableFiles(listing)
-  const src = (f: GalleryFile): string => galleryFileUrl(listing.id, f.path, f.mtime)
   const style = {
     '--gallery-size': `${item.size}px`,
     '--gallery-aspect': item.aspect

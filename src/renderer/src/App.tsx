@@ -8,7 +8,7 @@ import { HELP_ID, INFO_ID, pageLayout } from '../../core/pages'
 import type { Diagnostic, Project } from '../../core/types'
 import { Console } from './components/Console'
 import { Diagnostics } from './components/Diagnostics'
-import { EmbedContext } from './components/embedContext'
+import { defaultFileUrl, EmbedContext } from './components/embedContext'
 import type { EmbedContextValue } from './components/embedContext'
 import { Icon } from './components/Icon'
 import { InfoPage } from './components/InfoPage'
@@ -58,7 +58,7 @@ function App(): React.JSX.Element {
   const selections = useSelections(view, reportError)
   const disabled = view?.state?.disabled ?? NO_DISABLED
   const [theme, setTheme] = useTheme(view)
-  const [sound, setSound] = useSound(view)
+  const [sound, setSound] = useSound()
   const soundContext = useMemo<SoundContextValue>(
     () => ({ sound, onChange: setSound }),
     [sound, setSound]
@@ -87,7 +87,13 @@ function App(): React.JSX.Element {
   const galleries = view?.galleries
   const openSchemes = view?.project?.openSchemes ?? DEFAULT_OPEN_SCHEMES
   const embed = useMemo<EmbedContextValue>(
-    () => ({ mdfiles: mdfiles ?? {}, galleries: galleries ?? {}, onLink, openSchemes }),
+    () => ({
+      mdfiles: mdfiles ?? {},
+      galleries: galleries ?? {},
+      fileUrl: defaultFileUrl,
+      onLink,
+      openSchemes
+    }),
     [mdfiles, galleries, onLink, openSchemes]
   )
 

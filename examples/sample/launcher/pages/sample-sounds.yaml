@@ -4,10 +4,12 @@ id: sounds
 title: { ja: サウンド, en: Sounds }
 icon: list-music
 items:
-  - heading: サブフォルダはパスの見出しで区切る。見出しは閉じておき、押すと開く（既定）
-  - sounds: sounds
-  - heading: 見出しを全部開き、新しい順に並べる。README も出す（押すとアプリで開く）
+  - heading: サブフォルダはパスの見出しで区切る。expanded で見出しを最初から開いておく（既定は閉じる）
   - sounds: sounds
     expanded: true
-    sort: date
-    files: ['*.wav', '*.md']
+
+  - heading: width で幅を決める（50% を2つで横に並ぶ）
+  - sounds: sounds/bgm
+    width: 50%
+  - sounds: sounds/se
+    width: 50%

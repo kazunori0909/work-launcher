@@ -18,8 +18,6 @@ import { saveLang } from './lang'
 import { NO_DISABLED } from '../core/itemState'
 import { readRemembered } from './remembered'
 import { readTheme, saveTheme } from './theme'
-import { readSound, saveSound } from './sound'
-import { parseSound } from '../core/sound'
 import { isTheme } from '../core/theme'
 import { WindowSession } from './session'
 import { getLang, isLang, t } from '../core/i18n'
@@ -93,8 +91,7 @@ async function load(w: WindowSession): Promise<ProjectView> {
     appVersion: app.getVersion(),
     remembered,
     lang: getLang(),
-    theme: readTheme(loaded.view.launcherDir),
-    sound: readSound(loaded.view.launcherDir)
+    theme: readTheme(loaded.view.launcherDir)
   })
   const { project, launcherDir } = view
   if (!project || !launcherDir) return view
@@ -199,11 +196,6 @@ export function registerWindowHandlers(): void {
   handle('setTheme', (e, arg) => {
     const dir = windows.get(e.sender.id)?.view?.launcherDir
     if (dir && isTheme(arg)) saveTheme(dir, arg)
-  })
-  handle('setSound', (e, arg) => {
-    const dir = windows.get(e.sender.id)?.view?.launcherDir
-    const sound = parseSound(arg)
-    if (dir && sound) saveSound(dir, sound)
   })
   // 「待たずに閉じる」: 待っている beforeClose の子プロセスを止める（止まれば prepareClose が終わり、閉じる）
   handle('closeNow', (e) => {

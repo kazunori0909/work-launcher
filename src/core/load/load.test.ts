@@ -391,7 +391,10 @@ describe('項目の誤りは、その項目だけエラーにする', () => {
   sort: date
   files: ['*.wav', '*.ogg']
   expanded: true
+  width: 50%
 - { sounds: audio, expanded: はい }
+- { sounds: audio, width: 400 }
+- { sounds: audio, width: 広い }
 `)
     expect(items[0]).toEqual({ kind: 'sounds', path: 'audio', sort: 'name', expanded: false })
     expect(items[1]).toEqual({
@@ -399,9 +402,12 @@ describe('項目の誤りは、その項目だけエラーにする', () => {
       path: 'audio',
       sort: 'date',
       files: ['*.wav', '*.ogg'],
-      expanded: true
+      expanded: true,
+      width: '50%'
     })
     expect(errorMessage(items[2])).toContain('expanded')
+    expect(items[3]).toMatchObject({ width: '400px' })
+    expect(errorMessage(items[4])).toContain('width')
   })
 
   it('アラートの項目を読む', async () => {

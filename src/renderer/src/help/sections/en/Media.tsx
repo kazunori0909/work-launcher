@@ -80,7 +80,8 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
       <Code lang="yaml">{`- sounds: assets/audio        # relative to the working folder; absolute paths such as C:\\… also work
   expanded: true              # open all headings at first (default false: closed)
   sort: date                  # newest first (default name: by name)
-  files: ['*.wav', '*.ogg']   # only to narrow down (default: all audio formats below)`}</Code>
+  files: ['*.wav', '*.ogg']   # only to narrow down (default: all audio formats below)
+  width: 50%                  # frame width (default: up to 620px). Two at 50% sit side by side`}</Code>
       <Table
         head={['Type', 'Extensions', 'On click']}
         rows={[
@@ -89,10 +90,9 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
       <p>
-        The volume (click the speaker to mute) and loop in the top bar are one setting for the
-        launcher. With two sounds items, both use the same values, and a change in either applies to
-        both. The app on this PC remembers them per project (they are not written to the settings
-        files).
+        The volume (click the speaker to mute), loop and speed (0.5–2×, pitch unchanged) in the top
+        bar are shared by all sounds items. With two sounds items, both use the same values, and a
+        change in either applies to both. They are not remembered: reopening the window resets them.
       </p>
       <Fold title="Details">
         <p>

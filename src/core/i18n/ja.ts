@@ -321,6 +321,7 @@ export const ja = {
     soundsMute: '消音',
     soundsCount: (n: number) => `${n} ファイル`,
     soundsLoop: 'ループ',
+    soundsRate: '再生速度',
     soundsPlay: '再生',
     soundsStop: '停止',
     soundsSeek: '再生位置',

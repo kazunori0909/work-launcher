@@ -1,9 +1,11 @@
-import { useContext, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { galleryKey } from '../../../core/gallery'
 import { t } from '../../../core/i18n'
-import { galleryFileUrl } from '../../../core/markdown'
+import { SOUND_RATES } from '../../../core/sound'
 import type { GalleryFile, GalleryListing, GallerySection, Item } from '../../../core/types'
+import { useDismiss } from '../hooks/useDismiss'
+import { widthStyle } from '../lib/itemWidth'
 import {
   formatTime,
   play,
@@ -72,37 +74,40 @@ function Sounds({
   const total = listing.sections.reduce((n, s) => n + s.files.length, 0)
   const name = item.path.split(/[\\/]/).filter(Boolean).pop() ?? item.path
   const rowProps: RowProps = { listing, owner, onOpen }
+  // 外側でページの中の幅（width・既定は1行を占める）を決め、内側の枠は中身に合う幅までにする
   return (
-    <div className="item-sounds">
-      <div className="sounds-header">
-        <button
-          type="button"
-          className="sounds-title"
-          data-tooltip={t().ui.galleryOpenFolder}
-          onClick={() => onOpen('')}
-        >
-          <Icon name="folder-open" size={14} />
-          <span>{name}</span>
-        </button>
-        <span className="sounds-total">{t().ui.soundsCount(total)}</span>
-        <SoundControls />
-      </div>
-      {total === 0 ? (
-        <div className="sounds-empty">{t().ui.galleryEmpty}</div>
-      ) : (
-        <div className="sounds-list">
-          {listing.sections.map((section) => (
-            <Section
-              key={section.dir}
-              section={section}
-              open={toggled[section.dir] ?? item.expanded}
-              onToggle={(open) => setToggled((prev) => ({ ...prev, [section.dir]: open }))}
-              {...rowProps}
-            />
-          ))}
+    <div className="item-sounds-slot" style={widthStyle(item.width)}>
+      <div className="item-sounds">
+        <div className="sounds-header">
+          <button
+            type="button"
+            className="sounds-title"
+            data-tooltip={t().ui.galleryOpenFolder}
+            onClick={() => onOpen('')}
+          >
+            <Icon name="folder-open" size={14} />
+            <span>{name}</span>
+          </button>
+          <span className="sounds-total">{t().ui.soundsCount(total)}</span>
+          <SoundControls />
         </div>
-      )}
-      {listing.truncated && <div className="sounds-empty">{t().ui.galleryTruncated}</div>}
+        {total === 0 ? (
+          <div className="sounds-empty">{t().ui.galleryEmpty}</div>
+        ) : (
+          <div className="sounds-list">
+            {listing.sections.map((section) => (
+              <Section
+                key={section.dir}
+                section={section}
+                open={toggled[section.dir] ?? item.expanded}
+                onToggle={(open) => setToggled((prev) => ({ ...prev, [section.dir]: open }))}
+                {...rowProps}
+              />
+            ))}
+          </div>
+        )}
+        {listing.truncated && <div className="sounds-empty">{t().ui.galleryTruncated}</div>}
+      </div>
     </div>
   )
 }
@@ -150,7 +155,7 @@ function Section({
   )
 }
 
-/** 音量とループ。値は sounds 項目で共用し、どれかで変えると全部に効く */
+/** 音量・ループ・再生速度。値は sounds 項目で共用し、どれかで変えると全部に効く */
 function SoundControls(): React.JSX.Element {
   const { sound, onChange } = useContext(SoundContext)
   // 消音を戻すときの音量
@@ -186,6 +191,7 @@ function SoundControls(): React.JSX.Element {
         data-tooltip={`${t().ui.soundsVolume}: ${percent}%`}
         onChange={(e) => onChange({ ...sound, volume: Number(e.currentTarget.value) / 100 })}
       />
+      <RateMenu rate={sound.rate} onChange={(rate) => onChange({ ...sound, rate })} />
       <button
         type="button"
         className={`sounds-icon-button${sound.loop ? ' on' : ''}`}
@@ -200,13 +206,70 @@ function SoundControls(): React.JSX.Element {
   )
 }
 
+/** 1.0×・0.75× のように、小数点以下を1桁は出す */
+const rateLabel = (rate: number): string => `${Number.isInteger(rate) ? rate.toFixed(1) : rate}×`
+
+/** 再生速度。いまの速度（1×）を出し、押すと速度の一覧を出す */
+function RateMenu({
+  rate,
+  onChange
+}: {
+  rate: number
+  onChange(rate: number): void
+}): React.JSX.Element {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useDismiss(
+    open,
+    ref,
+    useCallback(() => setOpen(false), [])
+  )
+  const title = `${t().ui.soundsRate}: ${rateLabel(rate)}`
+  return (
+    <div className="sounds-rate" ref={ref}>
+      <button
+        type="button"
+        className={`sounds-rate-button${rate !== 1 ? ' on' : ''}`}
+        aria-label={title}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        data-tooltip={open ? undefined : title}
+        onClick={() => setOpen(!open)}
+      >
+        {rateLabel(rate)}
+      </button>
+      {open && (
+        <div className="menu-switch-list" role="menu">
+          {SOUND_RATES.map((r) => (
+            <button
+              key={r}
+              type="button"
+              role="menuitemradio"
+              aria-checked={r === rate}
+              onClick={() => {
+                setOpen(false)
+                if (r !== rate) onChange(r)
+              }}
+            >
+              <span className="menu-switch-check">
+                {r === rate && <Icon name="check" size={14} />}
+              </span>
+              {rateLabel(r)}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function SoundRow({
   file,
   listing,
   owner,
   onOpen
 }: RowProps & { file: GalleryFile }): React.JSX.Element {
-  const url = galleryFileUrl(listing.id, file.path, file.mtime)
+  const url = useContext(EmbedContext).fileUrl(listing, file)
   const player = usePlayer()
   const active = player.owner === owner && player.url === url
   const [row, setRow] = useState<HTMLDivElement | null>(null)
@@ -249,6 +312,10 @@ function SoundRow({
           {file.name}
         </button>
       </span>
+      <span className="sounds-time">
+        {formatTime(current, short)} / {total !== undefined ? formatTime(total, short) : '-:--'}
+      </span>
+      {/* ▶ はバーの隣に置く（位置を決めてから押すまでの移動を短くする） */}
       <button
         type="button"
         className="sounds-play"
@@ -257,9 +324,6 @@ function SoundRow({
       >
         <Icon name={active ? 'square' : 'play'} size={12} />
       </button>
-      <span className="sounds-time">
-        {formatTime(current, short)} / {total !== undefined ? formatTime(total, short) : '-:--'}
-      </span>
       {failed ? (
         <span className="sounds-failed">
           <Icon name="circle-exclamation-point" size={14} />

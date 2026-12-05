@@ -79,7 +79,8 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
       <Code lang="yaml">{`- sounds: assets/audio        # 相対パスは作業フォルダから。C:\\… などの絶対パスも書ける
   expanded: true              # 見出しを最初から全部開いておく（既定は false: 閉じておく）
   sort: date                  # 新しい順（既定は name: 名前の順）
-  files: ['*.wav', '*.ogg']   # 絞り込むときだけ書く（省略時は下の表の音声を全部出す）`}</Code>
+  files: ['*.wav', '*.ogg']   # 絞り込むときだけ書く（省略時は下の表の音声を全部出す）
+  width: 50%                  # 枠の幅（省略時は 620px まで）。50% を2つで横に並ぶ`}</Code>
       <Table
         head={['種類', '拡張子', '押したとき']}
         rows={[
@@ -88,9 +89,9 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
       <p>
-        上の帯の音量（スピーカーを押すと消音）とループは、ランチャーで1つの設定です。sounds
-        を2つ置いても同じ値を使い、どちらで変えても両方に効きます。値は、この PC
-        のアプリに案件ごとに覚えます（設定ファイルには書きません）。
+        上の帯の音量（スピーカーを押すと消音）・ループ・再生速度（0.5〜2
+        倍。音の高さは変わりません）は、sounds で共通の設定です。sounds
+        を2つ置いても同じ値を使い、どちらで変えても両方に効きます。値は覚えておかず、ウィンドウを開き直すと元に戻ります。
       </p>
       <Fold title="細かいきまり">
         <p>

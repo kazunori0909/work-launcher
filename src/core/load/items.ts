@@ -67,8 +67,8 @@ const alert = (level: AlertKind): KindSpec => ({
   })
 })
 
-/** image の width。数値は px、`50%` のような文字列は割合。`300px` とも書ける */
-function imageWidth(raw: unknown, problem: (message: string) => void): string | undefined {
+/** image・sounds の width。数値は px、`50%` のような文字列は割合。`300px` とも書ける */
+function itemWidth(raw: unknown, problem: (message: string) => void): string | undefined {
   if (raw === undefined) return undefined
   if (typeof raw === 'number' && raw > 0) return `${raw}px`
   if (typeof raw === 'string') {
@@ -209,7 +209,7 @@ const KINDS = {
     read: (f) => {
       const zoom = f.raw.zoom ?? true
       if (typeof zoom !== 'boolean') f.problem(t().load.notBoolean('zoom'))
-      const width = imageWidth(f.raw.width, f.problem)
+      const width = itemWidth(f.raw.width, f.problem)
       return {
         kind: 'image',
         id: f.common.id,
@@ -246,9 +246,10 @@ const KINDS = {
     }
   },
   sounds: {
-    keys: ['id', 'sort', 'files', 'expanded'],
+    keys: ['id', 'sort', 'files', 'expanded', 'width'],
     read: (f) => {
       const files = galleryFiles(f.raw.files, f.problem)
+      const width = itemWidth(f.raw.width, f.problem)
       const expanded = f.raw.expanded ?? false
       if (typeof expanded !== 'boolean') f.problem(t().load.notBoolean('expanded'))
       return {
@@ -257,7 +258,8 @@ const KINDS = {
         path: f.req('sounds'),
         sort: oneOf(f.raw.sort, 'sort', GALLERY_SORTS, f.problem),
         ...(files ? { files } : {}),
-        expanded: expanded === true
+        expanded: expanded === true,
+        ...(width !== undefined ? { width } : {})
       }
     }
   },

@@ -1,31 +1,14 @@
-// sounds 項目で共用する音量とループ。案件フォルダごとにアプリのユーザーデータへ記憶する（テーマと同じ）
+// sounds 項目で共用する音量・ループ・再生速度。記憶はせず、ウィンドウを開いている間だけ持つ
 
 export interface SoundSettings {
   /** 0〜1 */
   volume: number
   loop: boolean
+  /** 再生速度（SOUND_RATES のどれか。1 が標準） */
+  rate: number
 }
 
-export const DEFAULT_SOUND: SoundSettings = { volume: 1, loop: false }
+/** 選べる再生速度 */
+export const SOUND_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const
 
-export function parseSound(raw: unknown): SoundSettings | undefined {
-  if (typeof raw !== 'object' || raw === null) return undefined
-  const { volume, loop } = raw as Record<string, unknown>
-  if (typeof volume !== 'number' || !(volume >= 0 && volume <= 1) || typeof loop !== 'boolean') {
-    return undefined
-  }
-  return { volume, loop }
-}
-
-/** 記憶した表（案件フォルダ → 設定）。形の合わない値は捨てる */
-export type SoundStore = Record<string, SoundSettings>
-
-export function parseSoundStore(raw: unknown): SoundStore | undefined {
-  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined
-  return Object.fromEntries(
-    Object.entries(raw).flatMap(([key, value]) => {
-      const sound = parseSound(value)
-      return sound ? [[key, sound]] : []
-    })
-  )
-}
+export const DEFAULT_SOUND: SoundSettings = { volume: 1, loop: false, rate: 1 }

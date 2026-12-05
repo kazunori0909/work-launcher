@@ -1,16 +1,34 @@
 /*
  * サウンドギャラリー（sounds 項目）。サブフォルダは字下げせず、パスの見出しで区切る。
- * ファイルの行は「名前・▶・時間・バー」の順。名前と時間の列の幅を揃え、▶ とバーの位置をどの行でも同じにする
+ * ファイルの行は「名前・時間・▶・バー」の順。名前と時間の列の幅を揃え、▶ とバーの位置をどの行でも同じにする
  */
 
-.item-sounds {
-  overflow: hidden;
+/* 既定は1行を占め、枠は中身（名前・時間・▶・バー）に合う幅まで。width を書くとその幅にする */
+.item-sounds-slot {
   flex-basis: 100%;
   min-width: 0;
+}
+
+.item-sounds-slot[style] {
+  flex-basis: auto;
+  max-width: 100%;
+}
+
+.item-sounds {
+  max-width: 620px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
   font-size: 13px;
+}
+
+.item-sounds-slot[style] .item-sounds {
+  max-width: none;
+}
+
+/* width を書いて広くしたときは、バーも少し長くしてよい */
+.item-sounds-slot[style] .sounds-seek {
+  max-width: 320px;
 }
 
 .item-sounds button {
@@ -25,6 +43,8 @@
   padding: 6px 8px 6px 12px;
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--text) 3%, var(--surface));
+  /* 枠は速度の一覧をはみ出させるため overflow で切らない。帯の角は枠に合わせて丸める */
+  border-radius: 7px 7px 0 0;
 }
 
 .sounds-title {
@@ -79,6 +99,40 @@
 }
 
 .sounds-icon-button.on {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+/* 再生速度。いまの速度を文字で出し、押すと一覧（MenuSwitch と同じ見た目）を出す */
+.sounds-rate {
+  position: relative;
+}
+
+.sounds-rate-button {
+  min-width: 40px;
+  height: 28px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* .item-sounds button の font: inherit より強くする */
+.item-sounds .sounds-rate-button {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.sounds-rate-button:hover,
+.sounds-rate-button[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+.sounds-rate-button.on {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent);
 }
@@ -255,6 +309,8 @@
   flex: 1;
   align-items: center;
   min-width: 60px;
+  /* 広いウィンドウで長くしすぎない（位置を合わせやすく、▶ からも近い長さ） */
+  max-width: 240px;
   height: 100%;
   cursor: pointer;
   touch-action: none;
@@ -314,6 +370,7 @@
   color: var(--muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+  text-align: right;
   white-space: nowrap;
 }
 
