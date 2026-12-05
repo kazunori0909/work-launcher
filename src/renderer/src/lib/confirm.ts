@@ -7,7 +7,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog'
  * 初期のボタンはキャンセル（Enter を押し違えても動かさない）。ブラウザの confirm と OS のダイアログは、
  * 初期のボタンが OK だったり、選ばれているボタンが見えなかったりするので使わない
  */
-export function askConfirm(message: string): Promise<boolean> {
+export function askConfirm(message: string, note?: string): Promise<boolean> {
   const host = document.body.appendChild(document.createElement('div'))
   const root = createRoot(host)
   return new Promise((resolve) => {
@@ -16,6 +16,6 @@ export function askConfirm(message: string): Promise<boolean> {
       host.remove()
       resolve(ok)
     }
-    root.render(createElement(ConfirmDialog, { message, onClose: close }))
+    root.render(createElement(ConfirmDialog, { message, note, onClose: close }))
   })
 }

@@ -1238,6 +1238,17 @@ body {
   font-size: 12px;
 }
 
+/* 確認の下の「体験ページのため〜」（site/src/confirm.ts）。本物の確認と見間違えないよう、赤で目立たせる */
+.confirm .confirm-note {
+  margin-top: -8px;
+  padding: 6px 10px;
+  border: 1px solid var(--error);
+  border-radius: 6px;
+  background: var(--error-bg);
+  color: var(--text);
+  font-size: 12px;
+}
+
 .s-try-page {
   flex: 1;
   min-height: 0;
