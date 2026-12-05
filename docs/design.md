@@ -109,6 +109,21 @@
   docs の章へのリンクで来た人にも合わせるため、全ページで効かせる（トップだけの案は採らなかった）。自動で決めた言語は記憶しない。
   クローラーは移さない（Googlebot は英語のブラウザとして動き、日本語のページが検索に載りにくくなる）。記憶できないブラウザでも移さない（選んでも戻されるため）（由来: [Phase 42](archive/phase42-site-lang-detect/PLAN.md)）
 
+## コードの構成
+
+- プロセスの区切り（core / main / preload / renderer）を上に残し、その中を同じ名前の機能のフォルダに分ける。
+  機能ごとにプロセスをまたいで置く案（`features/git/{core,main,renderer}/`）は、electron-vite の入口と tsconfig（node 用・web 用）が
+  プロセス単位に分かれていて設定が複雑になり、core を Electron から切り離すこともフォルダで守れなくなるので採らなかった（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- 画面は hook を ViewModel（状態と操作を返す）、コンポーネントを View として扱い、表示・hook・CSS を使う機能のフォルダに一緒に置く。
+  厳密な MVVM（ViewModel のクラスと双方向のバインド）と、状態管理のライブラリは入れない（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- 再 export するだけの `index.ts`（barrel）は作らない（循環参照とビルドの遅さの元になる）。import は相対パスにし、`@core` などの別名は足さない。
+  scripts/ が core・main のファイルを直接読み込んでいて、別名を足すとそちらの解決まで設定することになるため（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- 依存の向きは ESLint の `no-restricted-imports` で見張る（core は electron・main・preload・renderer を、画面は electron・main を読まない）。
+  `features/` どうしの依存は縛らない。page は項目を描く組み立て役として、embed・media・git・console をまとめて使う（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- CSS は機能のフォルダに置き、読み込みは `styles/index.css` に1か所で並べる。並び順が後勝ちの順になっているため（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+- `update/changelog.ts` と `update/update.ts` の `compareVersions` は写しのままにする。changelog.ts は release-notes.mjs から
+  Node が型を外して直接読むので、拡張子の無い相対の import が書けない（由来: [Phase 47](archive/phase47-folder-structure/PLAN.md)）
+
 ## CI と開発の進め方
 
 - ブランチは GitHub Flow にする。`main` 1本に PR でマージし、リリースはタグで決める（ルールは CLAUDE.md の「ブランチとリリース」）。
