@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { galleryKey, viewableFiles } from '../../../core/gallery'
+import { folderName, galleryKey, viewableFiles } from '../../../core/gallery'
 import { t } from '../../../core/i18n'
 import type { GalleryFile, GalleryListing, Item } from '../../../core/types'
 import { EmbedContext } from './embedContext'
@@ -53,14 +53,20 @@ function Gallery({
 
   return (
     <div className={`item-gallery ${item.layout}`} style={style}>
-      {total === 0 && (
-        <div className="item-gallery-note">
-          {t().ui.galleryEmpty}
-          <button type="button" className="link" onClick={() => onOpen('')}>
-            {t().ui.galleryOpenFolder}
-          </button>
-        </div>
-      )}
+      {/* 見出し（フォルダ名・件数）。押すとフォルダを開く（sounds の上の帯と同じ） */}
+      <div className="gallery-header">
+        <button
+          type="button"
+          className="gallery-title"
+          data-tooltip={t().ui.galleryOpenFolder}
+          onClick={() => onOpen('')}
+        >
+          <Icon name="folder-open" size={14} />
+          <span>{folderName(item.path)}</span>
+        </button>
+        <span className="gallery-total">{t().ui.fileCount(total)}</span>
+      </div>
+      {total === 0 && <div className="item-gallery-note">{t().ui.galleryEmpty}</div>}
       {listing.sections.map(
         (section) =>
           section.files.length > 0 && (

@@ -58,7 +58,7 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
       <p>
         Unlike image, the folder may be outside the launcher folder. When files are added to or
         removed from the folder, the gallery updates. To make a whole page a gallery, put only a
-        gallery on that page.
+        gallery on that page. Click the folder name at the top to open the folder.
       </p>
       <Fold title="Details">
         <p>
@@ -90,9 +90,10 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
       <p>
-        The volume (click the speaker to mute), loop and speed (0.5–2×, pitch unchanged) in the top
-        bar are shared by all sounds items. With two sounds items, both use the same values, and a
-        change in either applies to both. They are not remembered: reopening the window resets them.
+        Click the folder name on the left of the top bar to open the folder. The volume (click the
+        speaker to mute), loop and speed (0.5–2×, pitch unchanged) on the right are shared by all
+        sounds items. With two sounds items, both use the same values, and a change in either
+        applies to both. They are not remembered: reopening the window resets them.
       </p>
       <Fold title="Details">
         <p>

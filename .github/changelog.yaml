@@ -6,6 +6,11 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
+- version: unreleased
+  added:
+    - ja: '`gallery` の上にフォルダ名とファイルの数を出し、フォルダ名を押すとそのフォルダを開けるようにしました（`sounds` の上の帯と同じです）。'
+      en: 'A `gallery` now shows the folder name and the number of files at the top; click the folder name to open the folder (as in the top bar of `sounds`).'
+
 - version: 0.9.0
   date: 2026-12-05
   summary:

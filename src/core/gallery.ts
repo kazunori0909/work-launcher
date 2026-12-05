@@ -115,3 +115,8 @@ export function viewableFiles(listing: GalleryListing): GalleryFile[] {
     s.files.filter((f) => f.media === 'image' || f.media === 'video')
   )
 }
+
+/** gallery・sounds の見出しに出すフォルダ名（パスの最後の部分） */
+export function folderName(path: string): string {
+  return path.split(/[\\/]/).filter(Boolean).pop() ?? path
+}

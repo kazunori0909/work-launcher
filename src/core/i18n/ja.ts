@@ -319,7 +319,7 @@ export const ja = {
       `サウンドギャラリー: ${p}（アプリで開くと、フォルダの音声を並べます）`,
     soundsVolume: '音量',
     soundsMute: '消音',
-    soundsCount: (n: number) => `${n} ファイル`,
+    fileCount: (n: number) => `${n} ファイル`,
     soundsLoop: 'ループ',
     soundsRate: '再生速度',
     soundsPlay: '再生',
