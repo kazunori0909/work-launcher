@@ -34,9 +34,9 @@ src/core/      # Electron 非依存のロジック（vitest でテスト）
 src/main/      # Electron メインプロセス。ウィンドウごとの状態は session.ts。Info のツールの取り方は toolVersion.ts（Electron 非依存）
 src/preload/   # プリロード（core/ipc.ts の約束を ipcRenderer につなぐだけ）
 src/renderer/  # 画面（React）。hooks/ は App の状態、lib/ はコンポーネントでない処理（アイコン・色付け）、styles/ は画面ごとの CSS
-  help/        #   組み込みのヘルプ（Web サイトでも描く）。章は sections/<言語>/（一覧は各 index.ts）、書き方の例は examples.ts と examples.en.ts。アプリ / Web の出し分けは parts.tsx の OnlyApp・OnlyWeb
+  help/        #   組み込みのヘルプ（Web サイトでも描く）。章は sections/<言語>/（一覧は各 index.ts）、書き方の例は examples.ts と examples.en.ts（YAML だけを書き、項目はビルドで作る: scripts/helpItems.ts）。アプリ / Web の出し分けは parts.tsx の OnlyApp・OnlyWeb
 build/ resources/  # アイコン等（electron-builder 用）。アイコンの元は build/icons/*.svg（npm run icons で書き出す）
-scripts/     # 開発用のスクリプト（make-icons.mjs・ビルドでライセンス一覧を作る licenses.mjs・個人情報チェック check-personal-info.mjs・ツールの取得の確認 check-tools.mjs・Release 本文を作る release-notes.mjs）
+scripts/     # 開発用のスクリプト（make-icons.mjs・ビルドでライセンス一覧を作る licenses.mjs・個人情報チェック check-personal-info.mjs・ツールの取得の確認 check-tools.mjs・Release 本文を作る release-notes.mjs・ヘルプの例の YAML を項目にする helpItems.ts）
 site/        # GitHub Pages のサイト（Astro）。章の本文はヘルプのものを描き、トップなど Web だけのページを足す。文言は src/i18n.ts。
              #   アプリの icons.ts・embed.tsx（JS を小さくする）と confirm.ts（体験ページの注意書き）をビルドで差し替える（astro.config.mjs）
 examples/sample/  # 動作確認用の案件（開発中は既定でこれを開く）

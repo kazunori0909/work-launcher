@@ -1,6 +1,7 @@
 import { resolve } from 'path'
 import { defineConfig } from 'electron-vite'
 import react from '@vitejs/plugin-react'
+import { helpItems } from './scripts/helpItems'
 import { thirdPartyLicenses } from './scripts/licenses.mjs'
 
 // アプリに入るライブラリ（3つのビルドで共有し、最後の renderer が書き出す）
@@ -28,6 +29,6 @@ export default defineConfig({
         '@renderer': resolve('src/renderer/src')
       }
     },
-    plugins: [react(), thirdPartyLicenses(bundled, { write: true })]
+    plugins: [react(), helpItems(), thirdPartyLicenses(bundled, { write: true })]
   }
 })

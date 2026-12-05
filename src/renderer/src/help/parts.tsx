@@ -2,7 +2,7 @@ import { Children, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { buildUrl, execKindFor, expandSelect, itemAt, resolveSelections } from '../../../core/items'
 import { resetValues } from '../../../core/itemState'
-import type { Project } from '../../../core/types'
+import type { Item, Project } from '../../../core/types'
 import { highlight } from '../lib/highlight'
 import type { CodeLang } from '../lib/highlight'
 import { ItemList } from '../components/PageView'
@@ -11,6 +11,7 @@ import { Alert } from '../components/Alert'
 import { Icon } from '../components/Icon'
 import type { AlertKind } from '../../../core/alert'
 import type { SelectContextValue } from '../components/selectContext'
+import { itemsOf } from './exampleItems'
 import type { Cheat, Example } from './examples'
 import { t } from '../../../core/i18n'
 import { useHelpTarget } from './target'
@@ -169,9 +170,7 @@ const NOT_RUNNING = new Set<string>()
 const NO_ACTION = (): void => {}
 
 /** 見本の select は案件の値と混ぜず、見本ごとに値を持つ。reset は reset の項目を押したとき */
-function useSampleSelections(
-  items: Example['items']
-): SelectContextValue & { reset(ids: string[]): void } {
+function useSampleSelections(items: Item[]): SelectContextValue & { reset(ids: string[]): void } {
   const [chosen, setChosen] = useState<Record<string, string>>({})
   return useMemo(() => {
     const project: Project = {
@@ -251,7 +250,8 @@ function CheatCells({
   example: Example
   platform: string
 }): React.JSX.Element {
-  const selections = useSampleSelections(example.items)
+  const items = itemsOf(example)
+  const selections = useSampleSelections(items)
   return (
     <>
       <td>
@@ -263,7 +263,7 @@ function CheatCells({
         ) : (
           <SelectContext.Provider value={selections}>
             <ItemList
-              items={example.items}
+              items={items}
               platform={platform}
               running={NOT_RUNNING}
               onActivate={NO_ACTION}
@@ -286,11 +286,12 @@ export function SampleView({
   example: Example
   platform: string
 }): React.JSX.Element {
-  const selections = useSampleSelections(example.items)
+  const items = itemsOf(example)
+  const selections = useSampleSelections(items)
   const [ran, setRan] = useState<{ label: string; value: string }>()
 
   const activate = (path: number[]): void => {
-    const item = itemAt(example.items, path)
+    const item = itemAt(items, path)
     const expand = (v: string): string => expandSelect(v, selections.values).value
     if (item?.kind === 'reset') {
       selections.reset(item.ids)
@@ -319,12 +320,7 @@ export function SampleView({
       <div className="preview">
         <span className="preview-label">{t().help.preview}</span>
         <SelectContext.Provider value={selections}>
-          <ItemList
-            items={example.items}
-            platform={platform}
-            running={NOT_RUNNING}
-            onActivate={activate}
-          />
+          <ItemList items={items} platform={platform} running={NOT_RUNNING} onActivate={activate} />
         </SelectContext.Provider>
         {ran !== undefined && (
           <div className="preview-ran">

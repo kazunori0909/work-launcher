@@ -18,7 +18,8 @@ export function helpIconNames(): string[] {
     'site/src/components/TryLauncher.tsx',
     'src/renderer/src/components/GitTable.tsx'
   ]) {
-    for (const m of read(file).matchAll(/icon: '([a-z0-9-]+)'/g)) names.add(m[1])
+    // 見本の YAML は icon: hammer、TS は icon: 'hammer' と書く
+    for (const m of read(file).matchAll(/icon: '?([a-z0-9-]+)'?/g)) names.add(m[1])
   }
   // 体験ページで描く画面の部品（<Icon name="…"> と name={… ? '…' : '…'}）
   for (const file of [

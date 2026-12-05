@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config'
+import { helpItems } from './scripts/helpItems'
 
 export default defineConfig({
+  plugins: [helpItems()],
   test: {
     include: ['src/**/*.test.ts', 'site/*.test.ts'],
     // テストファイルごとに作業プロセスを作り直さない（全体で約 4 割速い）。
