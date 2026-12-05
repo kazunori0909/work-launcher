@@ -6,6 +6,22 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
+- version: 0.9.0
+  date: 2026-12-05
+  summary:
+    ja: フォルダを書くだけで、中の音声を一覧にして聞けるサウンドギャラリーの項目を足しました。
+    en: Added a sound gallery item that lists the audio files in a folder so you can play them, just by giving its path.
+  added:
+    - ja: '`sounds` で、フォルダの音声（wav・mp3・ogg・m4a・flac・opus・aac）を一覧にして聞けるようにしました。サブフォルダは `bgm / battle` のようなパスの見出しで区切り、見出しは `expanded: true` で最初から開けます。行ごとに ▶ で鳴らし、バーで聞く位置を変えられます（バーを動かしても鳴り始めません）。'
+      en: '`sounds` lists the audio files in a folder (wav, mp3, ogg, m4a, flac, opus, aac) so you can play them. Subfolders are separated by path headings such as `bgm / battle`, which `expanded: true` opens at first. Play each row with ▶ and use the bar to change the position (moving the bar does not start playback).'
+    - ja: sounds の上の帯で、音量・ループ・再生速度（0.5〜2.0 倍）を変えられるようにしました。値は sounds の項目どうしで共通です。
+      en: The bar at the top of a sounds item sets the volume, loop and playback speed (0.5–2.0×). The values are shared by all sounds items.
+    - ja: '`sounds` に `width` を書けるようにしました。書き方は `image` と同じで、50% を2つ書けば横に並びます。'
+      en: '`sounds` accepts `width`, written the same way as for `image`; two at 50% sit side by side.'
+  fixed:
+    - ja: '`gallery` の `files` で音声を選んだとき、画像として出そうとして壊れた表示になっていたので、押すと既定のアプリで開くようにしました。'
+      en: 'When `files` in a `gallery` selected audio files, they were shown as broken images. They now open in the default app when clicked.'
+
 - version: 0.8.0
   date: 2026-12-04
   summary:
