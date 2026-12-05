@@ -37,7 +37,7 @@ import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/
 import type { DemoItem } from '../try/demo'
 import { fakeGit, GIT_DEMO } from '../try/gitDemo'
 import type { GitDemoEvent } from '../try/gitDemo'
-import { MEDIA_TABS, mediaFileUrl, mediaListings } from '../try/mediaDemo'
+import { MEDIA_TABS, mediaFileUrl, mediaListings, mediaTab } from '../try/mediaDemo'
 import type { MediaTab } from '../try/mediaDemo'
 import { DEMO_CURRENT, DEMO_NEXT, fakeUpdate } from '../try/updateDemo'
 import type { UpdateDemoEvent } from '../try/updateDemo'
@@ -158,7 +158,7 @@ interface Bubble {
 
 type Tab = 'main' | 'git' | MediaTab | 'info'
 
-const isMediaTab = (tab: string): tab is MediaTab => tab in MEDIA_TABS
+const isMediaTab = (tab: string): tab is MediaTab => (MEDIA_TABS as readonly string[]).includes(tab)
 
 /** git の表で押したものの名前（吹き出しの「〜を押した」） */
 function gitActionLabel(event: GitDemoEvent, lang: Lang): string {
@@ -320,8 +320,9 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
     ...git,
     ...update,
     // sounds の見出しのフォルダ名を押したとき（音声でないファイルは、この体験ページでは出さない）
-    galleryOpen: (pageId: string, _path: number[], file: string) => {
-      const folder = isMediaTab(pageId) ? MEDIA_TABS[pageId].item.path : ''
+    galleryOpen: (pageId: string, path: number[], file: string) => {
+      const item = isMediaTab(pageId) ? mediaTab(pageId, lang).items[path[0]] : undefined
+      const folder = item?.kind === 'gallery' || item?.kind === 'sounds' ? item.path : ''
       const app = platform === 'win32' ? m.explorer : m.finder
       chat.say(m.clicked(file || folder), <p>{file ? m.file : m.folder(app)}</p>)
       return Promise.resolve({})
@@ -440,7 +441,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
         m.openedTab(next === 'gallery' ? m.galleryTab : m.soundsTab),
         <>
           <p>{m[next].tab}</p>
-          <Code lang="yaml">{MEDIA_TABS[next].yaml}</Code>
+          <Code lang="yaml">{mediaTab(next, lang).yaml}</Code>
           <p>{m[next].press}</p>
         </>
       )
@@ -559,7 +560,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
                   <PageContext.Provider value={mediaPage}>
                     <SoundContext.Provider value={soundContext}>
                       <ItemList
-                        items={[MEDIA_TABS[tab].item]}
+                        items={mediaTab(tab, lang).items}
                         platform={platform}
                         running={running}
                         onActivate={() => {}}

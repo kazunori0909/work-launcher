@@ -244,10 +244,11 @@
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
-/* 名前の列。見出しの ▸ の幅だけ下げ、見出しの文字と揃える */
+/* 名前の列。見出しの ▸ の幅だけ下げ、見出しの文字と揃える。
+   下限は width: 50% などの狭い枠でも、時間・▶・バーが行に収まる幅にする */
 .sounds-lead {
   display: flex;
-  flex: 0 0 clamp(160px, 32%, 360px);
+  flex: 0 0 clamp(100px, 32%, 360px);
   gap: 6px;
   align-items: center;
   min-width: 0;
