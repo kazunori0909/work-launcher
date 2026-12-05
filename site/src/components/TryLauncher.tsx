@@ -13,6 +13,8 @@ import {
 } from '../../../src/core/items'
 import type { RunEvent } from '../../../src/core/ipc'
 import type { ExecKind, Item, Project } from '../../../src/core/types'
+import { LATEST_RELEASE_PAGE } from '../../../src/core/update'
+import type { UpdateState, UpdateView } from '../../../src/core/update'
 import { Console } from '../../../src/renderer/src/components/Console'
 import { EmbedContext } from '../../../src/renderer/src/components/embedContext'
 import type { EmbedContextValue } from '../../../src/renderer/src/components/embedContext'
@@ -32,11 +34,14 @@ import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/
 import type { DemoItem } from '../try/demo'
 import { fakeGit, GIT_DEMO } from '../try/gitDemo'
 import type { GitDemoEvent } from '../try/gitDemo'
+import { DEMO_CURRENT, DEMO_NEXT, fakeUpdate } from '../try/updateDemo'
+import type { UpdateDemoEvent } from '../try/updateDemo'
 import { WebHelp } from './WebHelp'
 
 // 体験ページ。左はアプリの部品で描いたランチャーの画面、右は押したときに起こることのチャット。
 // 何も実行しない。window.launcher を仮のものにして、アプリの InfoPage・コンソール（useConsole・Console）をそのまま描く。
-// Info は getInfo が仮の値を返し、コンソールは onRunEvent に仮の実行の知らせ（開始・出力・終了）を流す
+// Info は getInfo が仮の値を返し、コンソールは onRunEvent に仮の実行の知らせ（開始・出力・終了）を流す。
+// Info のアップデートの欄は、新しいバージョン（架空）があることにして動かす
 
 const PLATFORMS = [
   { value: 'win32', label: 'Windows' },
@@ -81,12 +86,12 @@ const LINE_DELAY = 350
  */
 let fakePlatform = 'win32'
 const runListeners = new Set<(event: RunEvent) => void>()
-function installFakeLauncher(platform: string, git: Record<string, unknown> | undefined): void {
+function installFakeLauncher(platform: string, extra: Record<string, unknown>): void {
   fakePlatform = platform
   if (typeof window === 'undefined') return
   Object.assign(window, {
     launcher: {
-      ...git,
+      ...extra,
       getInfo: () =>
         new Promise((resolve) => setTimeout(() => resolve(demoInfo(fakePlatform)), 400)),
       onRunEvent: (listener: (event: RunEvent) => void) => {
@@ -202,6 +207,50 @@ function explainGit(event: GitDemoEvent, platform: string, lang: Lang): ReactNod
   }
 }
 
+/** アップデートの欄で押したものの名前（吹き出しの「〜を押した」） */
+function updateActionLabel(event: UpdateDemoEvent): string {
+  const u = t().update
+  switch (event.type) {
+    case 'check':
+      return u.check
+    case 'page':
+      return u.available(DEMO_NEXT)
+    case 'download':
+      return u.download
+    case 'apply':
+      return t().confirmButtons[event.open ? 0 : 1]
+  }
+}
+
+/** アップデートの欄で押したときに起こること（Windows はインストール版、Mac は dmg） */
+function explainUpdate(event: UpdateDemoEvent, platform: string, lang: Lang): ReactNode {
+  const m = SITE[lang].try
+  const u = m.update
+  const win = platform === 'win32'
+  switch (event.type) {
+    case 'check':
+      return <p>{u.check(DEMO_NEXT)}</p>
+    case 'page':
+      return (
+        <>
+          <p>{u.page}</p>
+          <OpenHere href={LATEST_RELEASE_PAGE} label={m.tryOpen} />
+        </>
+      )
+    case 'download':
+      return win ? (
+        <>
+          <p>{u.install}</p>
+          <p>{u.portable}</p>
+        </>
+      ) : (
+        <p>{u.open}</p>
+      )
+    case 'apply':
+      return <p>{event.open ? (win ? u.applyInstall : u.applyOpen) : u.cancel}</p>
+  }
+}
+
 export function TryLauncher({ lang }: { lang: Lang }): React.JSX.Element {
   return (
     <WebHelp lang={lang}>
@@ -239,11 +288,28 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
       run: (start, lines, onExit) => fakeRun(start, lines, 0, LINE_DELAY, onExit),
       notify: (event) =>
         chat.say(m.clicked(gitActionLabel(event, lang)), explainGit(event, fakePlatform, lang), {
+          yaml: event.yaml,
           code: event.commands?.join('\n')
         })
     })
   )
-  installFakeLauncher(platform, git)
+  const [updateState, setUpdateState] = useState<UpdateState>({ status: 'idle' })
+  const [update] = useState(() =>
+    fakeUpdate({
+      setState: setUpdateState,
+      notify: (event) =>
+        chat.say(m.clicked(updateActionLabel(event)), explainUpdate(event, fakePlatform, lang))
+    })
+  )
+  const updateView = useMemo<UpdateView>(
+    () => ({
+      current: DEMO_CURRENT,
+      action: platform === 'win32' ? 'install' : 'open',
+      state: updateState
+    }),
+    [platform, updateState]
+  )
+  installFakeLauncher(platform, { ...git, ...update })
   const gitPage = useMemo<PageContextValue>(
     () => ({
       pageId: 'git',
@@ -333,6 +399,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
         <>
           <p>{m.info}</p>
           <p>{m.infoCopy(t().info.copyText)}</p>
+          <p>{m.infoUpdate(t().update.check)}</p>
         </>
       )
     }
@@ -417,7 +484,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
                       <Icon name="info" size={14} />
                       {m.infoNotice}
                     </p>
-                    <InfoPage key={`${platform}-${lang}`} />
+                    <InfoPage key={`${platform}-${lang}`} update={updateView} />
                   </>
                 ) : tab === 'git' ? (
                   <PageContext.Provider value={gitPage}>

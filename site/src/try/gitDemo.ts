@@ -19,16 +19,8 @@ const REPOS: GitRepo[] = [
 const TOOL_SH = 'command -v code >/dev/null && code . || open -a "Visual Studio Code" .'
 const TOOL_BAT = 'code .'
 
-/** 設定の書き方（scm と、ページの items の git 項目）。git タブを開いたときに見せる */
-const tabYaml = (title: string, toolLabel: string, items: string): string => `# launcher/config.yaml
-scm:
-  open:
-    - label: ${toolLabel}
-      icon: code
-      sh: ${TOOL_SH}
-      bat: ${TOOL_BAT}
-
-# ${items}
+/** ページの items の git 項目の書き方。git タブを開いたときに見せる */
+const tabYaml = (title: string, items: string): string => `# ${items}
 - git: ${title}
   repos:
     - url: https://github.com/example/backend.git
@@ -37,17 +29,28 @@ scm:
       label: frontend
     - url: https://github.com/example/docs.git`
 
+/** scm.open の1つの書き方。ツールのボタンを押したときに見せる */
+const toolYaml = (label: string): string => `- label: ${label}
+  icon: code
+  sh: ${TOOL_SH}
+  bat: ${TOOL_BAT}`
+
 /** 体験ページの git の表と、その設定の書き方 */
-export const GIT_DEMO: Record<Lang, { item: GitItem; yaml: string; toolLabel: string }> = {
+export const GIT_DEMO: Record<
+  Lang,
+  { item: GitItem; yaml: string; toolLabel: string; toolYaml: string }
+> = {
   ja: {
     item: { kind: 'git', title: 'リポジトリ', repos: REPOS },
-    yaml: tabYaml('リポジトリ', 'VS Code で開く', 'ページの items'),
-    toolLabel: 'VS Code で開く'
+    yaml: tabYaml('リポジトリ', 'ページの items'),
+    toolLabel: 'VS Code で開く',
+    toolYaml: toolYaml('VS Code で開く')
   },
   en: {
     item: { kind: 'git', title: 'Repositories', repos: REPOS },
-    yaml: tabYaml('Repositories', 'Open in VS Code', 'items of a page'),
-    toolLabel: 'Open in VS Code'
+    yaml: tabYaml('Repositories', 'items of a page'),
+    toolLabel: 'Open in VS Code',
+    toolYaml: toolYaml('Open in VS Code')
   }
 }
 
@@ -77,14 +80,14 @@ const initial = (): RepoState[] => [
 
 /**
  * 押したときに体験ページへ知らせること（吹き出しの中身は TryLauncher で作る）。
- * commands はアプリが動かすコマンド（押した側の吹き出しに添える。無ければ添えない）
+ * yaml は押したものの書き方、commands はアプリが動かすコマンド（押した側の吹き出しに添える。無ければ添えない）
  */
 export type GitDemoEvent = (
   | { type: 'run'; action: GitRunAction; branch?: string }
   | { type: 'open'; target: string; url: string }
   | { type: 'tool' }
   | { type: 'log' }
-) & { name: string; commands?: string[] }
+) & { name: string; yaml?: string; commands?: string[] }
 
 /** 履歴を取るコマンドの見た目（日時と出力の形の指定は略す） */
 const LOG_LINE = `${commandLine(['git', ...LOG_COMMAND.slice(0, 4)])} --date=… --format=…`
@@ -269,7 +272,12 @@ export function fakeGit(deps: {
     },
     gitTool: async (_page: string, _path: number[], index: number) => {
       const command = deps.platform() === 'win32' ? TOOL_BAT : TOOL_SH
-      deps.notify({ type: 'tool', name: name(index), commands: [command] })
+      deps.notify({
+        type: 'tool',
+        name: name(index),
+        yaml: GIT_DEMO[deps.lang].toolYaml,
+        commands: [command]
+      })
       return {}
     }
   }

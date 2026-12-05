@@ -8,10 +8,11 @@ import { helpIconKeys } from './helpIcons'
 const VIRTUAL = 'virtual:help-icons'
 const path = (p) => fileURLToPath(new URL(p, import.meta.url))
 
-/** アプリのモジュール → サイト用の差し替え（JS を小さくするため。それぞれのファイルの冒頭を参照） */
+/** アプリのモジュール → サイト用の差し替え（JS を小さくする・体験ページに合わせる。それぞれのファイルの冒頭を参照） */
 const REPLACE = new Map([
   [path('../src/renderer/src/lib/icons.ts'), path('./src/icons.ts')],
-  [path('../src/renderer/src/components/embed.tsx'), path('./src/embed.tsx')]
+  [path('../src/renderer/src/components/embed.tsx'), path('./src/embed.tsx')],
+  [path('../src/renderer/src/lib/confirm.ts'), path('./src/confirm.ts')]
 ])
 const SITE_FILES = new Set(REPLACE.values())
 
@@ -22,7 +23,8 @@ function replaceModules() {
     async resolveId(source, importer) {
       if (source === VIRTUAL) return `\0${VIRTUAL}`
       // 差し替え先からは本物を読む
-      if (!importer || SITE_FILES.has(importer) || !/(icons|embed)$/.test(source)) return null
+      if (!importer || SITE_FILES.has(importer) || !/(icons|embed|confirm)$/.test(source))
+        return null
       const resolved = await this.resolve(source, importer, { skipSelf: true })
       return (resolved && REPLACE.get(resolved.id)) ?? null
     },

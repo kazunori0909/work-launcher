@@ -16,13 +16,15 @@ function bySentence(message: string): React.ReactNode {
 
 /**
  * OK・キャンセルの確認。はじめはキャンセルにフォーカスを当て、Enter を押し違えても動かさない。
- * Esc・外側のクリックもキャンセルにする
+ * Esc・外側のクリックもキャンセルにする。note は本文の下に添える補足（Web サイトの体験ページの注意書き）
  */
 export function ConfirmDialog({
   message,
+  note,
   onClose
 }: {
   message: string
+  note?: string
   onClose(ok: boolean): void
 }): React.JSX.Element {
   useEffect(() => {
@@ -43,6 +45,7 @@ export function ConfirmDialog({
         onClick={(e) => e.stopPropagation()}
       >
         <p id="confirm-message">{bySentence(message)}</p>
+        {note && <p className="confirm-note">{bySentence(note)}</p>}
         <div className="confirm-buttons">
           <button type="button" className="item" autoFocus onClick={() => onClose(false)}>
             {cancel}

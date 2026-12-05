@@ -130,9 +130,27 @@ const ja = {
       '終了コードが 0 以外なので、失敗として赤く出ます。行の色分けは console.yaml の rules で決めます（ここでは WARN と ERROR の行）。',
     console: '出力と終了コードは、下のコンソールに出ます。',
     infoNotice: 'デモの値です。この PC の情報は読んでいません。',
+    confirmNote: '体験ページのため、実際には実行しません。',
     info: 'PC の情報を取って並べます（ここに出ているのは仮の値です）。設定の info に書いた環境変数・ツール・レジストリ（Windows だけ）も出ます。',
     infoCopy: (copy: string) =>
       `「${copy}」を押すと、全部をテキストで写せます。問い合わせのときに貼れます。`,
+    infoUpdate: (check: string) =>
+      `操作の行の右のアイコン（${check}）で、新しいバージョンがあるかを確かめられます。`,
+    update: {
+      check: (version: string) =>
+        `押したときだけ、GitHub の最新のリリースを読んで、新しいバージョンがあるかを確かめます。アプリが自分から確かめに行くことはありません。ここでは、架空のバージョン ${version} があることにします。`,
+      page: '変更内容（Release のページ）を、既定のブラウザで開きます。',
+      install:
+        'インストーラー（setup.exe）をダウンロードし、壊れていないかを digest で確かめます。そのあと、WorkLauncher を終了してインストーラーを起動するか確かめます。',
+      portable: 'ポータブル版では、Release のページを開きます。新しい exe に置き換えて使います。',
+      open: 'CPU に合う dmg をダウンロードし、壊れていないかを digest で確かめます。そのあと、WorkLauncher を終了して dmg を開くか確かめます。',
+      applyInstall:
+        'WorkLauncher を終了して、インストーラーを起動します。ここでは終了せず、はじめの状態に戻します。',
+      applyOpen:
+        'WorkLauncher を終了して、dmg を開きます。開いたウィンドウで、WorkLauncher を「アプリケーション」フォルダへドラッグして置き換えます。ここでは終了せず、はじめの状態に戻します。',
+      cancel:
+        '終了せずに、ダウンロードしたファイルのフォルダを開きます。もう一度ダウンロードを押すと、ダウンロードし直さずに、すぐに確認を出します。'
+    },
     platform:
       'OS によって、動くボタンが変わります。bat は Windows だけで、ほかの OS では押せません。sh は Windows では Git Bash で動きます。',
     link: '既定のブラウザで、このリンクを開きます。',
@@ -156,7 +174,7 @@ const ja = {
       folder: (app: string) => `${app}で、このリポジトリのフォルダを開きます。`,
       terminal: (app: string) => `${app}を、このリポジトリのフォルダで開きます。`,
       macTerminal: 'ターミナル',
-      tool: 'scm.open に書いたコマンドを、このリポジトリのフォルダで動かします。成功したときはコンソールに出しません。'
+      tool: 'このボタンは組み込みではなく、launcher/config.yaml の scm.open で足したものです。書いたコマンドを、このリポジトリのフォルダで動かします。成功したときはコンソールに出しません。'
     }
   },
   releases: {
@@ -300,9 +318,28 @@ const en: SiteMessages = {
       'The exit code isn’t 0, so it shows as failed in red. Line colors come from the rules in console.yaml (here, the WARN and ERROR lines).',
     console: 'The output and exit code appear in the console below.',
     infoNotice: 'These are demo values. Nothing is read from your PC.',
+    confirmNote: 'This is a demo, so nothing actually runs.',
     info: 'Collects and lists your PC’s details (the values here are made up). The environment variables, tools and registry values (Windows only) listed under info in the config appear too.',
     infoCopy: (copy: string) =>
       `Click “${copy}” to copy everything as text, ready to paste into a support request.`,
+    infoUpdate: (check: string) =>
+      `The icon at the right of the button row (${check}) checks whether a new version is available.`,
+    update: {
+      check: (version: string) =>
+        `Only when you click it, the app reads the latest release on GitHub to see whether a new version is available. It never checks on its own. Here, let’s pretend a made-up version ${version} is out.`,
+      page: 'Opens the changes (the Release page) in the default browser.',
+      install:
+        'Downloads the installer (setup.exe) and verifies it with its digest. Then asks whether to quit WorkLauncher and start the installer.',
+      portable:
+        'The portable version opens the Release page instead. Replace the exe with the new one.',
+      open: 'Downloads the dmg for your CPU and verifies it with its digest. Then asks whether to quit WorkLauncher and open the dmg.',
+      applyInstall:
+        'Quits WorkLauncher and starts the installer. Here, nothing quits; it goes back to the start.',
+      applyOpen:
+        'Quits WorkLauncher and opens the dmg. In the window that opens, drag WorkLauncher to the Applications folder to replace it. Here, nothing quits; it goes back to the start.',
+      cancel:
+        'Doesn’t quit, and opens the folder with the downloaded file. Click Download again, and it asks right away without downloading again.'
+    },
     platform:
       'Which buttons work depends on the OS. bat runs only on Windows and can’t be clicked elsewhere. On Windows, sh runs with Git Bash.',
     link: 'Opens this link in the default browser.',
@@ -326,7 +363,7 @@ const en: SiteMessages = {
       folder: (app: string) => `Opens this repository folder in ${app}.`,
       terminal: (app: string) => `Opens ${app} in this repository folder.`,
       macTerminal: 'Terminal',
-      tool: 'Runs the command written in scm.open in this repository folder. Nothing is shown in the console when it succeeds.'
+      tool: 'This button isn’t built in. It was added with scm.open in launcher/config.yaml. It runs the command written there in this repository folder. Nothing is shown in the console when it succeeds.'
     }
   },
   releases: {

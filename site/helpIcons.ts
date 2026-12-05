@@ -23,6 +23,7 @@ export function helpIconNames(): string[] {
   // 体験ページで描く画面の部品（<Icon name="…"> と name={… ? '…' : '…'}）
   for (const file of [
     'src/renderer/src/components/InfoPage.tsx',
+    'src/renderer/src/components/UpdateBar.tsx',
     'src/renderer/src/components/PageView.tsx',
     'src/renderer/src/components/GitTable.tsx',
     'src/renderer/src/components/GitLogDialog.tsx',
