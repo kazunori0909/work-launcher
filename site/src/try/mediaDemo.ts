@@ -2,10 +2,31 @@ import { galleryKey, listGallery } from '../../../src/core/gallery'
 import type { DirEntry, GalleryOptions, ListDir } from '../../../src/core/gallery'
 import type { GalleryFile, GalleryListing, Item } from '../../../src/core/types'
 
-// 体験ページのメディアタブ（gallery と sounds）。中身はサンプル案件（examples/sample）の絵と音を
+// 体験ページのギャラリー・サウンドのタブ。中身はサンプル案件（examples/sample）の絵と音を
 // ビルドで Web に置き、並べ方はアプリと同じ listGallery で決める
 
-export const MEDIA_PAGE = 'media'
+/** タブ（ページ ID）ごとの項目と、押したときの吹き出しに出す書き方 */
+export const MEDIA_TABS = {
+  gallery: {
+    item: {
+      kind: 'gallery',
+      path: 'gallery',
+      layout: 'grid',
+      size: 160,
+      aspect: '1 / 1',
+      caption: true,
+      sort: 'name',
+      subfolders: false
+    },
+    yaml: '- gallery: gallery'
+  },
+  sounds: {
+    item: { kind: 'sounds', path: 'sounds', sort: 'name', expanded: true },
+    yaml: '- sounds: sounds\n  expanded: true'
+  }
+} as const satisfies Record<string, { item: Item; yaml: string }>
+
+export type MediaTab = keyof typeof MEDIA_TABS
 
 const GALLERY_DIR = '../../../examples/sample/gallery/'
 const SOUNDS_DIR = '../../../examples/sample/sounds/'
@@ -30,25 +51,6 @@ const SOUNDS = urls(
   }),
   SOUNDS_DIR
 )
-
-export const MEDIA_ITEMS: Item[] = [
-  {
-    kind: 'gallery',
-    path: 'gallery',
-    layout: 'grid',
-    size: 160,
-    aspect: '1 / 1',
-    caption: true,
-    sort: 'name',
-    subfolders: false
-  },
-  { kind: 'sounds', path: 'sounds', sort: 'name', expanded: true }
-]
-
-/** 押したときの吹き出しに出す書き方 */
-export const MEDIA_YAML = `- gallery: gallery
-- sounds: sounds
-  expanded: true`
 
 /** ファイルのパスの一覧から、listGallery に渡すフォルダの読み方を作る */
 function listDirOf(paths: string[]): ListDir {
@@ -75,13 +77,13 @@ async function listing(
     : { id, dir: '', sections: [], truncated: false, missing: true }
 }
 
-/** メディアタブの中身（鍵は galleryKey） */
+/** ギャラリー・サウンドのタブの中身（鍵は galleryKey。どちらもタブの先頭の項目） */
 export async function mediaListings(): Promise<Record<string, GalleryListing>> {
   const [gallery, sounds] = await Promise.all([
     listing(0, IMAGES, { sort: 'name', subfolders: false }),
     listing(1, SOUNDS, { sort: 'name', subfolders: true, audio: true })
   ])
-  return { [galleryKey(MEDIA_PAGE, [0])]: gallery, [galleryKey(MEDIA_PAGE, [1])]: sounds }
+  return { [galleryKey('gallery', [0])]: gallery, [galleryKey('sounds', [0])]: sounds }
 }
 
 /** Web に置いたファイルの URL（listing の id で絵と音を分ける） */

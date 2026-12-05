@@ -9,7 +9,7 @@
 - [x] docs/config.md に仕様を書く
 - [x] ヘルプ（日本語・英語）と書き方の例
 - [x] examples/sample に音声のフォルダを置く
-- [x] 体験ページに gallery と sounds を入れる（メディアタブ）
+- [x] 体験ページに gallery と sounds を入れる（ギャラリー・サウンドのタブ）
 - [x] 実機で確かめる（Mac）
 - [ ] 実機で確かめる（Windows）
 

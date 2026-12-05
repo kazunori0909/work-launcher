@@ -37,7 +37,8 @@ import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/
 import type { DemoItem } from '../try/demo'
 import { fakeGit, GIT_DEMO } from '../try/gitDemo'
 import type { GitDemoEvent } from '../try/gitDemo'
-import { MEDIA_ITEMS, MEDIA_PAGE, MEDIA_YAML, mediaFileUrl, mediaListings } from '../try/mediaDemo'
+import { MEDIA_TABS, mediaFileUrl, mediaListings } from '../try/mediaDemo'
+import type { MediaTab } from '../try/mediaDemo'
 import { DEMO_CURRENT, DEMO_NEXT, fakeUpdate } from '../try/updateDemo'
 import type { UpdateDemoEvent } from '../try/updateDemo'
 import { WebHelp } from './WebHelp'
@@ -155,7 +156,9 @@ interface Bubble {
   body: ReactNode
 }
 
-type Tab = 'main' | 'git' | 'media' | 'info'
+type Tab = 'main' | 'git' | MediaTab | 'info'
+
+const isMediaTab = (tab: string): tab is MediaTab => tab in MEDIA_TABS
 
 /** git の表で押したものの名前（吹き出しの「〜を押した」） */
 function gitActionLabel(event: GitDemoEvent, lang: Lang): string {
@@ -317,9 +320,8 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
     ...git,
     ...update,
     // sounds の見出しのフォルダ名を押したとき（音声でないファイルは、この体験ページでは出さない）
-    galleryOpen: (_pageId: string, path: number[], file: string) => {
-      const item = MEDIA_ITEMS[path[0]]
-      const folder = item?.kind === 'gallery' || item?.kind === 'sounds' ? item.path : ''
+    galleryOpen: (pageId: string, _path: number[], file: string) => {
+      const folder = isMediaTab(pageId) ? MEDIA_TABS[pageId].item.path : ''
       const app = platform === 'win32' ? m.explorer : m.finder
       chat.say(m.clicked(file || folder), <p>{file ? m.file : m.folder(app)}</p>)
       return Promise.resolve({})
@@ -335,7 +337,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
     [gitDemo, reportError]
   )
 
-  // メディアタブ（gallery・sounds）の中身。並べ方はアプリと同じ listGallery で決める
+  // ギャラリー・サウンドのタブの中身。並べ方はアプリと同じ listGallery で決める
   const [galleries, setGalleries] = useState<EmbedContextValue['galleries']>({})
   useEffect(() => {
     let alive = true
@@ -346,12 +348,12 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
   }, [])
   const mediaPage = useMemo<PageContextValue>(
     () => ({
-      pageId: MEDIA_PAGE,
+      pageId: tab,
       gitFetch: 0,
       gitTools: [],
       onError: (message) => reportError(message)
     }),
-    [reportError]
+    [tab, reportError]
   )
   const [sound, setSound] = useSound()
   const soundContext = useMemo<SoundContextValue>(
@@ -433,13 +435,13 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
         </>
       )
     }
-    if (next === 'media') {
+    if (isMediaTab(next)) {
       chat.say(
-        m.openedTab(m.mediaTab),
+        m.openedTab(next === 'gallery' ? m.galleryTab : m.soundsTab),
         <>
-          <p>{m.media.tab}</p>
-          <Code lang="yaml">{MEDIA_YAML}</Code>
-          <p>{m.media.press}</p>
+          <p>{m[next].tab}</p>
+          <Code lang="yaml">{MEDIA_TABS[next].yaml}</Code>
+          <p>{m[next].press}</p>
         </>
       )
     }
@@ -508,11 +510,19 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
             </button>
             <button
               type="button"
-              className={tab === 'media' ? 'tab active' : 'tab'}
-              onClick={() => openTab('media')}
+              className={tab === 'gallery' ? 'tab active' : 'tab'}
+              onClick={() => openTab('gallery')}
             >
               <Icon name="images" />
-              {m.mediaTab}
+              {m.galleryTab}
+            </button>
+            <button
+              type="button"
+              className={tab === 'sounds' ? 'tab active' : 'tab'}
+              onClick={() => openTab('sounds')}
+            >
+              <Icon name="list-music" />
+              {m.soundsTab}
             </button>
             <button
               type="button"
@@ -545,11 +555,11 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
                     </p>
                     <InfoPage key={`${platform}-${lang}`} update={updateView} />
                   </>
-                ) : tab === 'media' ? (
+                ) : isMediaTab(tab) ? (
                   <PageContext.Provider value={mediaPage}>
                     <SoundContext.Provider value={soundContext}>
                       <ItemList
-                        items={MEDIA_ITEMS}
+                        items={[MEDIA_TABS[tab].item]}
                         platform={platform}
                         running={running}
                         onActivate={() => {}}
