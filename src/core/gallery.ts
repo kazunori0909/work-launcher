@@ -115,8 +115,3 @@ export function viewableFiles(listing: GalleryListing): GalleryFile[] {
     s.files.filter((f) => f.media === 'image' || f.media === 'video')
   )
 }
-
-/** パスの最後の部分（フォルダ名・ファイル名）。末尾の / は無視する */
-export function folderName(path: string): string {
-  return path.split(/[\\/]/).filter(Boolean).pop() ?? path
-}

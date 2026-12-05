@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
 import { t } from '../../../core/i18n'
+import { folderName } from '../../../core/paths'
 import { LangSwitch } from './LangSwitch'
 
 interface Props {
   appVersion?: string
 }
-
-const folderName = (dir: string): string => dir.split(/[\\/]/).filter(Boolean).pop() ?? dir
 
 /** 開く案件が決まっていないときの画面 */
 export function StartScreen({ appVersion }: Props): React.JSX.Element {

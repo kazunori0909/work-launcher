@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { folderName, galleryKey } from '../../../core/gallery'
+import { galleryKey } from '../../../core/gallery'
+import { folderName } from '../../../core/paths'
 import { t } from '../../../core/i18n'
 import { SOUND_RATES } from '../../../core/sound'
 import type { GalleryFile, GalleryListing, GallerySection, Item } from '../../../core/types'

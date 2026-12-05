@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { folderName, galleryKey, viewableFiles } from '../../../core/gallery'
+import { galleryKey, viewableFiles } from '../../../core/gallery'
+import { folderName } from '../../../core/paths'
 import { t } from '../../../core/i18n'
 import type { GalleryFile, GalleryListing, Item } from '../../../core/types'
 import { EmbedContext } from './embedContext'

@@ -24,6 +24,12 @@
 - [x] phase-new にブランチを切る手順と、いつ使うかの言葉を足す
 - [x] handoff と CLAUDE.md に、HANDOFF.md だけは commit してよいと書く
 
+## 5. パスの最後の部分と、設定の変数の置き換えを1か所にまとめる
+
+- [x] `folderName()` を `core/paths.ts` に移し、写しを消す
+- [x] 変数の置き換えを `core/expand.ts`（Node に依存しない）に移し、体験ページの写しを消す
+- [x] 実機でタイトル・gallery と sounds の見出し・confirm の select を、体験ページで `${workDir}` の置き換えを確かめる
+
 ## 共通
 
 - [ ] 個人情報チェック（追跡ファイルに実値が混入していないか）

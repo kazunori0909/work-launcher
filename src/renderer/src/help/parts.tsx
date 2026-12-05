@@ -1,6 +1,7 @@
 import { Children, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { buildUrl, execKindFor, expandSelect, itemAt, resolveSelections } from '../../../core/items'
+import { expandSelect } from '../../../core/expand'
+import { buildUrl, execKindFor, itemAt, resolveSelections } from '../../../core/items'
 import { resetValues } from '../../../core/itemState'
 import type { Item, Project } from '../../../core/types'
 import { highlight } from '../lib/highlight'

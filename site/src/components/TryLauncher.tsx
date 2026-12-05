@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import type { ReactNode } from 'react'
 import { t } from '../../../src/core/i18n'
 import type { Lang } from '../../../src/core/i18n'
+import { expandSelect, expandVariables, usedVariables } from '../../../src/core/expand'
 import {
   buildUrl,
   execKindFor,
-  expandSelect,
   itemAt,
   itemLabel,
   pathKey,
@@ -698,22 +698,10 @@ function explain(
   return undefined
 }
 
-/** 設定の変数（アプリが実行する前に置き換えるもの。src/core/variables.ts と同じ形） */
-const VARIABLE = /\$\{(launcherDir|workDir|env:[^}]+|select:[^}]+)\}/g
-
-/** スクリプトに書かれた設定の変数（重なりを除いて、書かれた順） */
-function usedVariables(script: string): string[] {
-  return [...new Set([...script.matchAll(VARIABLE)].map((m) => m[0]))]
-}
-
-/**
- * 設定の変数を、体験ページの仮の値で置き換える。アプリの expandVariables は node:path を使うため
- * ブラウザでは読めない。体験ページで使う launcherDir・workDir・select だけを置き換える
- */
+/** 設定の変数を、体験ページの仮の値で置き換える（launcherDir・workDir は仮の作業フォルダ、環境変数は無し） */
 function expandDemo(script: string, platform: string, values: Record<string, string>): string {
-  return expandSelect(script, values).value.replace(VARIABLE, (match, name: string) =>
-    name === 'launcherDir' || name === 'workDir' ? DEMO_WORK_DIR[platform] : match
-  )
+  const dir = DEMO_WORK_DIR[platform]
+  return expandVariables(script, { launcherDir: dir, workDir: dir, env: {}, select: values }).value
 }
 
 /** 例のためのドメイン（RFC 2606）。開いても何もないので「開いてみる」を出さない */

@@ -1,5 +1,5 @@
 // 画面とメインの両方から使うため、node: モジュールに依存させない
-import { folderName } from './gallery'
+import { folderName } from './paths'
 import { assertNever, isButton } from './types'
 import type { ExecKind, Item, Project } from './types'
 import { t } from './i18n'
@@ -94,8 +94,7 @@ export function defaultIcon(item: Item): string | undefined {
 
 /** 最後の要素に拡張子があればファイルとみなす（`.launcher` のように `.` 始まりだけならフォルダ） */
 function looksLikeFile(p: string): boolean {
-  const last = p.split(/[\\/]/).filter(Boolean).pop() ?? ''
-  return /.\.[^.]+$/.test(last)
+  return /.\.[^.]+$/.test(folderName(p))
 }
 
 /** url に params を URL エンコードして足す。url が不正なら例外 */
@@ -172,24 +171,4 @@ export function currentSelections(
     if (item.remember && name in remembered) requested[name] = remembered[name]
   }
   return resolveSelections(project, { ...requested, ...chosen })
-}
-
-const SELECT_VARIABLE = /(\$?)\$\{select:([^}]+)\}/g
-
-/**
- * `${select:ID}` だけを置き換える（画面の confirm 用。ほかの変数はそのまま）。
- * 無い ID は空文字にして missing に入れる
- */
-export function expandSelect(
-  text: string,
-  values: Record<string, string>
-): { value: string; missing: string[] } {
-  const missing: string[] = []
-  const value = text.replace(SELECT_VARIABLE, (match, escape: string, name: string) => {
-    if (escape) return match.slice(1)
-    if (name in values) return values[name]
-    missing.push(name)
-    return ''
-  })
-  return { value, missing }
 }
