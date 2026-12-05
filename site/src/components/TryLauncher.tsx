@@ -288,6 +288,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
       run: (start, lines, onExit) => fakeRun(start, lines, 0, LINE_DELAY, onExit),
       notify: (event) =>
         chat.say(m.clicked(gitActionLabel(event, lang)), explainGit(event, fakePlatform, lang), {
+          yaml: event.yaml,
           code: event.commands?.join('\n')
         })
     })

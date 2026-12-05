@@ -174,7 +174,7 @@ const ja = {
       folder: (app: string) => `${app}で、このリポジトリのフォルダを開きます。`,
       terminal: (app: string) => `${app}を、このリポジトリのフォルダで開きます。`,
       macTerminal: 'ターミナル',
-      tool: 'scm.open に書いたコマンドを、このリポジトリのフォルダで動かします。成功したときはコンソールに出しません。'
+      tool: 'このボタンは組み込みではなく、launcher/config.yaml の scm.open で足したものです。書いたコマンドを、このリポジトリのフォルダで動かします。成功したときはコンソールに出しません。'
     }
   },
   releases: {
@@ -363,7 +363,7 @@ const en: SiteMessages = {
       folder: (app: string) => `Opens this repository folder in ${app}.`,
       terminal: (app: string) => `Opens ${app} in this repository folder.`,
       macTerminal: 'Terminal',
-      tool: 'Runs the command written in scm.open in this repository folder. Nothing is shown in the console when it succeeds.'
+      tool: 'This button isn’t built in. It was added with scm.open in launcher/config.yaml. It runs the command written there in this repository folder. Nothing is shown in the console when it succeeds.'
     }
   },
   releases: {
