@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { t } from '../../../core/i18n'
 import { Icon } from './Icon'
+import { overlayHost } from '../lib/overlay'
 
 export interface LightboxMedia {
   src: string
@@ -88,6 +89,6 @@ export function Lightbox({
         <Icon name="x" size={20} />
       </button>
     </div>,
-    document.body
+    overlayHost()
   )
 }

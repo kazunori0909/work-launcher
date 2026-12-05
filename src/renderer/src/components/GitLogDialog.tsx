@@ -4,6 +4,7 @@ import type { GitCommit } from '../../../core/git'
 import { layoutGraph } from '../../../core/gitGraph'
 import type { GraphRow } from '../../../core/gitGraph'
 import { Icon } from './Icon'
+import { overlayHost } from '../lib/overlay'
 import { t } from '../../../core/i18n'
 
 /** 1行の高さとレーンの幅（px）。図は行ごとの SVG を縦につなげて描く */
@@ -89,7 +90,7 @@ export function GitLogDialog({
         </div>
       </div>
     </div>,
-    document.body
+    overlayHost()
   )
 }
 

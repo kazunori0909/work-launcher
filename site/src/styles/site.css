@@ -1211,12 +1211,14 @@ body {
   font-size: 14px;
   line-height: 1.5;
   overflow: hidden;
-  /* 確認（site/src/confirm.ts）をこの枠に重ねる */
+}
+
+/* オーバーレイ（src/renderer/src/lib/overlay.ts）は、画面全体ではなくランチャーの枠だけに重ねる */
+[data-overlay-host] {
   position: relative;
 }
 
-/* 確認の黒背景は、画面全体ではなくランチャーの枠だけに重ねる */
-.s-try-window .confirm-backdrop {
+[data-overlay-host] :is(.confirm-backdrop, .git-log-backdrop, .lightbox) {
   position: absolute;
 }
 

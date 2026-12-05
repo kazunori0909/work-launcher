@@ -428,7 +428,8 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
             </button>
           ))}
         </div>
-        <div className="s-try-window">
+        {/* 確認・履歴などのオーバーレイは、この枠の中に重ねる（src/renderer/src/lib/overlay.ts） */}
+        <div className="s-try-window" data-overlay-host>
           <div className="s-window-bar">
             <i></i>
             <i></i>
