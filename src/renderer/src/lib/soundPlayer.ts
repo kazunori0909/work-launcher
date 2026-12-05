@@ -1,7 +1,7 @@
 // sounds 項目の再生。ウィンドウで1つの Audio を共用し、別の音を鳴らすと前の音は止まる
 import { useSyncExternalStore } from 'react'
-import { DEFAULT_SOUND } from '../../../core/sound'
-import type { SoundSettings } from '../../../core/sound'
+import { DEFAULT_SOUND } from '../../../core/media/sound'
+import type { SoundSettings } from '../../../core/media/sound'
 
 export interface PlayerState {
   /** 鳴らしている sounds 項目（galleryKey）。止まっていれば無い */

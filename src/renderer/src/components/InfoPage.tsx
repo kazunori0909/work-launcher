@@ -7,12 +7,12 @@ import {
   systemGroups,
   toolVersionLabel,
   VULN_INFO_URL
-} from '../../../core/info'
-import type { InfoSection, InfoSectionKey, SystemInfo } from '../../../core/info'
+} from '../../../core/info/info'
+import type { InfoSection, InfoSectionKey, SystemInfo } from '../../../core/info/info'
 import { EmbedContext } from './embedContext'
 import { Icon } from './Icon'
 import { UpdateBar } from './UpdateBar'
-import type { UpdateView } from '../../../core/update'
+import type { UpdateView } from '../../../core/update/update'
 import { t } from '../../../core/i18n'
 
 /** PC の情報。タブを開いたときと「更新」で取り直す。上にアプリのアップデートの枠を出す */

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { UpdateView } from '../../../core/update'
+import type { UpdateView } from '../../../core/update/update'
 
 /** アプリのアップデートの状態。どのウィンドウで確かめても、すべてのウィンドウに届く */
 export function useUpdate(): UpdateView | undefined {

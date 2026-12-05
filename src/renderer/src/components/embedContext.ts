@@ -1,7 +1,8 @@
 import { createContext } from 'react'
-import { DEFAULT_OPEN_SCHEMES } from '../../../core/schemes'
-import { galleryFileUrl } from '../../../core/markdown'
-import type { GalleryFile, GalleryListing, MarkdownFile } from '../../../core/types'
+import { DEFAULT_OPEN_SCHEMES } from '../../../core/open/schemes'
+import { galleryFileUrl } from '../../../core/embed/links'
+import type { GalleryFile, GalleryListing } from '../../../core/media/types'
+import type { MarkdownFile } from '../../../core/config/types'
 
 export interface EmbedContextValue {
   /** mdfile に書いたパスごとの中身 */

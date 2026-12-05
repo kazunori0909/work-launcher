@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { UpdateView } from '../../../core/update'
+import type { UpdateView } from '../../../core/update/update'
 import { Icon } from './Icon'
 import { t } from '../../../core/i18n'
 import { askConfirm } from '../lib/confirm'

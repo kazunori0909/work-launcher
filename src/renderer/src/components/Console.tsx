@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ConsoleFilter } from '../../../core/consoleEntries'
-import type { LineCounts } from '../../../core/consoleLog'
+import type { ConsoleFilter } from '../../../core/console/entries'
+import type { LineCounts } from '../../../core/console/log'
 import { t } from '../../../core/i18n'
 import type { ConsoleLines } from '../lib/consoleLines'
 

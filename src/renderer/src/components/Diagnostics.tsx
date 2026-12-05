@@ -1,4 +1,4 @@
-import type { Diagnostic } from '../../../core/types'
+import type { Diagnostic } from '../../../core/config/types'
 import { t } from '../../../core/i18n'
 
 interface Props {

@@ -5,10 +5,10 @@ import {
   repoHostName,
   repoName,
   repoWebUrl
-} from '../../../core/git'
-import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from '../../../core/git'
-import { isDisabled } from '../../../core/itemState'
-import type { Item } from '../../../core/types'
+} from '../../../core/git/git'
+import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from '../../../core/git/git'
+import { isDisabled } from '../../../core/page/itemState'
+import type { Item } from '../../../core/page/types'
 import { DisabledContext } from './disabledContext'
 import { askConfirm } from '../lib/confirm'
 import { GitLogDialog } from './GitLogDialog'

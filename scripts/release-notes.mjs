@@ -3,7 +3,7 @@
 // 使い方: node scripts/release-notes.mjs <バージョン> <owner/repo>
 // changelog.yaml にそのバージョンが無ければ失敗する（ノートの書き忘れをリリースの前に止める）
 import { readFileSync } from 'node:fs'
-import { parseChangelog, releaseNotesMarkdown } from '../src/core/changelog.ts'
+import { parseChangelog, releaseNotesMarkdown } from '../src/core/update/changelog.ts'
 
 const [version, repo] = process.argv.slice(2)
 if (!version || !repo) {

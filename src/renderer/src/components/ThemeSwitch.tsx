@@ -1,5 +1,5 @@
-import { THEMES } from '../../../core/theme'
-import type { Theme } from '../../../core/theme'
+import { THEMES } from '../../../core/app/theme'
+import type { Theme } from '../../../core/app/theme'
 import { t } from '../../../core/i18n'
 import { MenuSwitch } from './MenuSwitch'
 

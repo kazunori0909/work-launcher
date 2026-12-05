@@ -1,4 +1,4 @@
-import type { Theme } from '../../../core/theme'
+import type { Theme } from '../../../core/app/theme'
 
 /** テーマを画面に当てる: <html> の data-theme（'system' なら外して OS に従う。色は base.css） */
 export function applyTheme(theme: Theme): void {

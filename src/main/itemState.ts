@@ -1,5 +1,5 @@
-import type { CtxCall, CtxResult } from '../core/ctxCalls'
-import { changeDisabled, resetValues, selectValue } from '../core/itemState'
+import type { CtxCall, CtxResult } from '../core/script/ctxCalls'
+import { changeDisabled, resetValues, selectValue } from '../core/page/itemState'
 import { t } from '../core/i18n'
 import { remember } from './remembered'
 import type { WindowSession } from './session'

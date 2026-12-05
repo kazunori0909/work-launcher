@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import type { ReactNode } from 'react'
 import { t } from '../../../src/core/i18n'
 import type { Lang } from '../../../src/core/i18n'
-import { expandSelect, expandVariables, usedVariables } from '../../../src/core/expand'
+import { expandSelect, expandVariables, usedVariables } from '../../../src/core/config/expand'
 import {
   buildUrl,
   execKindFor,
@@ -10,11 +10,13 @@ import {
   itemLabel,
   pathKey,
   resolveSelections
-} from '../../../src/core/items'
-import type { RunEvent } from '../../../src/core/ipc'
-import type { ExecKind, Item, Project } from '../../../src/core/types'
-import { LATEST_RELEASE_PAGE } from '../../../src/core/update'
-import type { UpdateState, UpdateView } from '../../../src/core/update'
+} from '../../../src/core/page/items'
+import type { RunEvent } from '../../../src/core/ipc/contract'
+import type { ExecKind } from '../../../src/core/run/types'
+import type { Item } from '../../../src/core/page/types'
+import type { Project } from '../../../src/core/config/types'
+import { LATEST_RELEASE_PAGE } from '../../../src/core/update/update'
+import type { UpdateState, UpdateView } from '../../../src/core/update/update'
 import { Console } from '../../../src/renderer/src/components/Console'
 import { EmbedContext } from '../../../src/renderer/src/components/embedContext'
 import type { EmbedContextValue } from '../../../src/renderer/src/components/embedContext'
@@ -28,7 +30,7 @@ import { SoundContext } from '../../../src/renderer/src/components/soundContext'
 import type { SoundContextValue } from '../../../src/renderer/src/components/soundContext'
 import { Tooltip } from '../../../src/renderer/src/components/Tooltip'
 import type { SelectContextValue } from '../../../src/renderer/src/components/selectContext'
-import { DEFAULT_OPEN_SCHEMES } from '../../../src/core/schemes'
+import { DEFAULT_OPEN_SCHEMES } from '../../../src/core/open/schemes'
 import { Code } from '../../../src/renderer/src/help/parts'
 import { useConsole } from '../../../src/renderer/src/hooks/useConsole'
 import { useSound } from '../../../src/renderer/src/hooks/useSound'
@@ -56,7 +58,7 @@ const PLATFORMS = [
 const osName = (platform: string): string =>
   PLATFORMS.find((p) => p.value === platform)?.label ?? platform
 
-/** Office の種類ごとのアプリの名前（src/core/office.ts。Mac は Microsoft の付く名前） */
+/** Office の種類ごとのアプリの名前（src/core/open/office.ts。Mac は Microsoft の付く名前） */
 const OFFICE_APPS: Record<'excel' | 'powerpoint' | 'word', string> = {
   excel: 'Excel',
   powerpoint: 'PowerPoint',
@@ -69,7 +71,7 @@ function clickedLabel(item: Item, platform: string): string {
   return itemLabel(item, platform)
 }
 
-/** 実行系の種類ごとに、アプリが起動するもの（src/core/runner.ts の commands の先頭の候補） */
+/** 実行系の種類ごとに、アプリが起動するもの（src/core/run/runner.ts の commands の先頭の候補） */
 const SHELLS: Record<ExecKind, Record<string, string>> = {
   bat: { win32: 'cmd.exe', darwin: 'cmd.exe' },
   sh: { win32: 'Git Bash', darwin: 'bash' },

@@ -1,6 +1,6 @@
-import { ConsoleLog } from '../../../core/consoleLog'
-import type { FilterMark, LineCounts, LineNodes } from '../../../core/consoleLog'
-import type { ConsoleFilter, NewEntry } from '../../../core/consoleEntries'
+import { ConsoleLog } from '../../../core/console/log'
+import type { FilterMark, LineCounts, LineNodes } from '../../../core/console/log'
+import type { ConsoleFilter, NewEntry } from '../../../core/console/entries'
 
 function lineElement(entry: NewEntry, marks: FilterMark[]): HTMLDivElement {
   const el = document.createElement('div')

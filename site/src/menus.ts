@@ -1,5 +1,5 @@
-import { isTheme } from '../../src/core/theme'
-import type { Theme } from '../../src/core/theme'
+import { isTheme } from '../../src/core/app/theme'
+import type { Theme } from '../../src/core/app/theme'
 
 // ヘッダーの言語・テーマの一覧（<details>）。外を押す・Esc で閉じ、選んだ言語・テーマはブラウザに記憶する。
 // 描く前に当てる・移すのは Base.astro の <head> のスクリプト

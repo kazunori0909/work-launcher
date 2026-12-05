@@ -10,14 +10,14 @@ import {
   parseLatestRelease,
   pickAsset,
   updateAction
-} from '../core/update'
+} from '../core/update/update'
 import type {
   LatestRelease,
   ReleaseAsset,
   UpdateState,
   UpdateTarget,
   UpdateView
-} from '../core/update'
+} from '../core/update/update'
 import { t } from '../core/i18n'
 import { handle, send } from './ipc'
 import { isPortable } from './project'
@@ -118,7 +118,7 @@ async function download(
 /** 落として digest と照らした配布物（開くのは、画面で終了を確かめてから） */
 let downloaded: string | undefined
 
-/** 新しいバージョンを落として照らす（配布物ごとの動きは core/update.ts の updateAction） */
+/** 新しいバージョンを落として照らす（配布物ごとの動きは core/update/update.ts の updateAction） */
 async function downloadUpdate(): Promise<{ error?: string; ready?: boolean }> {
   if (state.status !== 'available' || !latest) return {}
   const available = state

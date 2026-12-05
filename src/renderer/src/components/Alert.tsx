@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { ALERT_ICONS } from '../../../core/alert'
-import type { AlertKind } from '../../../core/alert'
+import { ALERT_ICONS } from '../../../core/embed/alert'
+import type { AlertKind } from '../../../core/embed/alert'
 import { t } from '../../../core/i18n'
 import { Icon } from './Icon'
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Icon } from './Icon'
 import { t } from '../../../core/i18n'
-import { folderName } from '../../../core/paths'
+import { folderName } from '../../../core/shared/paths'
 import { LangSwitch } from './LangSwitch'
 
 interface Props {

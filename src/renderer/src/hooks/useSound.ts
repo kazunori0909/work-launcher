@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { DEFAULT_SOUND } from '../../../core/sound'
-import type { SoundSettings } from '../../../core/sound'
+import { DEFAULT_SOUND } from '../../../core/media/sound'
+import type { SoundSettings } from '../../../core/media/sound'
 import { configure } from '../lib/soundPlayer'
 
 /**

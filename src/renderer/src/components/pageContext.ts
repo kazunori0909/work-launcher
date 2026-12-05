@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { scmTools } from '../../../core/git'
+import type { scmTools } from '../../../core/git/git'
 
 /**
  * いま描いているページ（git 項目がメインに頼むときに要る）と、エラーをコンソールに出す関数。

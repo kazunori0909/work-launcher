@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { SelectItem } from '../../../core/items'
+import type { SelectItem } from '../../../core/page/items'
 
 export interface SelectContextValue {
   /** select の値（ID → 値） */

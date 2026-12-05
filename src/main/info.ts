@@ -14,9 +14,10 @@ import {
   selectDrives,
   usedMemoryFromVmStat,
   windowsInfoScript
-} from '../core/info'
-import type { DriveInfo, SystemInfo, WindowsInfo } from '../core/info'
-import type { InfoConfig, ProjectView } from '../core/types'
+} from '../core/info/info'
+import type { DriveInfo, SystemInfo, WindowsInfo } from '../core/info/info'
+import type { InfoConfig } from '../core/info/types'
+import type { ProjectView } from '../core/config/types'
 import type { ViewOf } from './project'
 import { shellPathReady } from './shellPath'
 import { run } from './exec'

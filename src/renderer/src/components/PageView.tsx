@@ -1,10 +1,16 @@
 import { useContext, useId } from 'react'
-import { expandSelect } from '../../../core/expand'
-import { defaultIcon, execKindFor, pathKey, itemLabel, selectDefault } from '../../../core/items'
-import { isDisabled } from '../../../core/itemState'
-import { dirOf } from '../../../core/markdown'
-import { assertNever } from '../../../core/types'
-import type { Item, Page } from '../../../core/types'
+import { expandSelect } from '../../../core/config/expand'
+import {
+  defaultIcon,
+  execKindFor,
+  pathKey,
+  itemLabel,
+  selectDefault
+} from '../../../core/page/items'
+import { isDisabled } from '../../../core/page/itemState'
+import { dirOf } from '../../../core/embed/links'
+import { assertNever } from '../../../core/shared/assertNever'
+import type { Item, Page } from '../../../core/page/types'
 import { DisabledContext } from './disabledContext'
 import { HtmlEmbed, Markdown } from './embed'
 import { EmbedContext } from './embedContext'

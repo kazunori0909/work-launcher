@@ -2,25 +2,18 @@ import { existsSync } from 'node:fs'
 import type { WebContents } from 'electron'
 import { open, readdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { galleryKey, listGallery } from '../core/gallery'
-import type { DirEntry } from '../core/gallery'
-import { IMAGE_HEAD_BYTES, imageSize } from '../core/imageSize'
-import type { ImageSize } from '../core/imageSize'
-import { itemAt, walkItems } from '../core/items'
-import { loadConsoleRules, loadProject, PROJECT_FILE } from '../core/load'
-import type { ReadFile } from '../core/load'
-import type {
-  Diagnostic,
-  GalleryListing,
-  GallerySection,
-  Item,
-  MarkdownFile,
-  Page,
-  Project,
-  ProjectView
-} from '../core/types'
-import { expandVariables } from '../core/expand'
-import { resolveConfigPath, variableContext } from '../core/variables'
+import { galleryKey, listGallery } from '../core/media/gallery'
+import type { DirEntry } from '../core/media/gallery'
+import { IMAGE_HEAD_BYTES, imageSize } from '../core/media/imageSize'
+import type { ImageSize } from '../core/media/imageSize'
+import { itemAt, walkItems } from '../core/page/items'
+import { loadConsoleRules, loadProject, PROJECT_FILE } from '../core/config/load'
+import type { ReadFile } from '../core/config/load'
+import type { Diagnostic, MarkdownFile, Project, ProjectView } from '../core/config/types'
+import type { GalleryListing, GallerySection } from '../core/media/types'
+import type { Item, Page } from '../core/page/types'
+import { expandVariables } from '../core/config/expand'
+import { resolveConfigPath, variableContext } from '../core/config/variables'
 import { t } from '../core/i18n'
 
 const readFileIfExists: ReadFile = async (p) => {

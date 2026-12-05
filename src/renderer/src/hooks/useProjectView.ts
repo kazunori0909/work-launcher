@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import type { ProjectView } from '../../../core/types'
+import type { ProjectView } from '../../../core/config/types'
 import { setLang } from '../../../core/i18n'
-import { folderName } from '../../../core/paths'
+import { folderName } from '../../../core/shared/paths'
 
 /** 開いている案件。設定ファイルが変わって読み直したら、JS が項目の状態を変えたら差し替わる。読み込み中は undefined */
 export function useProjectView(): ProjectView | undefined {

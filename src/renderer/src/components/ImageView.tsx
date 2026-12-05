@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { t } from '../../../core/i18n'
-import { resolveAsset } from '../../../core/markdown'
-import type { Item } from '../../../core/types'
+import { resolveAsset } from '../../../core/embed/links'
+import type { Item } from '../../../core/page/types'
 import { widthStyle } from '../lib/itemWidth'
 import { Lightbox } from './Lightbox'
 

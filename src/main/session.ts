@@ -1,8 +1,9 @@
 import type { BrowserWindow, UtilityProcess, WebContents } from 'electron'
-import type { RunEvent } from '../core/ipc'
-import type { RunHandle } from '../core/runner'
-import { NO_DISABLED } from '../core/itemState'
-import type { DisabledItems, ItemState, ProjectView } from '../core/types'
+import type { RunEvent } from '../core/ipc/contract'
+import type { RunHandle } from '../core/run/runner'
+import { NO_DISABLED } from '../core/page/itemState'
+import type { DisabledItems, ItemState } from '../core/page/types'
+import type { ProjectView } from '../core/config/types'
 import { send } from './ipc'
 import { FileWatcher } from './watch'
 

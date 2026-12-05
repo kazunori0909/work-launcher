@@ -1,9 +1,14 @@
 // Info のツールのバージョンの取り方。Electron に依存させない（scripts/check-tools.mjs からも使う）
 
-import { builtinTool, isUnsupportedTool, toolCommand, toolDisplayName } from '../core/builtinTools'
-import { toolResult } from '../core/info'
-import type { ToolInfo } from '../core/info'
-import type { InfoConfig } from '../core/types'
+import {
+  builtinTool,
+  isUnsupportedTool,
+  toolCommand,
+  toolDisplayName
+} from '../core/info/builtinTools'
+import { toolResult } from '../core/info/info'
+import type { ToolInfo } from '../core/info/info'
+import type { InfoConfig } from '../core/info/types'
 import { run, runShell } from './exec'
 
 /** Mac の導入を促すスタブで、本体が無いもの（→ BuiltinTool.macStub）。呼ばずに未インストールとする */

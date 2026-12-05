@@ -1,4 +1,4 @@
-import { variableContext } from '../core/variables'
+import { variableContext } from '../core/config/variables'
 import { send } from './ipc'
 import { callFunction } from './scriptCall'
 import type { WindowSession } from './session'

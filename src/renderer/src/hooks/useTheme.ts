@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { Theme } from '../../../core/theme'
-import type { ProjectView } from '../../../core/types'
+import type { Theme } from '../../../core/app/theme'
+import type { ProjectView } from '../../../core/config/types'
 import { applyTheme } from '../lib/theme'
 
 /**

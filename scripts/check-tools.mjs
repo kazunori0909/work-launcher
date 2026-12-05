@@ -43,7 +43,7 @@ if (process.platform === 'darwin') {
   await shellPathReady()
 }
 
-const { BUILTIN_TOOLS, builtinToolCommand } = await load('src/core/builtinTools.ts')
+const { BUILTIN_TOOLS, builtinToolCommand } = await load('src/core/info/builtinTools.ts')
 const { toolInfo } = await load('src/main/toolVersion.ts')
 
 /** コマンドがどこに見つかったか（判定の手がかりに出す） */

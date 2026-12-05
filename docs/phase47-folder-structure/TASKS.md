@@ -2,8 +2,8 @@
 
 ## 1. core
 
-- [ ] `core/types.ts` を機能ごとの `types.ts` に分ける
-- [ ] core のファイルを機能のフォルダへ移す（`compareVersions` を1つにする）
+- [x] `core/types.ts` を機能ごとの `types.ts` に分ける
+- [x] core のファイルを機能のフォルダへ移す
 
 ## 2. main
 

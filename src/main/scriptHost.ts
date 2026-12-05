@@ -1,7 +1,7 @@
 // utilityProcess で動かす。scripts に並べた JS を読み、指定の関数を ctx を渡して呼ぶ
 import path from 'node:path'
-import { CTX_ACTIONS, STATE_ACTIONS, ctxCall, stateCall } from '../core/ctxCalls'
-import type { CtxCall, CtxResult, ExecResult } from '../core/ctxCalls'
+import { CTX_ACTIONS, STATE_ACTIONS, ctxCall, stateCall } from '../core/script/ctxCalls'
+import type { CtxCall, CtxResult, ExecResult } from '../core/script/ctxCalls'
 import { setLang, t } from '../core/i18n'
 import type { Lang } from '../core/i18n'
 // （仕組みは docs/archive/phase2-minimal-app/PLAN.md「function（scripts.js）の動かし方」）

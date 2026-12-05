@@ -52,5 +52,16 @@
 - `markdown.ts` は media ではなく `embed/` に入れる（中身は埋め込みのリンク・画像の解決）。md の `> [!NOTE]` を扱う `alert.ts` も `embed/` に入れる
 - items は `page/` にする。画面の PageView と名前を揃えるため
 - `script/` を `run/` から分ける。コマンドの実行と scripts.js の呼び出しは、別の仕組みのため
-- `update.ts` と `changelog.ts` を `update/` に入れ、両方にある `compareVersions` を1つにする
+- `update.ts` と `changelog.ts` を `update/` に入れる。両方にある `compareVersions` は1つにしない（下の 2026-12-07 の決定）
 - `@core` の別名は足さない。`scripts/check-tools.mjs` などが core を直接読み込んでいて、別名を足すとそちらの解決まで設定することになるため
+
+### 2026-12-07: `compareVersions` の写しは残す
+
+- `changelog.ts` は `scripts/release-notes.mjs` から Node が型を外して直接読むため、拡張子の無い相対の import が書けない。
+  changelog の方は `x.y.z` だけを比べれば足りるので、写しのままにする
+- 採らなかった案: release-notes.mjs を vite の `runnerImport` で読む形にする（リリースのワークフローの依存が増える）
+
+### 2026-12-07: core のファイル名から、フォルダと重なる部分を外す
+
+- `console/consoleEntries.ts` → `console/entries.ts`、`git/gitGraph.ts` → `git/graph.ts`、`ipc/ipcArgs.ts` → `ipc/args.ts` のように、
+  フォルダ名と重なる前置きを外す。`console.ts` は `console/rules.ts`、`ipc.ts` は `ipc/contract.ts`、`markdown.ts` は `embed/links.ts`

@@ -96,7 +96,7 @@
   contain: layout style;
 }
 
-/* 絞り込み。出す行の印は core/consoleLog.ts が付ける */
+/* 絞り込み。出す行の印は core/console/log.ts が付ける */
 .console-lines.filter-warn .line:not(.in-warn),
 .console-lines.filter-error .line:not(.in-error) {
   display: none;

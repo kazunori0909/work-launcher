@@ -42,14 +42,14 @@ export function helpIconNames(): string[] {
   const git = read('src/renderer/src/components/GitTable.tsx')
   for (const m of git.matchAll(/button\(\s*[^,]+,\s*'([a-z0-9-]+)'/g)) names.add(m[1])
   for (const m of git.matchAll(/icon \?\? '([a-z0-9-]+)'/g)) names.add(m[1])
-  const items = read('src/core/items.ts')
+  const items = read('src/core/page/items.ts')
   const body = items.slice(
     items.indexOf('export function defaultIcon'),
     items.indexOf('function looksLikeFile')
   )
   for (const m of body.matchAll(/'([a-z][a-z0-9-]*)'/g)) names.add(m[1])
   // アラートの見出しのアイコン（ALERT_ICONS）
-  const alert = read('src/core/alert.ts')
+  const alert = read('src/core/embed/alert.ts')
   const icons = alert.slice(
     alert.indexOf('ALERT_ICONS'),
     alert.indexOf('}', alert.indexOf('ALERT_ICONS'))

@@ -1,4 +1,4 @@
-import { isRecord } from '../core/ipcArgs'
+import { isRecord } from '../core/ipc/args'
 import { readJson, userDataFile, writeJson } from './jsonStore'
 
 // remember: true の select の値。案件フォルダ → (select の ID → 値)。

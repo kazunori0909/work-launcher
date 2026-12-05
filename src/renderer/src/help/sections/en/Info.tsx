@@ -1,4 +1,4 @@
-import { BUILTIN_TOOLS, toolHelp } from '../../../../../core/builtinTools'
+import { BUILTIN_TOOLS, toolHelp } from '../../../../../core/info/builtinTools'
 import { Callout, Code, Fold, Table } from '../../parts'
 
 /** ヘルプの章「Info ページ」（英語） */

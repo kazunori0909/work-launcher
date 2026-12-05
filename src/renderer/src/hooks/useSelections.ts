@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { currentSelections, itemLabel } from '../../../core/items'
-import type { ProjectView } from '../../../core/types'
+import { currentSelections, itemLabel } from '../../../core/page/items'
+import type { ProjectView } from '../../../core/config/types'
 import type { SelectContextValue } from '../components/selectContext'
 
 /**

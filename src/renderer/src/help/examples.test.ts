@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { describe, expect, it } from 'vitest'
-import { loadItems } from '../../../core/load/testing'
+import { loadItems } from '../../../core/config/load/testing'
 import { examplesOf } from '../../../../scripts/helpItems'
 import { itemsOf } from './exampleItems'
 import * as ja from './examples'
