@@ -37,6 +37,14 @@
 - ついでに、パスの最後の部分を取る処理を `folderName()`（core/gallery.ts）にまとめる（itemLabel の4か所）
 - 描き分け（PageView.tsx）の switch はそのまま
 
+### 4. スキルと CLAUDE.md の、呼び方で結果が変わる箇所を直す
+
+- phase-new にブランチの手順が無く、作業を先に始めると `feat/…` のまま進んでいた。
+  手順に「`phase<N>/<slug>` を切る。作業中のブランチがあれば名前を変える」を足す
+- phase-new の説明にだけ「〜のときに使う」が無かったので足す
+- handoff の「HANDOFF.md だけを commit する」と CLAUDE.md の「コミットは言われたときだけ」がぶつかっていた。
+  handoff を頼まれたことを、HANDOFF.md だけの commit の指示とみなすと両方に書く
+
 ## 決定事項ログ
 
 ### 2026-12-05: gallery の開くボタンは見出し行にする

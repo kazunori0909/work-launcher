@@ -10,7 +10,7 @@
 - ユーザーへの応答・報告は日本語で書く（コード識別子・固有名詞はそのまま）
 - 開発は `docs/phase<N>-<slug>/` 単位のプチ仕様駆動で進める
   （`/phase-new` で起票 → PLAN/TASKS を更新しながら実装）
-- コミット・PR の作成・マージは、言われたときだけ行う
+- コミット・PR の作成・マージは、言われたときだけ行う（例外は `/handoff` の HANDOFF.md だけ。→ そのスキル）
 - commit・push の前に個人情報チェック（`scripts/check-personal-info.mjs`）が hook で走る。
   止められたら直してからやり直す。hook を外したりチェックを避けたりしない
 - `main` には直接 push しない（Ruleset で禁止している）。ブランチを切って PR を作る
