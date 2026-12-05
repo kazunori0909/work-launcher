@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { galleryKey } from '../../../core/gallery'
+import { folderName } from '../../../core/paths'
 import { t } from '../../../core/i18n'
 import { SOUND_RATES } from '../../../core/sound'
 import type { GalleryFile, GalleryListing, GallerySection, Item } from '../../../core/types'
@@ -72,7 +73,7 @@ function Sounds({
   // 開け閉めを変えた見出し（dir → 開いているか）。変えていなければ expanded で決める
   const [toggled, setToggled] = useState<Record<string, boolean>>({})
   const total = listing.sections.reduce((n, s) => n + s.files.length, 0)
-  const name = item.path.split(/[\\/]/).filter(Boolean).pop() ?? item.path
+  const name = folderName(item.path)
   const rowProps: RowProps = { listing, owner, onOpen }
   // 外側でページの中の幅（width・既定は1行を占める）を決め、内側の枠は中身に合う幅までにする
   return (
@@ -88,7 +89,7 @@ function Sounds({
             <Icon name="folder-open" size={14} />
             <span>{name}</span>
           </button>
-          <span className="sounds-total">{t().ui.soundsCount(total)}</span>
+          <span className="sounds-total">{t().ui.fileCount(total)}</span>
           <SoundControls />
         </div>
         {total === 0 ? (

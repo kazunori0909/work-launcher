@@ -1,37 +1,29 @@
 /// <reference types="node" />
 import { describe, expect, it } from 'vitest'
 import { loadItems } from '../../../core/load/testing'
-import { ELEMENT_CHEATS, EXAMPLES, ITEM_CHEATS, LAYOUT_CHEATS, MEDIA_CHEATS } from './examples'
+import { examplesOf } from '../../../../scripts/helpItems'
+import { itemsOf } from './exampleItems'
+import * as ja from './examples'
+import { ELEMENT_CHEATS, ITEM_CHEATS, LAYOUT_CHEATS, MEDIA_CHEATS } from './examples'
 import type { Cheat, Example } from './examples'
-import {
-  ELEMENT_CHEATS_EN,
-  EXAMPLES_EN,
-  ITEM_CHEATS_EN,
-  LAYOUT_CHEATS_EN,
-  MEDIA_CHEATS_EN
-} from './examples.en'
+import * as en from './examples.en'
+import { ELEMENT_CHEATS_EN, ITEM_CHEATS_EN, LAYOUT_CHEATS_EN, MEDIA_CHEATS_EN } from './examples.en'
 
-const LANGS: [string, Record<string, Example>, Cheat[]][] = [
-  ['ja', EXAMPLES, [...ITEM_CHEATS, ...ELEMENT_CHEATS, ...LAYOUT_CHEATS, ...MEDIA_CHEATS]],
-  [
-    'en',
-    EXAMPLES_EN,
-    [...ITEM_CHEATS_EN, ...ELEMENT_CHEATS_EN, ...LAYOUT_CHEATS_EN, ...MEDIA_CHEATS_EN]
-  ]
+const LANGS: [string, Example[]][] = [
+  ['ja', examplesOf(ja)],
+  ['en', examplesOf(en)]
 ]
 
-describe.each(LANGS)('ヘルプの書き方の例（%s）', (_, examples, cheats) => {
-  const all = [
-    ...Object.entries(examples),
-    ...cheats.flatMap((c) =>
-      [c, ...(c.more ?? [])].map((example, i) => [`早見表 ${c.name} ${i + 1}`, example] as const)
-    )
-  ]
-  it.each(all)('%s: YAML を読み込むと見本の項目と一致する', async (_, example) => {
-    const { items, diagnostics } = await loadItems(example.yaml)
-    expect(diagnostics).toEqual([])
-    expect(items).toEqual(example.items.map((item) => expect.objectContaining(item)))
-  })
+describe.each(LANGS)('ヘルプの書き方の例（%s）', (_, examples) => {
+  it.each(examples.map((e) => [e.yaml.split('\n')[0], e] as const))(
+    '%s: YAML を読み込むと誤りが無く、見本の項目ができる',
+    async (_, example) => {
+      const { items, diagnostics } = await loadItems(example.yaml)
+      expect(diagnostics).toEqual([])
+      expect(items.length).toBeGreaterThan(0)
+      expect(itemsOf(example)).toEqual(items)
+    }
+  )
 })
 
 describe('英語の早見表', () => {

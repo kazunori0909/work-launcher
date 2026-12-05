@@ -4,7 +4,6 @@ import {
   currentSelections,
   defaultIcon,
   execKindFor,
-  expandSelect,
   itemAt,
   itemLabel,
   resolveSelections,
@@ -81,13 +80,6 @@ describe('currentSelections', () => {
       env: 'prod',
       r: 'dev'
     })
-  })
-})
-
-describe('expandSelect', () => {
-  it('select だけを置き換え、無い ID を返す', () => {
-    const r = expandSelect('${select:env} ${env:X} $${select:env} ${select:no}', { env: 'prod' })
-    expect(r).toEqual({ value: 'prod ${env:X} ${select:env} ', missing: ['no'] })
   })
 })
 

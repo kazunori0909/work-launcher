@@ -2,6 +2,7 @@
 // 画面とメインの両方から使うため、node: モジュールに依存させない
 
 import { execKindFor } from './items'
+import { folderName } from './paths'
 import type { Project } from './types'
 
 /** git 項目に並べるリポジトリ */
@@ -232,7 +233,7 @@ export function gitRunCommands(
   })
   switch (action) {
     case 'clone': {
-      const name = dir.split(/[\\/]/).filter(Boolean).pop() ?? dir
+      const name = folderName(dir)
       const parent = dir.slice(0, dir.length - name.length).replace(/[\\/]+$/, '') || dir
       return {
         cwd: parent,

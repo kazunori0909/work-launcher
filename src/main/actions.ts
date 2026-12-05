@@ -6,7 +6,7 @@ import { resolveSelections } from '../core/items'
 import { LOCAL_FILE } from '../core/load'
 import { localConfigTemplate } from '../core/localTemplate'
 import { asItemRef } from '../core/ipcArgs'
-import { assertNever } from '../core/types'
+import { assertNever, isButton } from '../core/types'
 import { variableContext } from '../core/variables'
 import { handle } from './ipc'
 import { changeItemState } from './itemState'
@@ -66,6 +66,8 @@ export function registerActionHandlers(sessionOf: SessionOf): void {
       ...variableContext(project, launcherDir, process.env, page, item),
       select: resolveSelections(project, ref.select)
     }
+    // exec は run で動かす。ほかはボタンにならない
+    if (!isButton(item) || item.kind === 'exec') return { error: t().run.notYet }
     switch (item.kind) {
       case 'open':
         return openPath(item.path, ctx)
@@ -81,24 +83,6 @@ export function registerActionHandlers(sessionOf: SessionOf): void {
       case 'powerpoint':
       case 'word':
         return openOffice(item.kind, item.path, item.readonly, ctx)
-      // exec は run で動かす。ほかはボタンにならない
-      case 'exec':
-      case 'html':
-      case 'markdown':
-      case 'mdfile':
-      case 'group':
-      case 'details':
-      case 'git':
-      case 'alert':
-      case 'image':
-      case 'gallery':
-      case 'sounds':
-      case 'buttons':
-      case 'select':
-      case 'break':
-      case 'heading':
-      case 'error':
-        return { error: t().run.notYet }
       default:
         return assertNever(item)
     }

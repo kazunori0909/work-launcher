@@ -8,8 +8,9 @@ import { buildUrl } from '../core/items'
 import { officeLaunch } from '../core/office'
 import { checkExternalUrl } from '../core/schemes'
 import type { OfficeKind } from '../core/office'
-import { expandVariables, resolveConfigPath } from '../core/variables'
-import type { VariableContext } from '../core/variables'
+import { expandVariables } from '../core/expand'
+import { resolveConfigPath } from '../core/variables'
+import type { VariableContext } from '../core/expand'
 import { t } from '../core/i18n'
 
 // ファイル・フォルダ・URL・Office を開く（ボタン・リンク・scripts.js の ctx から使う）

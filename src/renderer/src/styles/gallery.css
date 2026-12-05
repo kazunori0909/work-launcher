@@ -5,6 +5,42 @@
   min-width: 0;
 }
 
+/* 見出し（フォルダ名・件数）。見た目は sounds の上の帯の題に合わせる */
+.gallery-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gallery-title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gallery-title svg {
+  color: var(--muted);
+}
+
+.gallery-title:hover span {
+  text-decoration: underline;
+}
+
+.gallery-total {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .gallery-section + .gallery-section {
   margin-top: 16px;
 }
@@ -150,17 +186,4 @@
   margin: 4px 0;
   color: var(--muted);
   font-size: 13px;
-}
-
-.item-gallery-note .link {
-  margin-left: 8px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.item-gallery-note .link:hover {
-  text-decoration: underline;
 }

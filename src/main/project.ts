@@ -19,7 +19,8 @@ import type {
   Project,
   ProjectView
 } from '../core/types'
-import { expandVariables, resolveConfigPath, variableContext } from '../core/variables'
+import { expandVariables } from '../core/expand'
+import { resolveConfigPath, variableContext } from '../core/variables'
 import { t } from '../core/i18n'
 
 const readFileIfExists: ReadFile = async (p) => {

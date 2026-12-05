@@ -1,12 +1,6 @@
 import { useContext, useId } from 'react'
-import {
-  defaultIcon,
-  execKindFor,
-  expandSelect,
-  pathKey,
-  itemLabel,
-  selectDefault
-} from '../../../core/items'
+import { expandSelect } from '../../../core/expand'
+import { defaultIcon, execKindFor, pathKey, itemLabel, selectDefault } from '../../../core/items'
 import { isDisabled } from '../../../core/itemState'
 import { dirOf } from '../../../core/markdown'
 import { assertNever } from '../../../core/types'

@@ -48,6 +48,12 @@ OS で決める（`uname` が `Darwin` なら `mac`、Windows なら `win`）。
 | 保留     | 受ける側   | 進められないとき（理由を回答に） |
 | 完了     | 依頼する側 | 回答の要点を docs へ移したとき   |
 
+## コミットと push
+
+handoff を頼まれたこと（`/handoff` でも「Windows に頼んで」などの言い方でも）を、
+HANDOFF.md だけを commit してよい指示とみなす（CLAUDE.md の「コミットは言われたときだけ」の例外）。
+ほかのファイルは含めない。push は毎回ユーザーに確かめる。
+
 ## 依頼を出す
 
 1. `git pull` してから、HANDOFF.md の末尾に節を足す

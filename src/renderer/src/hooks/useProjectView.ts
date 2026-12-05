@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ProjectView } from '../../../core/types'
 import { setLang } from '../../../core/i18n'
+import { folderName } from '../../../core/paths'
 
 /** 開いている案件。設定ファイルが変わって読み直したら、JS が項目の状態を変えたら差し替わる。読み込み中は undefined */
 export function useProjectView(): ProjectView | undefined {
@@ -36,7 +37,8 @@ export function useClosing(): boolean {
 
 /** ウィンドウタイトル（案件の title、無ければ案件フォルダの名前） */
 export function useWindowTitle(view: ProjectView | undefined): string {
-  const title = view?.project?.title ?? view?.launcherDir?.split(/[\\/]/).pop() ?? 'WorkLauncher'
+  const dir = view?.launcherDir
+  const title = view?.project?.title ?? (dir ? folderName(dir) : undefined) ?? 'WorkLauncher'
   useEffect(() => {
     document.title = title
   }, [title])

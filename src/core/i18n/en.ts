@@ -316,7 +316,7 @@ export const en: Messages = {
     soundsPreview: (p) => `Sound gallery: ${p} (the app lists the audio files in the folder)`,
     soundsVolume: 'Volume',
     soundsMute: 'Mute',
-    soundsCount: (n) => `${n} ${n === 1 ? 'file' : 'files'}`,
+    fileCount: (n) => `${n} ${n === 1 ? 'file' : 'files'}`,
     soundsLoop: 'Loop',
     soundsRate: 'Speed',
     soundsPlay: 'Play',

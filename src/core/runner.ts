@@ -8,7 +8,8 @@ import iconv from 'iconv-lite'
 import { execKindFor } from './items'
 import type { Stream } from './outputBatch'
 import type { ExecKind, Item, Page, Project } from './types'
-import { effectiveCwd, expandVariables, resolveWorkDir } from './variables'
+import { expandVariables } from './expand'
+import { effectiveCwd, resolveWorkDir } from './variables'
 import { t } from './i18n'
 
 export interface RunRequest {

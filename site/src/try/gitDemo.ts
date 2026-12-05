@@ -2,6 +2,7 @@ import { commandLine, gitRunCommands, LOG_COMMAND, repoName } from '../../../src
 import type { GitCommit, GitRepo, GitRepoStatus, GitRunAction } from '../../../src/core/git'
 import type { Lang } from '../../../src/core/i18n'
 import type { RunEvent } from '../../../src/core/ipc'
+import { folderName } from '../../../src/core/paths'
 import type { Item } from '../../../src/core/types'
 import { DEMO_WORK_DIR } from './demo'
 
@@ -241,7 +242,7 @@ export function fakeGit(deps: {
           cwd,
           script: commands.map(commandLine).join('\n')
         },
-        OUTPUT[action](SUBJECTS[deps.lang][0], dir.split(/[\\/]/).pop() ?? '', branch),
+        OUTPUT[action](SUBJECTS[deps.lang][0], folderName(dir), branch),
         () => {
           repos = repos.map((r, i) => (i === index ? after(r, action, branch) : r))
         }
