@@ -1,12 +1,12 @@
-import { selectItems, walkItems } from '../core/page/items'
-import { asSelect, asString } from '../core/ipc/args'
-import type { Page } from '../core/page/types'
-import type { Project } from '../core/config/types'
-import { variableContext } from '../core/config/variables'
-import { handle } from './ipc'
+import { selectItems, walkItems } from '../../core/page/items'
+import { asSelect, asString } from '../../core/ipc/args'
+import type { Page } from '../../core/page/types'
+import type { Project } from '../../core/config/types'
+import { variableContext } from '../../core/config/variables'
+import { handle } from '../ipc'
 import { remember } from './remembered'
-import { callFunction } from './scriptCall'
-import type { SessionOf } from './session'
+import { callFunction } from '../script/scriptCall'
+import type { SessionOf } from '../app/session'
 
 /**
  * この change を書いた、その ID の select・radio・checkbox があるページ（画面から来た関数名を確かめる）。

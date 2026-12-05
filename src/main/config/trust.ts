@@ -1,7 +1,7 @@
 import { dialog } from 'electron'
 import type { BrowserWindow } from 'electron'
-import { readJson, stringList, userDataFile, writeJson } from './jsonStore'
-import { t } from '../core/i18n'
+import { readJson, stringList, userDataFile, writeJson } from '../infra/jsonStore'
+import { t } from '../../core/i18n'
 
 const file = (): string => userDataFile('trusted-projects.json')
 

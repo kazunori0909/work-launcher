@@ -12,10 +12,10 @@ export default defineConfig({
     plugins: [thirdPartyLicenses(bundled)],
     build: {
       rollupOptions: {
-        // scripts.js を別プロセスで動かすための入口（src/main/scriptCall.ts）
+        // scripts.js を別プロセスで動かすための入口（src/main/script/scriptCall.ts）
         input: {
           index: resolve('src/main/index.ts'),
-          scriptHost: resolve('src/main/scriptHost.ts')
+          scriptHost: resolve('src/main/script/scriptHost.ts')
         }
       }
     }

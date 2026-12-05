@@ -1,5 +1,5 @@
-import { isRecord } from '../core/ipc/args'
-import { readJson, userDataFile, writeJson } from './jsonStore'
+import { isRecord } from '../../core/ipc/args'
+import { readJson, userDataFile, writeJson } from '../infra/jsonStore'
 
 // remember: true の select の値。案件フォルダ → (select の ID → 値)。
 // ウィンドウの session はメモリだけで localStorage が残らないため、ファイルに置く（→ docs/archive/phase9-groups-select/PLAN.md）

@@ -2,11 +2,11 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { app } from 'electron'
 import { is } from '@electron-toolkit/utils'
-import { PROJECT_FILE } from '../core/config/load'
-import { pushRecent, recentJumpTasks } from '../core/app/recent'
-import { readJson, stringList, userDataFile, writeJson } from './jsonStore'
-import { isPortable } from './project'
-import { t } from '../core/i18n'
+import { PROJECT_FILE } from '../../core/config/load'
+import { pushRecent, recentJumpTasks } from '../../core/app/recent'
+import { readJson, stringList, userDataFile, writeJson } from '../infra/jsonStore'
+import { isPortable } from '../config/project'
+import { t } from '../../core/i18n'
 
 const recentFile = (): string => userDataFile('recent.json')
 

@@ -7,7 +7,7 @@
 
 ## 2. main
 
-- [ ] main のファイルを機能のフォルダと `infra/` へ移す
+- [x] main のファイルを機能のフォルダと `infra/` へ移す
 
 ## 3. renderer
 

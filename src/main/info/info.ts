@@ -1,7 +1,7 @@
 import { statfs } from 'node:fs/promises'
 import os from 'node:os'
 import { app } from 'electron'
-import { handle } from './ipc'
+import { handle } from '../ipc'
 import {
   isUsefulIpv4,
   parseDisplays,
@@ -14,15 +14,15 @@ import {
   selectDrives,
   usedMemoryFromVmStat,
   windowsInfoScript
-} from '../core/info/info'
-import type { DriveInfo, SystemInfo, WindowsInfo } from '../core/info/info'
-import type { InfoConfig } from '../core/info/types'
-import type { ProjectView } from '../core/config/types'
-import type { ViewOf } from './project'
-import { shellPathReady } from './shellPath'
-import { run } from './exec'
+} from '../../core/info/info'
+import type { DriveInfo, SystemInfo, WindowsInfo } from '../../core/info/info'
+import type { InfoConfig } from '../../core/info/types'
+import type { ProjectView } from '../../core/config/types'
+import type { ViewOf } from '../config/project'
+import { shellPathReady } from '../infra/shellPath'
+import { run } from '../infra/exec'
 import { toolInfo } from './toolVersion'
-import { t } from '../core/i18n'
+import { t } from '../../core/i18n'
 
 /** 応答の無いネットワークドライブで待ち続けないよう、時間を区切る */
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | undefined> {

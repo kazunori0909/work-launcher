@@ -10,17 +10,17 @@ import {
   parseLatestRelease,
   pickAsset,
   updateAction
-} from '../core/update/update'
+} from '../../core/update/update'
 import type {
   LatestRelease,
   ReleaseAsset,
   UpdateState,
   UpdateTarget,
   UpdateView
-} from '../core/update/update'
-import { t } from '../core/i18n'
-import { handle, send } from './ipc'
-import { isPortable } from './project'
+} from '../../core/update/update'
+import { t } from '../../core/i18n'
+import { handle, send } from '../ipc'
+import { isPortable } from '../config/project'
 
 // アプリのアップデート。新しいバージョンを知らせ、インストーラー・dmg を落として開く
 // （決め方は docs/design.md「配布とリリース」）

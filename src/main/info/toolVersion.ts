@@ -5,11 +5,11 @@ import {
   isUnsupportedTool,
   toolCommand,
   toolDisplayName
-} from '../core/info/builtinTools'
-import { toolResult } from '../core/info/info'
-import type { ToolInfo } from '../core/info/info'
-import type { InfoConfig } from '../core/info/types'
-import { run, runShell } from './exec'
+} from '../../core/info/builtinTools'
+import { toolResult } from '../../core/info/info'
+import type { ToolInfo } from '../../core/info/info'
+import type { InfoConfig } from '../../core/info/types'
+import { run, runShell } from '../infra/exec'
 
 /** Mac の導入を促すスタブで、本体が無いもの（→ BuiltinTool.macStub）。呼ばずに未インストールとする */
 async function macStubMissing(name: string): Promise<boolean> {

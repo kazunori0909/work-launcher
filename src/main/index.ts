@@ -1,15 +1,15 @@
 import { app, BrowserWindow } from 'electron'
 import { join } from 'path'
-import { isPortable, launcherDirFromArgs, launcherDirNextToApp } from './project'
-import { refreshJumpList } from './recent'
-import { registerActionHandlers } from './actions'
-import { registerGitHandlers } from './git'
-import { registerRunHandlers } from './runs'
-import { registerSelectionHandlers } from './selections'
-import { registerFileScheme, registerLinkHandlers } from './links'
-import { registerInfoHandlers } from './info'
-import { registerLicenseHandlers } from './licenses'
-import { loadShellPath } from './shellPath'
+import { isPortable, launcherDirFromArgs, launcherDirNextToApp } from './config/project'
+import { refreshJumpList } from './app/recent'
+import { registerActionHandlers } from './page/actions'
+import { registerGitHandlers } from './git/git'
+import { registerRunHandlers } from './run/runs'
+import { registerSelectionHandlers } from './page/selections'
+import { registerFileScheme, registerLinkHandlers } from './open/links'
+import { registerInfoHandlers } from './info/info'
+import { registerLicenseHandlers } from './app/licenses'
+import { loadShellPath } from './infra/shellPath'
 import {
   openProject,
   prepareQuit,
@@ -17,10 +17,10 @@ import {
   sessionOf,
   setAppMenu,
   viewOf
-} from './windows'
+} from './app/windows'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import { initLang } from './lang'
-import { registerUpdateHandlers } from './update'
+import { initLang } from './app/lang'
+import { registerUpdateHandlers } from './update/update'
 
 // Windows のインストール版は1つのプロセスにまとめ、2つめの起動は案件を渡して終える。
 // ポータブル版・開発中はまとめない（→ docs/archive/phase8-release-build/PLAN.md）

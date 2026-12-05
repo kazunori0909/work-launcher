@@ -56,7 +56,7 @@
 
 ## Info
 
-- ツールの取り方（`src/main/toolVersion.ts`）は Electron に依存させない。アプリを起動せずに同じ判定を動かす
+- ツールの取り方（`src/main/info/toolVersion.ts`）は Electron に依存させない。アプリを起動せずに同じ判定を動かす
   `scripts/check-tools.mjs` から使い、Claude が Mac・Windows で入れて消して確かめられるようにするため（由来: [Phase 28](archive/phase28-more-builtin-tools/PLAN.md)）
 - 組み込みのツールはカテゴリ順（git → 開発用の言語 → スクリプト言語 → docker → ゲームのランチャー → エディタ → AI のアプリ → AI の CLI）に並べる。
   カテゴリ内を名前順にする案は、npm を node の直後に置く例外が要るので採らなかった。

@@ -1,8 +1,8 @@
-import type { CtxCall, CtxResult } from '../core/script/ctxCalls'
-import { changeDisabled, resetValues, selectValue } from '../core/page/itemState'
-import { t } from '../core/i18n'
+import type { CtxCall, CtxResult } from '../../core/script/ctxCalls'
+import { changeDisabled, resetValues, selectValue } from '../../core/page/itemState'
+import { t } from '../../core/i18n'
 import { remember } from './remembered'
-import type { WindowSession } from './session'
+import type { WindowSession } from '../app/session'
 
 /** 関数から頼まれた、項目の状態の変更。セッションを変えて画面に送る。set・reset は変えた値を返す */
 export function changeItemState(

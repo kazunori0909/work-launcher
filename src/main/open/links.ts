@@ -2,15 +2,20 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { net, protocol } from 'electron'
 import type { Session } from 'electron'
-import { galleryKey } from '../core/media/gallery'
-import { asItemPath, asString } from '../core/ipc/args'
-import { FILE_SCHEME, galleryPathFromUrl, pathFromFileUrl, resolveLink } from '../core/embed/links'
-import { assertNever } from '../core/shared/assertNever'
-import type { ProjectView } from '../core/config/types'
+import { galleryKey } from '../../core/media/gallery'
+import { asItemPath, asString } from '../../core/ipc/args'
+import {
+  FILE_SCHEME,
+  galleryPathFromUrl,
+  pathFromFileUrl,
+  resolveLink
+} from '../../core/embed/links'
+import { assertNever } from '../../core/shared/assertNever'
+import type { ProjectView } from '../../core/config/types'
 import { openAbsolute, openExternal } from './open'
-import { handle } from './ipc'
-import type { ViewOf } from './project'
-import { t } from '../core/i18n'
+import { handle } from '../ipc'
+import type { ViewOf } from '../config/project'
+import { t } from '../../core/i18n'
 
 /** app の ready より前に呼ぶ */
 export function registerFileScheme(): void {

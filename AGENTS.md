@@ -35,7 +35,10 @@ src/core/      # Electron 非依存のロジック（vitest でテスト）。�
   info/builtinTools.ts #   Info の組み込みのツールの表（ツールを足すときはここだけ直す）
   ipc/         #   メイン ↔ 画面の IPC の約束（contract.ts。チャンネル名と型）。引数の確かめ方は args.ts
   i18n/ shared/ #   表示の言語と辞書（ja.ts が正、en.ts は型で揃える）／機能をまたぐ小物
-src/main/      # Electron メインプロセス。ウィンドウごとの状態は session.ts。Info のツールの取り方は toolVersion.ts（Electron 非依存）
+src/main/      # Electron メインプロセス。core と同じ名前の機能のフォルダに分ける（index.ts は入口、ipc.ts は IPC のつなぎ）
+  app/session.ts #   ウィンドウごとの状態
+  info/toolVersion.ts #   Info のツールの取り方（Electron 非依存）
+  infra/       #   機能をまたぐ OS まわり（JSON の保存・シェルの PATH・exec・ファイルの見張り）
 src/preload/   # プリロード（core/ipc/contract.ts の約束を ipcRenderer につなぐだけ）
 src/renderer/  # 画面（React）。hooks/ は App の状態、lib/ はコンポーネントでない処理（アイコン・色付け）、styles/ は画面ごとの CSS
   help/        #   組み込みのヘルプ（Web サイトでも描く）。章は sections/<言語>/（一覧は各 index.ts）、書き方の例は examples.ts と examples.en.ts（YAML だけを書き、項目はビルドで作る: scripts/helpItems.ts）。アプリ / Web の出し分けは parts.tsx の OnlyApp・OnlyWeb

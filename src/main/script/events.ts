@@ -1,7 +1,7 @@
-import { variableContext } from '../core/config/variables'
-import { send } from './ipc'
+import { variableContext } from '../../core/config/variables'
+import { send } from '../ipc'
 import { callFunction } from './scriptCall'
-import type { WindowSession } from './session'
+import type { WindowSession } from '../app/session'
 
 // 案件を開く・閉じるときに、scripts の決まった名前の関数を呼ぶ（仕様は docs/config.md 10章）
 

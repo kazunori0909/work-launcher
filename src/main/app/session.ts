@@ -1,11 +1,11 @@
 import type { BrowserWindow, UtilityProcess, WebContents } from 'electron'
-import type { RunEvent } from '../core/ipc/contract'
-import type { RunHandle } from '../core/run/runner'
-import { NO_DISABLED } from '../core/page/itemState'
-import type { DisabledItems, ItemState } from '../core/page/types'
-import type { ProjectView } from '../core/config/types'
-import { send } from './ipc'
-import { FileWatcher } from './watch'
+import type { RunEvent } from '../../core/ipc/contract'
+import type { RunHandle } from '../../core/run/runner'
+import { NO_DISABLED } from '../../core/page/itemState'
+import type { DisabledItems, ItemState } from '../../core/page/types'
+import type { ProjectView } from '../../core/config/types'
+import { send } from '../ipc'
+import { FileWatcher } from '../infra/watch'
 
 /**
  * 1つのウィンドウと、そこで開いている案件（未指定なら開始画面）。
