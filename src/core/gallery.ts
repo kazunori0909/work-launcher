@@ -116,7 +116,7 @@ export function viewableFiles(listing: GalleryListing): GalleryFile[] {
   )
 }
 
-/** gallery・sounds の見出しに出すフォルダ名（パスの最後の部分） */
+/** パスの最後の部分（フォルダ名・ファイル名）。末尾の / は無視する */
 export function folderName(path: string): string {
   return path.split(/[\\/]/).filter(Boolean).pop() ?? path
 }

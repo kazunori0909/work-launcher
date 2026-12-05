@@ -1,5 +1,6 @@
 import { selectDefault, selectItems, walkItems } from './items'
 import { t } from './i18n'
+import { isButton } from './types'
 import type { DisabledItems, Item, ItemWhen, Project } from './types'
 
 // JS の ctx.set・ctx.reset・ctx.enable・ctx.disable と、YAML の reset・enabledWhen・disabledWhen を、
@@ -9,22 +10,9 @@ export const NO_DISABLED: DisabledItems = { all: false, ids: [] }
 
 /** 押せる・押せないを変えられる項目（ボタンになるもの・枠・select 系） */
 function isOperable(item: Item): boolean {
-  switch (item.kind) {
-    case 'function':
-    case 'excel':
-    case 'powerpoint':
-    case 'word':
-    case 'open':
-    case 'exec':
-    case 'url':
-    case 'reset':
-    case 'group':
-    case 'buttons':
-    case 'select':
-      return true
-    default:
-      return false
-  }
+  return (
+    isButton(item) || item.kind === 'group' || item.kind === 'buttons' || item.kind === 'select'
+  )
 }
 
 /** 指定の ID の誤り。無い ID・押せる項目でない ID があれば、その理由 */

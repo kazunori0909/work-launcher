@@ -188,6 +188,11 @@ export const BUTTON_KINDS = [
   'url',
   'reset'
 ] as const
+export type ButtonItem = Extract<Item, { kind: (typeof BUTTON_KINDS)[number] }>
+
+/** ボタンになる項目か（BUTTON_KINDS の種類） */
+export const isButton = (item: Item): item is ButtonItem =>
+  (BUTTON_KINDS as readonly string[]).includes(item.kind)
 
 export interface Page {
   id: string

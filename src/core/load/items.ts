@@ -1,7 +1,7 @@
 import type { GitRepo } from '../git'
 import { isMdFilePath } from '../items'
 import type { AlertKind } from '../alert'
-import { BUTTON_KINDS, EXEC_KINDS, GALLERY_LAYOUTS, GALLERY_SORTS } from '../types'
+import { EXEC_KINDS, GALLERY_LAYOUTS, GALLERY_SORTS, isButton } from '../types'
 import type { ExecKind, Item, ItemCommon, ItemWhen, SelectControl, SelectOption } from '../types'
 import { isObj, scalar } from './reader'
 import type { Obj, Reader } from './reader'
@@ -339,7 +339,7 @@ const KINDS = {
       }
       const items = f.raw.buttons.map((b): Item => {
         const child = f.child(b, 'buttons')
-        if (child.kind === 'error' || (BUTTON_KINDS as readonly string[]).includes(child.kind)) {
+        if (child.kind === 'error' || isButton(child)) {
           return child
         }
         return {

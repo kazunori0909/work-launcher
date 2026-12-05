@@ -1,5 +1,6 @@
 // 画面とメインの両方から使うため、node: モジュールに依存させない
-import { assertNever } from './types'
+import { folderName } from './gallery'
+import { assertNever, isButton } from './types'
 import type { ExecKind, Item, Project } from './types'
 import { t } from './i18n'
 
@@ -28,10 +29,8 @@ export function itemLabel(item: Item, platform: string): string {
   if (item.kind === 'break') return ''
   if (item.kind === 'heading') return item.text
   if (item.kind === 'alert') return item.text.split('\n')[0]
-  if (item.kind === 'image') return item.label ?? item.path.split(/[\\/]/).pop() ?? item.path
-  if (item.kind === 'gallery' || item.kind === 'sounds') {
-    return item.path.split(/[\\/]/).filter(Boolean).pop() ?? item.path
-  }
+  if (item.kind === 'image') return item.label ?? folderName(item.path)
+  if (item.kind === 'gallery' || item.kind === 'sounds') return folderName(item.path)
   if (item.kind === 'buttons') return ''
   if (item.kind === 'group') return item.title ?? ''
   if (item.kind === 'details') return item.title
@@ -59,7 +58,7 @@ export function itemLabel(item: Item, platform: string): string {
     case 'word':
     case 'open':
     case 'mdfile':
-      return item.path.split(/[\\/]/).filter(Boolean).pop() ?? item.path
+      return folderName(item.path)
     default:
       return assertNever(item)
   }
@@ -70,6 +69,7 @@ export function itemLabel(item: Item, platform: string): string {
  * `icon: ""` と書けばアイコンを出さない（呼び出し側で `??` を使うため）
  */
 export function defaultIcon(item: Item): string | undefined {
+  if (!isButton(item)) return undefined
   switch (item.kind) {
     case 'exec':
       return 'terminal'
@@ -87,22 +87,6 @@ export function defaultIcon(item: Item): string | undefined {
       return 'presentation'
     case 'word':
       return 'file-text'
-    case 'html':
-    case 'markdown':
-    case 'mdfile':
-    case 'group':
-    case 'details':
-    case 'git':
-    case 'alert':
-    case 'image':
-    case 'gallery':
-    case 'sounds':
-    case 'buttons':
-    case 'select':
-    case 'break':
-    case 'heading':
-    case 'error':
-      return undefined
     default:
       return assertNever(item)
   }
