@@ -190,7 +190,7 @@ async function addImageSizes(dir: string, sections: GallerySection[]): Promise<v
 }
 
 /**
- * gallery 項目のフォルダを読む。見たフォルダは watched に足す（無いフォルダも、できたときに気づけるよう足す）。
+ * gallery・sounds 項目のフォルダを読む。見たフォルダは watched に足す（無いフォルダも、できたときに気づけるよう足す）。
  * 相対パスは open と同じく workDir 起点
  */
 async function readGalleries(
@@ -204,13 +204,17 @@ async function readGalleries(
     for (const [i, item] of items.entries()) {
       const at = [...parent, i]
       if ('items' in item) await visit(page, item.items, at)
-      if (item.kind !== 'gallery') continue
+      if (item.kind !== 'gallery' && item.kind !== 'sounds') continue
       const ctx = variableContext(project, launcherDir, process.env, page, item)
       const dir = resolveConfigPath(expandVariables(item.path, ctx).value, ctx.workDir!)
-      const result = await listGallery(item, (rel) => listDir(path.join(dir, ...rel.split('/'))))
+      // sounds はサブフォルダをツリーで見せるため、いつも全部読む
+      const options = item.kind === 'gallery' ? item : { ...item, subfolders: true, audio: true }
+      const result = await listGallery(options, (rel) => listDir(path.join(dir, ...rel.split('/'))))
       for (const rel of result.dirs) watched.add(path.join(dir, ...rel.split('/')))
       const missing = !('sections' in result)
-      if (!missing && item.layout === 'justified') await addImageSizes(dir, result.sections)
+      if (!missing && item.kind === 'gallery' && item.layout === 'justified') {
+        await addImageSizes(dir, result.sections)
+      }
       if (missing) {
         diagnostics.push({
           level: 'warning',

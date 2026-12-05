@@ -24,16 +24,21 @@ import { ItemList } from '../../../src/renderer/src/components/PageView'
 import { PageContext } from '../../../src/renderer/src/components/pageContext'
 import type { PageContextValue } from '../../../src/renderer/src/components/pageContext'
 import { SelectContext } from '../../../src/renderer/src/components/selectContext'
+import { SoundContext } from '../../../src/renderer/src/components/soundContext'
+import type { SoundContextValue } from '../../../src/renderer/src/components/soundContext'
 import { Tooltip } from '../../../src/renderer/src/components/Tooltip'
 import type { SelectContextValue } from '../../../src/renderer/src/components/selectContext'
 import { DEFAULT_OPEN_SCHEMES } from '../../../src/core/schemes'
 import { Code } from '../../../src/renderer/src/help/parts'
 import { useConsole } from '../../../src/renderer/src/hooks/useConsole'
+import { useSound } from '../../../src/renderer/src/hooks/useSound'
 import { SITE } from '../i18n'
 import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/demo'
 import type { DemoItem } from '../try/demo'
 import { fakeGit, GIT_DEMO } from '../try/gitDemo'
 import type { GitDemoEvent } from '../try/gitDemo'
+import { MEDIA_TABS, mediaFileUrl, mediaListings, mediaTab } from '../try/mediaDemo'
+import type { MediaTab } from '../try/mediaDemo'
 import { DEMO_CURRENT, DEMO_NEXT, fakeUpdate } from '../try/updateDemo'
 import type { UpdateDemoEvent } from '../try/updateDemo'
 import { WebHelp } from './WebHelp'
@@ -151,7 +156,9 @@ interface Bubble {
   body: ReactNode
 }
 
-type Tab = 'main' | 'git' | 'info'
+type Tab = 'main' | 'git' | MediaTab | 'info'
+
+const isMediaTab = (tab: string): tab is MediaTab => (MEDIA_TABS as readonly string[]).includes(tab)
 
 /** git の表で押したものの名前（吹き出しの「〜を押した」） */
 function gitActionLabel(event: GitDemoEvent, lang: Lang): string {
@@ -309,7 +316,18 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
     }),
     [platform, updateState]
   )
-  installFakeLauncher(platform, { ...git, ...update })
+  installFakeLauncher(platform, {
+    ...git,
+    ...update,
+    // sounds の見出しのフォルダ名を押したとき（音声でないファイルは、この体験ページでは出さない）
+    galleryOpen: (pageId: string, path: number[], file: string) => {
+      const item = isMediaTab(pageId) ? mediaTab(pageId, lang).items[path[0]] : undefined
+      const folder = item?.kind === 'gallery' || item?.kind === 'sounds' ? item.path : ''
+      const app = platform === 'win32' ? m.explorer : m.finder
+      chat.say(m.clicked(file || folder), <p>{file ? m.file : m.folder(app)}</p>)
+      return Promise.resolve({})
+    }
+  })
   const gitPage = useMemo<PageContextValue>(
     () => ({
       pageId: 'git',
@@ -318,6 +336,30 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
       onError: (message) => reportError(`■ ${message}`)
     }),
     [gitDemo, reportError]
+  )
+
+  // ギャラリー・サウンドのタブの中身。並べ方はアプリと同じ listGallery で決める
+  const [galleries, setGalleries] = useState<EmbedContextValue['galleries']>({})
+  useEffect(() => {
+    let alive = true
+    void mediaListings().then((g) => alive && setGalleries(g))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const mediaPage = useMemo<PageContextValue>(
+    () => ({
+      pageId: tab,
+      gitFetch: 0,
+      gitTools: [],
+      onError: (message) => reportError(message)
+    }),
+    [tab, reportError]
+  )
+  const [sound, setSound] = useSound()
+  const soundContext = useMemo<SoundContextValue>(
+    () => ({ sound, onChange: setSound }),
+    [sound, setSound]
   )
 
   const selections = useMemo<SelectContextValue>(() => {
@@ -336,7 +378,8 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
   const embed = useMemo<EmbedContextValue>(
     () => ({
       mdfiles: {},
-      galleries: {},
+      galleries,
+      fileUrl: mediaFileUrl,
       openSchemes: DEFAULT_OPEN_SCHEMES,
       onLink: (href) =>
         chat.say(
@@ -347,7 +390,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
           </>
         )
     }),
-    [chat, m]
+    [chat, m, galleries]
   )
 
   const activate = (path: number[]): void => {
@@ -390,6 +433,16 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
           <p>{m.git.tab}</p>
           <Code lang="yaml">{gitDemo.yaml}</Code>
           <p>{m.git.press}</p>
+        </>
+      )
+    }
+    if (isMediaTab(next)) {
+      chat.say(
+        m.openedTab(next === 'gallery' ? m.galleryTab : m.soundsTab),
+        <>
+          <p>{m[next].tab}</p>
+          <Code lang="yaml">{mediaTab(next, lang).yaml}</Code>
+          <p>{m[next].press}</p>
         </>
       )
     }
@@ -458,6 +511,22 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
             </button>
             <button
               type="button"
+              className={tab === 'gallery' ? 'tab active' : 'tab'}
+              onClick={() => openTab('gallery')}
+            >
+              <Icon name="images" />
+              {m.galleryTab}
+            </button>
+            <button
+              type="button"
+              className={tab === 'sounds' ? 'tab active' : 'tab'}
+              onClick={() => openTab('sounds')}
+            >
+              <Icon name="list-music" />
+              {m.soundsTab}
+            </button>
+            <button
+              type="button"
               className={tab === 'info' ? 'tab active' : 'tab'}
               onClick={() => openTab('info')}
             >
@@ -487,6 +556,17 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
                     </p>
                     <InfoPage key={`${platform}-${lang}`} update={updateView} />
                   </>
+                ) : isMediaTab(tab) ? (
+                  <PageContext.Provider value={mediaPage}>
+                    <SoundContext.Provider value={soundContext}>
+                      <ItemList
+                        items={mediaTab(tab, lang).items}
+                        platform={platform}
+                        running={running}
+                        onActivate={() => {}}
+                      />
+                    </SoundContext.Provider>
+                  </PageContext.Provider>
                 ) : tab === 'git' ? (
                   <PageContext.Provider value={gitPage}>
                     <ItemList

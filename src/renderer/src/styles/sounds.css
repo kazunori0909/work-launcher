@@ -1,0 +1,391 @@
+/*
+ * サウンドギャラリー（sounds 項目）。サブフォルダは字下げせず、パスの見出しで区切る。
+ * ファイルの行は「名前・時間・▶・バー」の順。名前と時間の列の幅を揃え、▶ とバーの位置をどの行でも同じにする
+ */
+
+/* 既定は1行を占め、枠は中身（名前・時間・▶・バー）に合う幅まで。width を書くとその幅にする */
+.item-sounds-slot {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.item-sounds-slot[style] {
+  flex-basis: auto;
+  max-width: 100%;
+}
+
+.item-sounds {
+  max-width: 620px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.item-sounds-slot[style] .item-sounds {
+  max-width: none;
+}
+
+/* width を書いて広くしたときは、バーも少し長くしてよい */
+.item-sounds-slot[style] .sounds-seek {
+  max-width: 320px;
+}
+
+.item-sounds button {
+  font: inherit;
+}
+
+.sounds-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--text) 3%, var(--surface));
+  /* 枠は速度の一覧をはみ出させるため overflow で切らない。帯の角は枠に合わせて丸める */
+  border-radius: 7px 7px 0 0;
+}
+
+.sounds-title {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sounds-title svg {
+  color: var(--muted);
+}
+
+.sounds-title:hover span {
+  text-decoration: underline;
+}
+
+.sounds-total {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sounds-controls {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.sounds-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sounds-icon-button:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+.sounds-icon-button.on {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+/* 再生速度。いまの速度を文字で出し、押すと一覧（MenuSwitch と同じ見た目）を出す */
+.sounds-rate {
+  position: relative;
+}
+
+/* 窓の下端に近いときは上に開く（SoundsView の RateMenu が up を付ける） */
+.sounds-rate .menu-switch-list.up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.sounds-rate-button {
+  min-width: 40px;
+  height: 28px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* .item-sounds button の font: inherit より強くする */
+.item-sounds .sounds-rate-button {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.sounds-rate-button:hover,
+.sounds-rate-button[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+}
+
+.sounds-rate-button.on {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+/* 音量。埋まった分をアクセントの色にする（--fill） */
+.sounds-volume {
+  width: 84px;
+  height: 4px;
+  margin: 0 8px 0 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--fill),
+    color-mix(in srgb, var(--text) 15%, transparent) var(--fill)
+  );
+  cursor: pointer;
+  appearance: none;
+}
+
+.sounds-volume::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 20%, transparent);
+  appearance: none;
+}
+
+.sounds-list {
+  padding-bottom: 4px;
+}
+
+.sounds-section + .sounds-section {
+  margin-top: 4px;
+}
+
+/* フォルダの見出し（bgm / battle）。押すと開け閉めする */
+.sounds-heading {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sounds-section:first-child .sounds-heading {
+  border-top: none;
+}
+
+.sounds-heading:hover {
+  color: var(--text);
+}
+
+.sounds-path {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sounds-sep {
+  margin: 0 6px;
+  opacity: 0.5;
+}
+
+.sounds-count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 16px;
+}
+
+.sounds-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.sounds-row:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.sounds-row.active {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* 名前の列。見出しの ▸ の幅だけ下げ、見出しの文字と揃える。
+   下限は width: 50% などの狭い枠でも、時間・▶・バーが行に収まる幅にする */
+.sounds-lead {
+  display: flex;
+  flex: 0 0 clamp(100px, 32%, 360px);
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  padding-left: 20px;
+}
+
+.sounds-name {
+  overflow: hidden;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sounds-other,
+.sounds-file .sounds-name {
+  cursor: pointer;
+}
+
+.sounds-other {
+  color: var(--muted);
+}
+
+/* 音声でないファイルは、アイコン（14px + 隙間 6px）を左の余白に収め、名前の位置を揃える */
+.sounds-other .sounds-lead {
+  padding-left: 0;
+}
+
+.sounds-play {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sounds-play svg {
+  fill: currentColor;
+}
+
+.sounds-row:hover .sounds-play {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.sounds-row.active .sounds-play {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* 聞く位置のバー。押せる高さは行いっぱい、見える線は細くする */
+.sounds-seek {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 60px;
+  /* 広いウィンドウで長くしすぎない（位置を合わせやすく、▶ からも近い長さ） */
+  max-width: 240px;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.sounds-seek:focus-visible {
+  outline: none;
+}
+
+.sounds-seek-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  transition: height 0.1s;
+}
+
+.sounds-seek:hover .sounds-seek-track,
+.sounds-seek:focus-visible .sounds-seek-track {
+  height: 5px;
+}
+
+.sounds-seek-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--progress);
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+/* 鳴らしている行だけ、いまの位置に丸を出す */
+.sounds-file.active .sounds-seek-fill::after {
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.sounds-failed {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  align-items: center;
+  color: var(--error);
+  font-size: 12px;
+}
+
+.sounds-time {
+  flex: none;
+  width: 8.6em;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sounds-row.active .sounds-time {
+  color: var(--text);
+}
+
+.sounds-empty {
+  padding: 12px;
+  color: var(--muted);
+}

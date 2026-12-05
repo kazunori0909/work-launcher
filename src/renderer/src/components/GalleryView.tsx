@@ -2,7 +2,6 @@ import { useContext, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { galleryKey, viewableFiles } from '../../../core/gallery'
 import { t } from '../../../core/i18n'
-import { galleryFileUrl } from '../../../core/markdown'
 import type { GalleryFile, GalleryListing, Item } from '../../../core/types'
 import { EmbedContext } from './embedContext'
 import { Icon } from './Icon'
@@ -20,7 +19,8 @@ export function GalleryView({
   path: number[]
 }): React.JSX.Element {
   const { pageId, onError } = useContext(PageContext)
-  const listing = useContext(EmbedContext).galleries[galleryKey(pageId ?? '', path)]
+  const { galleries, fileUrl } = useContext(EmbedContext)
+  const listing = galleries[galleryKey(pageId ?? '', path)]
   if (pageId === undefined || !listing) {
     return <div className="item-gallery-note">{t().ui.galleryPreview(item.path)}</div>
   }
@@ -29,21 +29,22 @@ export function GalleryView({
     const result = await window.launcher.galleryOpen(pageId, path, file)
     if (result.error) onError(`■ ${file || item.path}: ${result.error}`)
   }
-  return <Gallery item={item} listing={listing} onOpen={open} />
+  return <Gallery item={item} listing={listing} src={(f) => fileUrl(listing, f)} onOpen={open} />
 }
 
 function Gallery({
   item,
   listing,
+  src,
   onOpen
 }: {
   item: GalleryItem
   listing: GalleryListing
+  src(file: GalleryFile): string
   onOpen(file: string): void
 }): React.JSX.Element {
   const [zoomed, setZoomed] = useState<number>()
   const viewable = viewableFiles(listing)
-  const src = (f: GalleryFile): string => galleryFileUrl(listing.id, f.path, f.mtime)
   const style = {
     '--gallery-size': `${item.size}px`,
     '--gallery-aspect': item.aspect
@@ -79,7 +80,7 @@ function Gallery({
                     caption={item.caption}
                     justified={item.layout === 'justified'}
                     onClick={() =>
-                      f.media === 'other'
+                      !isViewable(f)
                         ? onOpen(f.path)
                         : setZoomed(viewable.findIndex((v) => v.path === f.path))
                     }
@@ -102,7 +103,10 @@ function Gallery({
 }
 
 /** justified で縦横比が分からないものの比率（動画は読み込むまで、そのほかのファイルはずっと） */
-const FALLBACK_RATIO = { image: 4 / 3, video: 16 / 9, other: 1 }
+const FALLBACK_RATIO = { image: 4 / 3, video: 16 / 9, audio: 1, other: 1 }
+
+/** 拡大表示できるか（画像と動画）。音声などは OS の既定のアプリで開く */
+const isViewable = (f: GalleryFile): boolean => f.media === 'image' || f.media === 'video'
 
 /**
  * justified のタイルの幅。行の高さ（--gallery-size）に縦横比を掛けた幅を基準にし、
@@ -137,17 +141,17 @@ function Tile({
   const measure = (w: number, h: number): void => {
     if (justified && !known && w > 0 && h > 0) setMeasured(w / h)
   }
-  const tooltip = file.media === 'other' ? t().ui.galleryOpenFile(file.path) : file.path
+  const tooltip = isViewable(file) ? file.path : t().ui.galleryOpenFile(file.path)
   return (
     <button
       type="button"
-      className={`gallery-tile ${file.media}`}
+      className={`gallery-tile ${isViewable(file) ? file.media : 'other'}`}
       style={justified ? justifiedStyle(failed ? 1 : ratio) : undefined}
       data-tooltip={caption ? undefined : tooltip}
       onClick={onClick}
     >
       <span className="gallery-thumb">
-        {file.media === 'other' || failed ? (
+        {!isViewable(file) || failed ? (
           <Icon name={failed ? 'image-off' : 'file'} size={32} />
         ) : file.media === 'video' ? (
           <>

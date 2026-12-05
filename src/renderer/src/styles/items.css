@@ -171,8 +171,9 @@
   line-height: 0;
 }
 
-.item-image[style*='--image-percent'] {
-  width: calc(var(--image-percent) * 1% - 8px * (1 - var(--image-percent) / 100));
+/* width の %（lib/itemWidth.ts）。項目の間の隙間（8px）を割合で引き、50% を2つ並べると1行に収まる */
+[style*='--item-percent'] {
+  width: calc(var(--item-percent) * 1% - 8px * (1 - var(--item-percent) / 100));
 }
 
 .item-image img {

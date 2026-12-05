@@ -27,6 +27,9 @@ export function helpIconNames(): string[] {
     'src/renderer/src/components/PageView.tsx',
     'src/renderer/src/components/GitTable.tsx',
     'src/renderer/src/components/GitLogDialog.tsx',
+    'src/renderer/src/components/GalleryView.tsx',
+    'src/renderer/src/components/Lightbox.tsx',
+    'src/renderer/src/components/SoundsView.tsx',
     'site/src/components/TryLauncher.tsx'
   ]) {
     for (const m of read(file).matchAll(/<Icon name=(?:"([a-z0-9-]+)"|\{([^}]*)\})/g)) {

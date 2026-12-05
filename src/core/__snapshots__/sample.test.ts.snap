@@ -879,6 +879,47 @@ echo %DATE%
       },
       {
         "cwd": undefined,
+        "icon": "list-music",
+        "id": "sounds",
+        "items": [
+          {
+            "id": undefined,
+            "kind": "heading",
+            "text": "サブフォルダはパスの見出しで区切る。expanded で見出しを最初から開いておく（既定は閉じる）",
+          },
+          {
+            "expanded": true,
+            "id": undefined,
+            "kind": "sounds",
+            "path": "sounds",
+            "sort": "name",
+          },
+          {
+            "id": undefined,
+            "kind": "heading",
+            "text": "width で幅を決める（50% を2つで横に並ぶ）",
+          },
+          {
+            "expanded": false,
+            "id": undefined,
+            "kind": "sounds",
+            "path": "sounds/bgm",
+            "sort": "name",
+            "width": "50%",
+          },
+          {
+            "expanded": false,
+            "id": undefined,
+            "kind": "sounds",
+            "path": "sounds/se",
+            "sort": "name",
+            "width": "50%",
+          },
+        ],
+        "title": "サウンド",
+      },
+      {
+        "cwd": undefined,
         "icon": undefined,
         "id": "help",
         "items": [

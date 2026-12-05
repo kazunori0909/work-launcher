@@ -20,6 +20,7 @@ describe('mediaOf', () => {
     expect(mediaOf('a.PNG')).toBe('image')
     expect(mediaOf('a.webp')).toBe('image')
     expect(mediaOf('a.mp4')).toBe('video')
+    expect(mediaOf('a.OGG')).toBe('audio')
     expect(mediaOf('a.pdf')).toBe('other')
     expect(mediaOf('README')).toBe('other')
   })
@@ -132,5 +133,34 @@ describe('viewableFiles・galleryKey', () => {
     })
     expect(files.map((f) => f.path)).toEqual(['a.png', 's/c.mp4'])
     expect(galleryKey('top', [2, 0])).toBe('top/2.0')
+  })
+})
+
+describe('sounds', () => {
+  it('audio なら既定で音声だけを出す', async () => {
+    const r = await listGallery(
+      { ...OPTIONS, audio: true },
+      fakeDir({ '': ['a.wav', 'b.png', 'c.mp3'] })
+    )
+    expect('sections' in r && r.sections[0].files.map((f) => f.name)).toEqual(['a.wav', 'c.mp3'])
+  })
+
+  it('直下のファイルを先頭に、サブフォルダを名前の順に深さ優先で区切る。ファイルの無いフォルダは出さない', async () => {
+    const r = await listGallery(
+      { ...OPTIONS, audio: true, subfolders: true },
+      fakeDir({
+        '': ['se/', 'bgm/', 'jingle.wav'],
+        bgm: ['title.ogg', 'battle/'],
+        'bgm/battle': ['boss.wav'],
+        se: ['ui/'],
+        'se/ui': ['click.wav']
+      })
+    )
+    expect('sections' in r && r.sections.map((s) => s.dir)).toEqual([
+      '',
+      'bgm',
+      'bgm/battle',
+      'se/ui'
+    ])
   })
 })

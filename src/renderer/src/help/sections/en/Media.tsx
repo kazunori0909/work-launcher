@@ -68,6 +68,40 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
           (Chromium) can play are played; for mp4, that means formats such as H.264.
         </p>
       </Fold>
+
+      <h3>Sound gallery (sounds)</h3>
+      <p>
+        Give a folder and its audio files are listed. Subfolders are not indented; each gets a
+        heading with its path (bgm / battle). Headings start closed; click one to open it. Click ▶
+        or the file name to play, and click again to stop. The bar on the right is the position:
+        clicking or dragging it only moves the position (on a row that is not playing, the next ▶
+        starts from there). Playing another sound stops the previous one.
+      </p>
+      <Code lang="yaml">{`- sounds: assets/audio        # relative to the working folder; absolute paths such as C:\\… also work
+  expanded: true              # open all headings at first (default false: closed)
+  sort: date                  # newest first (default name: by name)
+  files: ['*.wav', '*.ogg']   # only to narrow down (default: all audio formats below)
+  width: 50%                  # frame width (default: up to 620px). Two at 50% sit side by side`}</Code>
+      <Table
+        head={['Type', 'Extensions', 'On click']}
+        rows={[
+          ['Audio', 'wav, mp3, ogg, m4a, flac, opus, aac', 'Play / stop'],
+          ['Other', 'Those chosen with files', 'Opened in the default app']
+        ]}
+      />
+      <p>
+        The volume (click the speaker to mute), loop and speed (0.5–2×, pitch unchanged) in the top
+        bar are shared by all sounds items. With two sounds items, both use the same values, and a
+        change in either applies to both. They are not remembered: reopening the window resets them.
+      </p>
+      <Fold title="Details">
+        <p>
+          Files directly in the folder come first, then subfolders by name. Folders without audio
+          get no heading. The length of each sound is read when its row scrolls into view. Moving to
+          another page stops the sound. The rules for <code>files</code>, names starting with{' '}
+          <code>.</code> and the 2000-file limit are the same as for gallery.
+        </p>
+      </Fold>
     </>
   )
 }

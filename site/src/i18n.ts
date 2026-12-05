@@ -96,9 +96,11 @@ const ja = {
   },
   try: {
     title: 'ブラウザで触ってみる',
-    lead: 'ランチャーの画面のボタンを押すと、アプリで押したときに何が起こるかを吹き出しで説明します。ここでは実際には実行しません。',
+    lead: 'ランチャーの画面のボタンを押すと、アプリで押したときに何が起こるかを吹き出しで説明します。この PC のファイルやコマンドには触れません。',
     project: 'デモ案件',
     mainTab: 'メイン',
+    galleryTab: 'ギャラリー',
+    soundsTab: 'サウンド',
     os: 'OS',
     chat: '何が起こるか',
     restart: 'はじめから',
@@ -154,6 +156,16 @@ const ja = {
     platform:
       'OS によって、動くボタンが変わります。bat は Windows だけで、ほかの OS では押せません。sh は Windows では Git Bash で動きます。',
     link: '既定のブラウザで、このリンクを開きます。',
+    gallery: {
+      tab: 'フォルダの画像と動画を並べます（gallery）。フォルダを見て並べるので、ファイルを足すと並べ直します。ここに出ているのはサンプル案件の絵で、設定は次のとおりです。',
+      press:
+        'タイルを押すと、画面の中に大きく出します（ここでも実際に動きます）。← → で前後の絵に送れます。'
+    },
+    sounds: {
+      tab: 'フォルダの音声を一覧にします（sounds）。サブフォルダはパスの見出しで区切ります。ここに出ているのはサンプル案件の音で、設定は次のとおりです。',
+      press:
+        '▶ を押すと音を鳴らします（ここでも実際に鳴ります）。バーで聞く位置を変えられます。音量・ループ・再生速度は、sounds で共通の設定です。'
+    },
     git: {
       tab: 'git のリポジトリを表に並べます。行ごとにいまのブランチと状態を出し、クローン・pull・ブランチの切り替えをボタンで行います。ここに出ているのは仮のリポジトリで、設定は次のとおりです。',
       press: 'ボタンを押すと、アプリが動かすコマンドを添えて、何が起こるかを説明します。',
@@ -284,9 +296,11 @@ const en: SiteMessages = {
   },
   try: {
     title: 'Try it in your browser',
-    lead: 'Click the buttons on the launcher screen, and a chat explains what the app would do. Nothing actually runs here.',
+    lead: 'Click the buttons on the launcher screen, and a chat explains what the app would do. Nothing on your PC is touched.',
     project: 'Demo project',
     mainTab: 'Main',
+    galleryTab: 'Gallery',
+    soundsTab: 'Sounds',
     os: 'OS',
     chat: 'What happens',
     restart: 'Start over',
@@ -343,6 +357,16 @@ const en: SiteMessages = {
     platform:
       'Which buttons work depends on the OS. bat runs only on Windows and can’t be clicked elsewhere. On Windows, sh runs with Git Bash.',
     link: 'Opens this link in the default browser.',
+    gallery: {
+      tab: 'Lists the images and videos in a folder (gallery). The app watches the folder, so adding a file updates the list. These are the sample project’s pictures, set up as follows.',
+      press:
+        'Click a tile to show it large inside the window (this really works here). Use ← → to move between pictures.'
+    },
+    sounds: {
+      tab: 'Lists the audio files in a folder (sounds). Subfolders are separated by path headings. These are the sample project’s sounds, set up as follows.',
+      press:
+        'Click ▶ to play a sound (it really plays here). Use the bar to change the position. Volume, loop and speed are shared by all sounds items.'
+    },
     git: {
       tab: 'Lists git repositories in a table. Each row shows the current branch and status, with buttons to clone, pull and switch branches. The repositories here are made up, configured as follows.',
       press: 'Press a button to see what happens, along with the commands the app runs.',

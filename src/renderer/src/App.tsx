@@ -8,7 +8,7 @@ import { HELP_ID, INFO_ID, pageLayout } from '../../core/pages'
 import type { Diagnostic, Project } from '../../core/types'
 import { Console } from './components/Console'
 import { Diagnostics } from './components/Diagnostics'
-import { EmbedContext } from './components/embedContext'
+import { defaultFileUrl, EmbedContext } from './components/embedContext'
 import type { EmbedContextValue } from './components/embedContext'
 import { Icon } from './components/Icon'
 import { InfoPage } from './components/InfoPage'
@@ -18,6 +18,8 @@ import { PageView } from './components/PageView'
 import { PageContext } from './components/pageContext'
 import { DisabledContext } from './components/disabledContext'
 import { SelectContext } from './components/selectContext'
+import { SoundContext } from './components/soundContext'
+import type { SoundContextValue } from './components/soundContext'
 import { StartScreen } from './components/StartScreen'
 import { Tooltip } from './components/Tooltip'
 import { HelpPage } from './help/HelpPage'
@@ -25,6 +27,7 @@ import { useConsole } from './hooks/useConsole'
 import { useClosing, useProjectView, useWindowTitle } from './hooks/useProjectView'
 import { useSelections } from './hooks/useSelections'
 import { useTheme } from './hooks/useTheme'
+import { useSound } from './hooks/useSound'
 import { useUpdate } from './hooks/useUpdate'
 import { findIcon } from './lib/icons'
 import { t } from '../../core/i18n'
@@ -55,6 +58,11 @@ function App(): React.JSX.Element {
   const selections = useSelections(view, reportError)
   const disabled = view?.state?.disabled ?? NO_DISABLED
   const [theme, setTheme] = useTheme(view)
+  const [sound, setSound] = useSound()
+  const soundContext = useMemo<SoundContextValue>(
+    () => ({ sound, onChange: setSound }),
+    [sound, setSound]
+  )
   const update = useUpdate()
 
   const onLink = useCallback(
@@ -79,7 +87,13 @@ function App(): React.JSX.Element {
   const galleries = view?.galleries
   const openSchemes = view?.project?.openSchemes ?? DEFAULT_OPEN_SCHEMES
   const embed = useMemo<EmbedContextValue>(
-    () => ({ mdfiles: mdfiles ?? {}, galleries: galleries ?? {}, onLink, openSchemes }),
+    () => ({
+      mdfiles: mdfiles ?? {},
+      galleries: galleries ?? {},
+      fileUrl: defaultFileUrl,
+      onLink,
+      openSchemes
+    }),
     [mdfiles, galleries, onLink, openSchemes]
   )
 
@@ -161,58 +175,60 @@ function App(): React.JSX.Element {
       </nav>
       <Diagnostics diagnostics={[...diagnostics, ...unknownIcons(project)]} />
       <EmbedContext.Provider value={embed}>
-        <SelectContext.Provider value={selections}>
-          <main className="page">
-            {helpOpen ? (
-              <HelpPage
-                launcherDir={view.launcherDir}
-                workDir={view.workDir}
-                platform={platform}
-                selected={helpSection}
-                onSelect={setHelpSection}
-                projectTitle={title}
-                projectHelp={
-                  current && (
+        <SoundContext.Provider value={soundContext}>
+          <SelectContext.Provider value={selections}>
+            <main className="page">
+              {helpOpen ? (
+                <HelpPage
+                  launcherDir={view.launcherDir}
+                  workDir={view.workDir}
+                  platform={platform}
+                  selected={helpSection}
+                  onSelect={setHelpSection}
+                  projectTitle={title}
+                  projectHelp={
+                    current && (
+                      <DisabledContext.Provider value={disabled}>
+                        <PageView
+                          page={current}
+                          platform={platform}
+                          running={running}
+                          onActivate={activate}
+                        />
+                      </DisabledContext.Provider>
+                    )
+                  }
+                  onError={(message) => reportError(`■ ${message}`)}
+                />
+              ) : (
+                <>
+                  {infoOpen && <InfoPage key={view.lang} update={update} />}
+                  {current ? (
                     <DisabledContext.Provider value={disabled}>
-                      <PageView
-                        page={current}
-                        platform={platform}
-                        running={running}
-                        onActivate={activate}
-                      />
+                      <PageContext.Provider
+                        value={{
+                          pageId: current.id,
+                          gitFetch: view.project?.scm?.git.fetch ?? DEFAULT_FETCH_INTERVAL,
+                          gitTools: scmTools(view.project, platform),
+                          onError: reportGitError
+                        }}
+                      >
+                        <PageView
+                          page={current}
+                          platform={platform}
+                          running={running}
+                          onActivate={activate}
+                        />
+                      </PageContext.Provider>
                     </DisabledContext.Provider>
-                  )
-                }
-                onError={(message) => reportError(`■ ${message}`)}
-              />
-            ) : (
-              <>
-                {infoOpen && <InfoPage key={view.lang} update={update} />}
-                {current ? (
-                  <DisabledContext.Provider value={disabled}>
-                    <PageContext.Provider
-                      value={{
-                        pageId: current.id,
-                        gitFetch: view.project?.scm?.git.fetch ?? DEFAULT_FETCH_INTERVAL,
-                        gitTools: scmTools(view.project, platform),
-                        onError: reportGitError
-                      }}
-                    >
-                      <PageView
-                        page={current}
-                        platform={platform}
-                        running={running}
-                        onActivate={activate}
-                      />
-                    </PageContext.Provider>
-                  </DisabledContext.Provider>
-                ) : (
-                  !infoOpen && <p className="status">{t().ui.noPages}</p>
-                )}
-              </>
-            )}
-          </main>
-        </SelectContext.Provider>
+                  ) : (
+                    !infoOpen && <p className="status">{t().ui.noPages}</p>
+                  )}
+                </>
+              )}
+            </main>
+          </SelectContext.Provider>
+        </SoundContext.Provider>
       </EmbedContext.Provider>
       <Tooltip />
       {closing && (

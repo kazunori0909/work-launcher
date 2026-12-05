@@ -104,6 +104,9 @@ pages:
   # ギャラリー（フォルダの画像・動画を並べる）
   - include: launcher/pages/sample-gallery.yaml
 
+  # サウンドギャラリー（フォルダの音声をツリーで並べる）
+  - include: launcher/pages/sample-sounds.yaml
+
   # ヘルプ
   - id: help
     items:

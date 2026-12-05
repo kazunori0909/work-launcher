@@ -1,9 +1,10 @@
-// ギャラリー（gallery 項目）のフォルダの一覧。フォルダを読む処理はメインから渡す。
+// ギャラリー（gallery・sounds 項目）のフォルダの一覧。フォルダを読む処理はメインから渡す。
 // 画面とメインの両方から使うため、node: モジュールに依存させない
 import type { GalleryFile, GalleryListing, GallerySection, GallerySort } from './types'
 
 const IMAGE_EXTS = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'avif', 'bmp', 'ico'])
 const VIDEO_EXTS = new Set(['mp4', 'webm', 'm4v', 'ogv'])
+const AUDIO_EXTS = new Set(['wav', 'mp3', 'ogg', 'm4a', 'flac', 'opus', 'aac'])
 
 /** 1つのギャラリーに並べるファイルの上限。超えた分は出さず、truncated にする */
 export const GALLERY_LIMIT = 2000
@@ -12,6 +13,7 @@ export function mediaOf(name: string): GalleryFile['media'] {
   const ext = name.slice(name.lastIndexOf('.') + 1).toLowerCase()
   if (IMAGE_EXTS.has(ext)) return 'image'
   if (VIDEO_EXTS.has(ext)) return 'video'
+  if (AUDIO_EXTS.has(ext)) return 'audio'
   return 'other'
 }
 
@@ -35,11 +37,13 @@ export interface DirEntry {
 export type ListDir = (rel: string) => Promise<DirEntry[] | undefined>
 
 export interface GalleryOptions {
-  /** 出すファイル名のワイルドカード。省略時は画像と動画 */
+  /** 出すファイル名のワイルドカード。省略時は画像と動画（audio なら音声） */
   files?: string[]
   sort: GallerySort
   /** サブフォルダも見て、フォルダごとに区切る */
   subfolders: boolean
+  /** 省略時に出すのを音声にする（sounds 項目） */
+  audio?: boolean
 }
 
 const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
@@ -59,7 +63,11 @@ export async function listGallery(
   let count = 0
   let truncated = false
   const wanted = (name: string): boolean =>
-    options.files ? options.files.some((p) => matchGlob(p, name)) : mediaOf(name) !== 'other'
+    options.files
+      ? options.files.some((p) => matchGlob(p, name))
+      : options.audio
+        ? mediaOf(name) === 'audio'
+        : mediaOf(name) === 'image' || mediaOf(name) === 'video'
 
   const visit = async (rel: string): Promise<boolean> => {
     dirs.push(rel)
@@ -103,5 +111,7 @@ export function galleryKey(pageId: string, itemPath: number[]): string {
 
 /** 拡大表示で前後に送れるファイル（画像と動画） */
 export function viewableFiles(listing: GalleryListing): GalleryFile[] {
-  return listing.sections.flatMap((s) => s.files.filter((f) => f.media !== 'other'))
+  return listing.sections.flatMap((s) =>
+    s.files.filter((f) => f.media === 'image' || f.media === 'video')
+  )
 }
