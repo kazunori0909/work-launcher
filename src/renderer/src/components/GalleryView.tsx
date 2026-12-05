@@ -79,7 +79,7 @@ function Gallery({
                     caption={item.caption}
                     justified={item.layout === 'justified'}
                     onClick={() =>
-                      f.media === 'other'
+                      !isViewable(f)
                         ? onOpen(f.path)
                         : setZoomed(viewable.findIndex((v) => v.path === f.path))
                     }
@@ -102,7 +102,10 @@ function Gallery({
 }
 
 /** justified で縦横比が分からないものの比率（動画は読み込むまで、そのほかのファイルはずっと） */
-const FALLBACK_RATIO = { image: 4 / 3, video: 16 / 9, other: 1 }
+const FALLBACK_RATIO = { image: 4 / 3, video: 16 / 9, audio: 1, other: 1 }
+
+/** 拡大表示できるか（画像と動画）。音声などは OS の既定のアプリで開く */
+const isViewable = (f: GalleryFile): boolean => f.media === 'image' || f.media === 'video'
 
 /**
  * justified のタイルの幅。行の高さ（--gallery-size）に縦横比を掛けた幅を基準にし、
@@ -137,17 +140,17 @@ function Tile({
   const measure = (w: number, h: number): void => {
     if (justified && !known && w > 0 && h > 0) setMeasured(w / h)
   }
-  const tooltip = file.media === 'other' ? t().ui.galleryOpenFile(file.path) : file.path
+  const tooltip = isViewable(file) ? file.path : t().ui.galleryOpenFile(file.path)
   return (
     <button
       type="button"
-      className={`gallery-tile ${file.media}`}
+      className={`gallery-tile ${isViewable(file) ? file.media : 'other'}`}
       style={justified ? justifiedStyle(failed ? 1 : ratio) : undefined}
       data-tooltip={caption ? undefined : tooltip}
       onClick={onClick}
     >
       <span className="gallery-thumb">
-        {file.media === 'other' || failed ? (
+        {!isViewable(file) || failed ? (
           <Icon name={failed ? 'image-off' : 'file'} size={32} />
         ) : file.media === 'video' ? (
           <>

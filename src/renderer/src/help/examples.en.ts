@@ -648,5 +648,11 @@ export const MEDIA_CHEATS_EN: Cheat[] = [
         subfolders: false
       }
     ]
+  },
+  {
+    name: 'sounds',
+    note: 'List and play the audio files in a folder',
+    yaml: `- sounds: assets/audio`,
+    items: [{ kind: 'sounds', path: 'assets/audio', sort: 'name', expanded: false }]
   }
 ]

@@ -384,6 +384,26 @@ describe('項目の誤りは、その項目だけエラーにする', () => {
     expect(errorMessage(items[5])).toContain('files')
   })
 
+  it('sounds を読む。書かないキーは既定値', async () => {
+    const { items } = await loadItems(`
+- sounds: audio
+- sounds: audio
+  sort: date
+  files: ['*.wav', '*.ogg']
+  expanded: true
+- { sounds: audio, expanded: はい }
+`)
+    expect(items[0]).toEqual({ kind: 'sounds', path: 'audio', sort: 'name', expanded: false })
+    expect(items[1]).toEqual({
+      kind: 'sounds',
+      path: 'audio',
+      sort: 'date',
+      files: ['*.wav', '*.ogg'],
+      expanded: true
+    })
+    expect(errorMessage(items[2])).toContain('expanded')
+  })
+
   it('アラートの項目を読む', async () => {
     const { items } = await loadItems(`
 - note: メモの本文

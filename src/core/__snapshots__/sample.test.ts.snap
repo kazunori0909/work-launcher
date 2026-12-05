@@ -879,6 +879,42 @@ echo %DATE%
       },
       {
         "cwd": undefined,
+        "icon": "list-music",
+        "id": "sounds",
+        "items": [
+          {
+            "id": undefined,
+            "kind": "heading",
+            "text": "サブフォルダはパスの見出しで区切る。見出しは閉じておき、押すと開く（既定）",
+          },
+          {
+            "expanded": false,
+            "id": undefined,
+            "kind": "sounds",
+            "path": "sounds",
+            "sort": "name",
+          },
+          {
+            "id": undefined,
+            "kind": "heading",
+            "text": "見出しを全部開き、新しい順に並べる。README も出す（押すとアプリで開く）",
+          },
+          {
+            "expanded": true,
+            "files": [
+              "*.wav",
+              "*.md",
+            ],
+            "id": undefined,
+            "kind": "sounds",
+            "path": "sounds",
+            "sort": "date",
+          },
+        ],
+        "title": "サウンド",
+      },
+      {
+        "cwd": undefined,
         "icon": undefined,
         "id": "help",
         "items": [

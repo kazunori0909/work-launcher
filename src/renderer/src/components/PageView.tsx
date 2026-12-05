@@ -20,6 +20,7 @@ import { Alert } from './Alert'
 import { Icon } from './Icon'
 import { GalleryView } from './GalleryView'
 import { ImageView } from './ImageView'
+import { SoundsView } from './SoundsView'
 import { SelectContext } from './selectContext'
 import { askConfirm } from '../lib/confirm'
 import { t } from '../../../core/i18n'
@@ -110,6 +111,8 @@ function ItemViewInner(props: ItemProps): React.JSX.Element {
       return <ImageView item={item} />
     case 'gallery':
       return <GalleryView item={item} path={path} />
+    case 'sounds':
+      return <SoundsView item={item} path={path} />
     case 'alert':
       return (
         <div className="item-alert">

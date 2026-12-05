@@ -104,6 +104,17 @@ function galleryAspect(raw: unknown, problem: (message: string) => void): string
   return '1 / 1'
 }
 
+/** gallery・sounds の files。1つなら文字列でも書ける。誤りなら undefined（全部を出す） */
+function galleryFiles(raw: unknown, problem: (message: string) => void): string[] | undefined {
+  const files = typeof raw === 'string' ? [raw] : raw
+  if (files === undefined) return undefined
+  if (Array.isArray(files) && files.length > 0 && files.every((p) => typeof p === 'string' && p)) {
+    return files as string[]
+  }
+  problem(t().load.galleryFiles)
+  return undefined
+}
+
 /** ギャラリーのタイルの幅の既定（px） */
 const GALLERY_SIZE = 160
 
@@ -219,11 +230,7 @@ const KINDS = {
       if (typeof caption !== 'boolean') f.problem(t().load.notBoolean('caption'))
       const subfolders = f.raw.subfolders ?? false
       if (typeof subfolders !== 'boolean') f.problem(t().load.notBoolean('subfolders'))
-      const files = typeof f.raw.files === 'string' ? [f.raw.files] : f.raw.files
-      const filesOk =
-        files === undefined ||
-        (Array.isArray(files) && files.length > 0 && files.every((p) => typeof p === 'string' && p))
-      if (!filesOk) f.problem(t().load.galleryFiles)
+      const files = galleryFiles(f.raw.files, f.problem)
       return {
         kind: 'gallery',
         id: f.common.id,
@@ -233,8 +240,24 @@ const KINDS = {
         aspect: galleryAspect(f.raw.aspect, f.problem),
         caption: caption !== false,
         sort: oneOf(f.raw.sort, 'sort', GALLERY_SORTS, f.problem),
-        ...(filesOk && files !== undefined ? { files: files as string[] } : {}),
+        ...(files ? { files } : {}),
         subfolders: subfolders === true
+      }
+    }
+  },
+  sounds: {
+    keys: ['id', 'sort', 'files', 'expanded'],
+    read: (f) => {
+      const files = galleryFiles(f.raw.files, f.problem)
+      const expanded = f.raw.expanded ?? false
+      if (typeof expanded !== 'boolean') f.problem(t().load.notBoolean('expanded'))
+      return {
+        kind: 'sounds',
+        id: f.common.id,
+        path: f.req('sounds'),
+        sort: oneOf(f.raw.sort, 'sort', GALLERY_SORTS, f.problem),
+        ...(files ? { files } : {}),
+        expanded: expanded === true
       }
     }
   },

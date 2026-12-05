@@ -1,0 +1,13 @@
+# サウンドギャラリー（書き方は docs/config.md 3.4）
+# sounds のフォルダは作業フォルダ（${workDir}）から数える。音量とループは sounds の項目で共通
+id: sounds
+title: { ja: サウンド, en: Sounds }
+icon: list-music
+items:
+  - heading: サブフォルダはパスの見出しで区切る。見出しは閉じておき、押すと開く（既定）
+  - sounds: sounds
+  - heading: 見出しを全部開き、新しい順に並べる。README も出す（押すとアプリで開く）
+  - sounds: sounds
+    expanded: true
+    sort: date
+    files: ['*.wav', '*.md']

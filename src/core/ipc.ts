@@ -4,6 +4,7 @@ import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from './gi
 import type { SystemInfo } from './info'
 import type { ExecKind, ItemState, ProjectView, ThirdPartyLicense } from './types'
 import type { Lang } from './i18n'
+import type { SoundSettings } from './sound'
 import type { Theme } from './theme'
 import type { UpdateView } from './update'
 
@@ -126,6 +127,8 @@ export interface InvokeApi {
   galleryOpen(pageId: string, path: number[], file: string): Promise<ActionResult>
   /** 開いている案件のテーマを記憶する（画面にはその画面が当てる）。案件を開いていなければ何もしない */
   setTheme(theme: Theme): Promise<void>
+  /** 開いている案件の、sounds 項目で共用する音量とループを記憶する。案件を開いていなければ何もしない */
+  setSound(sound: SoundSettings): Promise<void>
   /** アプリのアップデートの状態（いまのバージョン・確かめた結果） */
   getUpdate(): Promise<UpdateView>
   /** 新しいバージョンを確かめる。結果は onUpdateChanged で届く */
@@ -158,6 +161,7 @@ export const INVOKE_CHANNELS = {
   closeNow: 'window:closeNow',
   setLang: 'lang:set',
   setTheme: 'theme:set',
+  setSound: 'sound:set',
   gitStatus: 'git:status',
   gitRun: 'git:run',
   gitBranches: 'git:branches',

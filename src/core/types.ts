@@ -3,6 +3,7 @@ import type { AlertKind } from './alert'
 import type { ConsoleRule } from './console'
 import type { GitRepo } from './git'
 import type { Lang } from './i18n'
+import type { SoundSettings } from './sound'
 import type { Theme } from './theme'
 
 export const EXEC_KINDS = ['bat', 'sh', 'powershell', 'python'] as const
@@ -100,6 +101,19 @@ export type Item =
       /** サブフォルダも見て、フォルダごとに見出しで区切る */
       subfolders: boolean
     }
+  /**
+   * フォルダの音声を並べる。サブフォルダはフォルダのパスの見出しで区切る。path は未展開（相対は workDir 起点）。
+   * 見出しは最初は閉じておき、expanded なら全部開いておく（ファイルが多くても見通せるように）
+   */
+  | {
+      kind: 'sounds'
+      id?: string
+      path: string
+      sort: GallerySort
+      /** 出すファイル名のワイルドカード。省略時は音声 */
+      files?: string[]
+      expanded: boolean
+    }
   /** アラート（note・tip などの項目）。text は書いたままの文 */
   | { kind: 'alert'; id?: string; level: AlertKind; text: string }
   /** git のリポジトリの表。クローンする先の親フォルダと fetch の間隔は、最上位の scm で決める */
@@ -132,7 +146,7 @@ export interface GalleryFile {
   /** ギャラリーのフォルダからの相対パス（`/` 区切り） */
   path: string
   name: string
-  media: 'image' | 'video' | 'other'
+  media: 'image' | 'video' | 'audio' | 'other'
   /** 更新日時（ミリ秒）。画面のキャッシュを捨てるのに使う */
   mtime: number
   /** 画像の幅と高さ（justified のときだけメインが読む。読めなければ無い） */
@@ -271,11 +285,13 @@ export interface ProjectView {
   lang?: Lang
   /** 案件で選んだテーマ（アプリのユーザーデータから読む。案件を開いていなければ system） */
   theme?: Theme
+  /** sounds 項目で共用する音量とループ（アプリのユーザーデータから読む） */
+  sound?: SoundSettings
   /** remember: true の select で記憶している値（ID → 値。アプリのユーザーデータから読む） */
   remembered?: Record<string, string>
   /** mdfile に書いたパス（未展開）ごとの中身 */
   mdfiles: Record<string, MarkdownFile>
-  /** gallery 項目の中身（鍵は core/gallery.ts の galleryKey） */
+  /** gallery・sounds 項目の中身（鍵は core/gallery.ts の galleryKey） */
   galleries: Record<string, GalleryListing>
   diagnostics: Diagnostic[]
   /** メインが持つ項目の状態（beforeOpen で JS が変えた分も入る） */

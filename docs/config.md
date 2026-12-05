@@ -115,6 +115,7 @@ info: # → 7章
 | `note` / `tip` / `important` など        | 色付きの注意書き（アラート）     |
 | `image`                                  | 画像を出す                       |
 | `gallery`                                | フォルダの画像・動画を並べる     |
+| `sounds`                                 | フォルダの音声を並べて再生する   |
 | `url`                                    | 既定のブラウザで開く             |
 | `break` / `heading`                      | 並びの改行 / 見出し              |
 | `group` / `buttons`                      | 枠で囲む / ボタンを1つの塊にする |
@@ -400,6 +401,27 @@ info: # → 7章
 - 動画は Chromium で再生できる形式だけ再生できる（mp4 は H.264 など）
 - 書けるキーは `gallery`・`layout`・`size`・`aspect`・`caption`・`sort`・`subfolders`・`files`・`id`
 
+サウンドギャラリー（sounds）:
+
+```yaml
+- sounds: assets/audio # 相対パスは ${workDir} 起点（gallery と同じ）。絶対パスも書ける
+  expanded: false # サブフォルダの見出しを最初に開いておくか（既定は閉じる。ファイルが多くても見通せるように）
+  sort: name # name（名前の順）| date（新しい順）
+  files: ['*.wav', '*.md'] # 絞り込む・音声でないファイルも出すときだけ書く（省略時は音声を全部出す）
+```
+
+- 音声（wav・mp3・ogg・m4a・flac・opus・aac）を一覧にする。サブフォルダはいつも見て、字下げせずにパス（`bgm / battle`）の見出しで区切る。
+  直下のファイルを見出しなしで先頭に、サブフォルダを名前の順（深さ優先）に並べる。見出しは最初は閉じておき、押すと開け閉めする（直下のファイルはいつも出す）。音声の無いフォルダには見出しを出さない
+- 押すと再生し、もう一度押すと止める。鳴らすのはウィンドウで1つで、別の音を押すと前の音は止まる。ページを移っても止まる
+- ファイルの行は「名前・▶・経過時間 / 長さ・聞く位置のバー」の順。バーはどの行にも出す
+- バーを押す・つまんで動かすと、位置だけが変わる（鳴らし始めはしない）。鳴らしていない行では、次の ▶ でその位置から鳴らす。
+  止めると（最後まで鳴ったとき・別の音を鳴らしたときも）頭に戻る。長さは行が画面に入ったときに読む
+- 音声でないファイルは `files` で選んだときだけ出し、押すと OS の既定のアプリで開く
+- 上の帯に音量（スピーカーを押すと消音）とループを出す。値はランチャーで1つで、sounds を2つ置いても共用する。
+  アプリのユーザーデータに案件ごとに記憶し、設定ファイルには書かない
+- フォルダの外に出られないこと・見張り・`.` で始まる名前・2000 ファイルまで・フォルダが無いときのエラーは gallery と同じ
+- 書けるキーは `sounds`・`expanded`・`sort`・`files`・`id`
+
 ### 3.5 URL
 
 ```yaml
@@ -665,9 +687,9 @@ repos の各行に書けるのは `url`（必須）・`dir`・`branch`・`label`
 - `cwd` は項目 → ページ → 最上位の順に引き継ぐ。項目の `cwd` は実行系だけなので、ほかの項目（open・url・function など）は
   ページ → 最上位、`style` は最上位の `cwd` になる
 - `cwd` の中では `${workDir}` は置き換えない（自分自身を指すため）
-- 相対パスの起点: `open`・`excel`・`powerpoint`・`word`・`gallery` は `${workDir}`、それ以外（`md`・`style`・`scripts`・`include`・`cwd`）は `${launcherDir}`
+- 相対パスの起点: `open`・`excel`・`powerpoint`・`word`・`gallery`・`sounds` は `${workDir}`、それ以外（`md`・`style`・`scripts`・`include`・`cwd`）は `${launcherDir}`
 
-- 置き換える場所: パス（`excel`・`powerpoint`・`word`・`open`・`gallery`・`md` のファイル）・実行系の本文・`cwd`・
+- 置き換える場所: パス（`excel`・`powerpoint`・`word`・`open`・`gallery`・`sounds`・`md` のファイル）・実行系の本文・`cwd`・
   `env` の値・`url`・`params` の値
 - `${select:ID}` はボタンを押したときの値で置き換える。`cwd`・`md` のファイル・`style` では置き換えずに残す。
   `confirm` の確認文では `${select:ID}` だけを置き換える

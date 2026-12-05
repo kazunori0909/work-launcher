@@ -670,5 +670,11 @@ export const MEDIA_CHEATS: Cheat[] = [
         subfolders: false
       }
     ]
+  },
+  {
+    name: 'sounds',
+    note: 'フォルダの音声をツリーで並べて聞く',
+    yaml: `- sounds: assets/audio`,
+    items: [{ kind: 'sounds', path: 'assets/audio', sort: 'name', expanded: false }]
   }
 ]
