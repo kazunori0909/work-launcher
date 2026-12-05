@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { icons } from 'lucide-react'
-import { iconKey, lookupIcon } from '../src/renderer/src/lib/iconNames'
+import { iconKey, lookupIcon } from '../src/renderer/src/shared/iconNames'
 
 // Web サイトに入れるアイコンを、ヘルプと体験ページのソースから拾う（全部入れると JS が大きいため）。
 // 拾い漏れが無いかは helpIcons.test.ts で、見本のデータと突き合わせて確かめる
@@ -16,21 +16,21 @@ export function helpIconNames(): string[] {
     'src/renderer/src/help/examples.en.ts',
     'site/src/try/demo.ts',
     'site/src/components/TryLauncher.tsx',
-    'src/renderer/src/components/GitTable.tsx'
+    'src/renderer/src/features/git/GitTable.tsx'
   ]) {
     // 見本の YAML は icon: hammer、TS は icon: 'hammer' と書く
     for (const m of read(file).matchAll(/icon: '?([a-z0-9-]+)'?/g)) names.add(m[1])
   }
   // 体験ページで描く画面の部品（<Icon name="…"> と name={… ? '…' : '…'}）
   for (const file of [
-    'src/renderer/src/components/InfoPage.tsx',
-    'src/renderer/src/components/UpdateBar.tsx',
-    'src/renderer/src/components/PageView.tsx',
-    'src/renderer/src/components/GitTable.tsx',
-    'src/renderer/src/components/GitLogDialog.tsx',
-    'src/renderer/src/components/GalleryView.tsx',
-    'src/renderer/src/components/Lightbox.tsx',
-    'src/renderer/src/components/SoundsView.tsx',
+    'src/renderer/src/features/info/InfoPage.tsx',
+    'src/renderer/src/features/update/UpdateBar.tsx',
+    'src/renderer/src/features/page/PageView.tsx',
+    'src/renderer/src/features/git/GitTable.tsx',
+    'src/renderer/src/features/git/GitLogDialog.tsx',
+    'src/renderer/src/features/media/GalleryView.tsx',
+    'src/renderer/src/features/media/Lightbox.tsx',
+    'src/renderer/src/features/media/SoundsView.tsx',
     'site/src/components/TryLauncher.tsx'
   ]) {
     for (const m of read(file).matchAll(/<Icon name=(?:"([a-z0-9-]+)"|\{([^}]*)\})/g)) {
@@ -39,7 +39,7 @@ export function helpIconNames(): string[] {
     }
   }
   // git の表の行のボタン（button(文言, 'アイコン', …)）と、scm.open の既定のアイコン
-  const git = read('src/renderer/src/components/GitTable.tsx')
+  const git = read('src/renderer/src/features/git/GitTable.tsx')
   for (const m of git.matchAll(/button\(\s*[^,]+,\s*'([a-z0-9-]+)'/g)) names.add(m[1])
   for (const m of git.matchAll(/icon \?\? '([a-z0-9-]+)'/g)) names.add(m[1])
   const items = read('src/core/page/items.ts')

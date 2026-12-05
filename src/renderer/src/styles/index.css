@@ -3,16 +3,16 @@
  * 案件の style が当たるため、クラス名と CSS 変数（base.css の :root）は変えない（→ docs/config.md 8章）
  */
 @import './base.css';
-@import './items.css';
-@import './git.css';
-@import './gallery.css';
-@import './sounds.css';
-@import './embed.css';
+@import '../features/page/items.css';
+@import '../features/git/git.css';
+@import '../features/media/gallery.css';
+@import '../features/media/sounds.css';
+@import '../features/embed/embed.css';
 @import './code.css';
-@import './sidenav.css';
-@import './diagnostics.css';
-@import './console.css';
-@import './help.css';
-@import './info.css';
-@import './start.css';
-@import './tooltip.css';
+@import '../app/sidenav.css';
+@import '../app/diagnostics.css';
+@import '../features/console/console.css';
+@import '../help/help.css';
+@import '../features/info/info.css';
+@import '../app/start.css';
+@import '../shared/ui/tooltip.css';

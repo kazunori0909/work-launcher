@@ -17,23 +17,23 @@ import type { Item } from '../../../src/core/page/types'
 import type { Project } from '../../../src/core/config/types'
 import { LATEST_RELEASE_PAGE } from '../../../src/core/update/update'
 import type { UpdateState, UpdateView } from '../../../src/core/update/update'
-import { Console } from '../../../src/renderer/src/components/Console'
-import { EmbedContext } from '../../../src/renderer/src/components/embedContext'
-import type { EmbedContextValue } from '../../../src/renderer/src/components/embedContext'
-import { Icon } from '../../../src/renderer/src/components/Icon'
-import { InfoPage } from '../../../src/renderer/src/components/InfoPage'
-import { ItemList } from '../../../src/renderer/src/components/PageView'
-import { PageContext } from '../../../src/renderer/src/components/pageContext'
-import type { PageContextValue } from '../../../src/renderer/src/components/pageContext'
-import { SelectContext } from '../../../src/renderer/src/components/selectContext'
-import { SoundContext } from '../../../src/renderer/src/components/soundContext'
-import type { SoundContextValue } from '../../../src/renderer/src/components/soundContext'
-import { Tooltip } from '../../../src/renderer/src/components/Tooltip'
-import type { SelectContextValue } from '../../../src/renderer/src/components/selectContext'
+import { Console } from '../../../src/renderer/src/features/console/Console'
+import { EmbedContext } from '../../../src/renderer/src/features/embed/embedContext'
+import type { EmbedContextValue } from '../../../src/renderer/src/features/embed/embedContext'
+import { Icon } from '../../../src/renderer/src/shared/ui/Icon'
+import { InfoPage } from '../../../src/renderer/src/features/info/InfoPage'
+import { ItemList } from '../../../src/renderer/src/features/page/PageView'
+import { PageContext } from '../../../src/renderer/src/features/page/pageContext'
+import type { PageContextValue } from '../../../src/renderer/src/features/page/pageContext'
+import { SelectContext } from '../../../src/renderer/src/features/page/selectContext'
+import { SoundContext } from '../../../src/renderer/src/features/media/soundContext'
+import type { SoundContextValue } from '../../../src/renderer/src/features/media/soundContext'
+import { Tooltip } from '../../../src/renderer/src/shared/ui/Tooltip'
+import type { SelectContextValue } from '../../../src/renderer/src/features/page/selectContext'
 import { DEFAULT_OPEN_SCHEMES } from '../../../src/core/open/schemes'
 import { Code } from '../../../src/renderer/src/help/parts'
-import { useConsole } from '../../../src/renderer/src/hooks/useConsole'
-import { useSound } from '../../../src/renderer/src/hooks/useSound'
+import { useConsole } from '../../../src/renderer/src/features/console/useConsole'
+import { useSound } from '../../../src/renderer/src/features/media/useSound'
 import { SITE } from '../i18n'
 import { DEMO_CONSOLE_RULES, DEMO_ITEMS, DEMO_WORK_DIR, demoInfo } from '../try/demo'
 import type { DemoItem } from '../try/demo'
@@ -483,7 +483,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
             </button>
           ))}
         </div>
-        {/* 確認・履歴などのオーバーレイは、この枠の中に重ねる（src/renderer/src/lib/overlay.ts） */}
+        {/* 確認・履歴などのオーバーレイは、この枠の中に重ねる（src/renderer/src/shared/overlay.ts） */}
         <div className="s-try-window" data-overlay-host>
           <div className="s-window-bar">
             <i></i>

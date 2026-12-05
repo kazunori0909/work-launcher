@@ -101,7 +101,7 @@
   （`getInfo` は仮の値を返し、`onRunEvent` には仮の実行の知らせを流す）。体験用に画面を作り直すと、アプリと見た目がずれるため（由来: [Phase 32](archive/phase32-try-page/PLAN.md)）
 - 体験ページでは、暗い背景を敷いて重ねるもの（確認・git の履歴・画像の拡大）を、ブラウザの画面全体ではなくランチャーの枠の中に出す。
   画面全体に出すと、横のチャット（何が起こるかの説明）まで暗くなり、アプリの画面に重なっていることも分かりにくいため。
-  部品は `lib/overlay.ts` の `overlayHost()` に出し、サイトは枠に `data-overlay-host` を付けて、背景の `position` を `absolute` にする。
+  部品は `shared/overlay.ts` の `overlayHost()` に出し、サイトは枠に `data-overlay-host` を付けて、背景の `position` を `absolute` にする。
   オーバーレイを足すときは、この2つに加える。ボタンの下に出すメニュー・ツールチップは、押した場所に出るので対象にしない
 - 体験ページでは、押したボタンの YAML を自分の吹き出しに出し、説明は「アプリで起こること」だけにする（本文を繰り返さない）。
   ボタンは種類ごとの見本に絞り、select は使わない（体験には複雑なため）（由来: [Phase 32](archive/phase32-try-page/PLAN.md)）

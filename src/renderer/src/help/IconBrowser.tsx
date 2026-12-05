@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Icon } from '../components/Icon'
-import { useIconNames } from '../lib/icons'
+import { Icon } from '../shared/ui/Icon'
+import { useIconNames } from '../shared/icons'
 import { t } from '../../../core/i18n'
 
 const MAX_SHOWN = 120

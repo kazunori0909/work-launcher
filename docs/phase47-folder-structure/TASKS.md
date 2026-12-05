@@ -11,8 +11,8 @@
 
 ## 3. renderer
 
-- [ ] `components/`・`hooks/`・`lib/` を `app/`・`features/`・`shared/` へ移す
-- [ ] `styles/` の CSS を機能のフォルダへ移す
+- [x] `components/`・`hooks/`・`lib/` を `app/`・`features/`・`shared/` へ移す
+- [x] `styles/` の CSS を機能のフォルダへ移す
 
 ## 4. 依存の向きの lint
 

@@ -40,7 +40,11 @@ src/main/      # Electron メインプロセス。core と同じ名前の機能�
   info/toolVersion.ts #   Info のツールの取り方（Electron 非依存）
   infra/       #   機能をまたぐ OS まわり（JSON の保存・シェルの PATH・exec・ファイルの見張り）
 src/preload/   # プリロード（core/ipc/contract.ts の約束を ipcRenderer につなぐだけ）
-src/renderer/  # 画面（React）。hooks/ は App の状態、lib/ はコンポーネントでない処理（アイコン・色付け）、styles/ は画面ごとの CSS
+src/renderer/  # 画面（React）。機能のフォルダに、表示（*.tsx）・状態と操作の hook（use*.ts）・CSS を一緒に置く
+  app/         #   App・開始画面・言語とテーマの切り替え・設定の誤りの一覧
+  features/    #   page（項目を描く PageView）・embed・console・git・info・media・update
+  shared/      #   機能をまたぐ部品（ui/）と処理（アイコン・確認・オーバーレイ・色付け）
+  styles/      #   全体の CSS（base.css・code.css）。index.css が各フォルダの CSS を後勝ちの順に並べる
   help/        #   組み込みのヘルプ（Web サイトでも描く）。章は sections/<言語>/（一覧は各 index.ts）、書き方の例は examples.ts と examples.en.ts（YAML だけを書き、項目はビルドで作る: scripts/helpItems.ts）。アプリ / Web の出し分けは parts.tsx の OnlyApp・OnlyWeb
 build/ resources/  # アイコン等（electron-builder 用）。アイコンの元は build/icons/*.svg（npm run icons で書き出す）
 scripts/     # 開発用のスクリプト（make-icons.mjs・ビルドでライセンス一覧を作る licenses.mjs・個人情報チェック check-personal-info.mjs・ツールの取得の確認 check-tools.mjs・Release 本文を作る release-notes.mjs・ヘルプの例の YAML を項目にする helpItems.ts）

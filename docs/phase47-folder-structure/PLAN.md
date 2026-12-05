@@ -37,8 +37,10 @@
 
 - `i18n/` はいまのまま。main の `jsonStore`・`shellPath`・`exec`・`watch` は `main/infra/` に置く
 - `core/types.ts` は、型を使う機能のフォルダの `types.ts` に分ける（Item・Page → page、Gallery → media、Info → info、Scm → git、Project など → config）
-- 画面: `app/`（App・StartScreen・切り替え類）、`features/<機能>/`、`shared/`（Icon・Tooltip・ConfirmDialog・useDismiss など）、`help/`。
-  `styles/` には base.css・index.css だけを残す
+- 画面: `app/`（App・StartScreen・切り替え類・Diagnostics）、`features/<機能>/`、`shared/`（`ui/` に Icon・Tooltip・ConfirmDialog・MenuSwitch、直下に useDismiss・icons・confirm・overlay・highlight）、`help/`。
+  入口の `main.tsx` は `index.html` が読むので直下に残す
+- CSS は機能のフォルダへ移し、読み込みは `styles/index.css` に1か所で並べたままにする（後勝ちの順を変えないため）。
+  `styles/` には base.css・index.css と、ヘルプと md で共用する code.css を残す
 
 ## 決定事項ログ
 

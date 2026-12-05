@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { EmbedContext } from '../../../components/embedContext'
+import { EmbedContext } from '../../../features/embed/embedContext'
 import { Callout, CheatSheet, Code, Fold, SampleView, Table } from '../../parts'
 import { EXAMPLES_EN, LAYOUT_CHEATS_EN } from '../../examples.en'
 import { IconBrowser } from '../../IconBrowser'

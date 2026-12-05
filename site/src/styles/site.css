@@ -1213,7 +1213,7 @@ body {
   overflow: hidden;
 }
 
-/* オーバーレイ（src/renderer/src/lib/overlay.ts）は、画面全体ではなくランチャーの枠だけに重ねる */
+/* オーバーレイ（src/renderer/src/shared/overlay.ts）は、画面全体ではなくランチャーの枠だけに重ねる */
 [data-overlay-host] {
   position: relative;
 }
