@@ -23,8 +23,8 @@
 - [x] `site/astro.config.mjs` の差し替え・`site/src` の import
 - [x] `scripts/`・`vitest.config.ts`・`electron.vite.config.ts`
 - [x] AGENTS.md のフォルダ構成、`docs/` とコードのコメントの中のパス
-- [ ] アプリ・サイト（`npm run site:build`）・実機で動くことを確かめる
+- [x] アプリ・サイト（`npm run site:build`）・実機で動くことを確かめる
 
 ## 共通
 
-- [ ] 個人情報チェック（追跡ファイルに実値が混入していないか）
+- [x] 個人情報チェック（追跡ファイルに実値が混入していないか）
