@@ -108,6 +108,12 @@
   position: relative;
 }
 
+/* 窓の下端に近いときは上に開く（SoundsView の RateMenu が up を付ける） */
+.sounds-rate .menu-switch-list.up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
 .sounds-rate-button {
   min-width: 40px;
   height: 28px;

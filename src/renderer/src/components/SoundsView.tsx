@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { galleryKey } from '../../../core/gallery'
 import { t } from '../../../core/i18n'
@@ -206,6 +206,14 @@ function SoundControls(): React.JSX.Element {
   )
 }
 
+/** el が見えている範囲（いちばん近いスクロールする親の枠。無ければ窓） */
+function visibleArea(el: HTMLElement): { top: number; bottom: number } {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    if (/(auto|scroll)/.test(getComputedStyle(p).overflowY)) return p.getBoundingClientRect()
+  }
+  return { top: 0, bottom: window.innerHeight }
+}
+
 /** 1.0×・0.75× のように、小数点以下を1桁は出す */
 const rateLabel = (rate: number): string => `${Number.isInteger(rate) ? rate.toFixed(1) : rate}×`
 
@@ -224,6 +232,17 @@ function RateMenu({
     ref,
     useCallback(() => setOpen(false), [])
   )
+  // 見えている範囲（スクロールする親。無ければ窓）の下に入りきらないときは、ボタンの上に開く。
+  // 描いた直後に測るので、ちらつかない
+  const list = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = list.current
+    if (!open || !el) return
+    const view = visibleArea(el)
+    const below = el.getBoundingClientRect().bottom > view.bottom
+    const roomAbove = ref.current!.getBoundingClientRect().top - view.top > el.offsetHeight
+    el.classList.toggle('up', below && roomAbove)
+  }, [open])
   const title = `${t().ui.soundsRate}: ${rateLabel(rate)}`
   return (
     <div className="sounds-rate" ref={ref}>
@@ -239,7 +258,7 @@ function RateMenu({
         {rateLabel(rate)}
       </button>
       {open && (
-        <div className="menu-switch-list" role="menu">
+        <div ref={list} className="menu-switch-list" role="menu">
           {SOUND_RATES.map((r) => (
             <button
               key={r}
