@@ -67,3 +67,9 @@
 
 - `console/consoleEntries.ts` → `console/entries.ts`、`git/gitGraph.ts` → `git/graph.ts`、`ipc/ipcArgs.ts` → `ipc/args.ts` のように、
   フォルダ名と重なる前置きを外す。`console.ts` は `console/rules.ts`、`ipc.ts` は `ipc/contract.ts`、`markdown.ts` は `embed/links.ts`
+
+### 2026-12-07: 依存の向きは ESLint の no-restricted-imports で見張る
+
+- core は electron・main・preload・renderer を、画面は electron・main を読めないようにする。標準のルールで書けるので、依存は足さない
+- `features/` どうしの依存は縛らない。page は項目を描くため、embed・media・git・console をまとめて使う。縛る規則を作るより、page を組み立て役として認める方が素直
+- 採らなかった案: dependency-cruiser・eslint-plugin-boundaries（いまの規則なら標準のルールで足りる）

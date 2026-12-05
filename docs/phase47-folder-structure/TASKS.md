@@ -16,13 +16,13 @@
 
 ## 4. 依存の向きの lint
 
-- [ ] core が electron・main・renderer を読んだら lint の誤りにする
+- [x] core が electron・main・renderer を読んだら lint の誤りにする（画面が electron・main を読んでも誤り）
 
 ## 5. 参照の張り替え
 
-- [ ] `site/astro.config.mjs` の差し替え・`site/src` の import
-- [ ] `scripts/`・`vitest.config.ts`・`electron.vite.config.ts`
-- [ ] AGENTS.md のフォルダ構成、`docs/` とコードのコメントの中のパス
+- [x] `site/astro.config.mjs` の差し替え・`site/src` の import
+- [x] `scripts/`・`vitest.config.ts`・`electron.vite.config.ts`
+- [x] AGENTS.md のフォルダ構成、`docs/` とコードのコメントの中のパス
 - [ ] アプリ・サイト（`npm run site:build`）・実機で動くことを確かめる
 
 ## 共通
