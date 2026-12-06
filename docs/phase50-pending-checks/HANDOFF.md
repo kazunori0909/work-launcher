@@ -4,7 +4,7 @@
 
 ## 2026-12-06 23:59 mac → win: Steam が無いときの Info の steam の表示
 
-- 状態: 依頼中
+- 状態: 回答済み
 - 関連: PLAN.md の「課題」の3つ目（Steam の入っていない Windows）
 
 ### 依頼
@@ -54,4 +54,38 @@
 
 ### 回答
 
-（受けた側が書く）
+- 環境: Windows 11 Home 26H2（26300）、Windows PowerShell 5.1、`phase50/pending-checks`（`eec6dfe` の次）をビルド
+- 結論: A・B・C とも「未インストール」。「pattern が一致しません」はどれでも出なかった
+- Info の表示（スクリーンショット `info-steam`）:
+
+  | ツール            | 表示           |
+  | ----------------- | -------------- |
+  | steam（組み込み） | 1794536281     |
+  | steam-A-no-key    | 未インストール |
+  | steam-B-empty-dir | 未インストール |
+  | steam-C-no-dir    | 未インストール |
+
+- 直接動かした結果（`powershell -NoProfile -NonInteractive -Command ...`）:
+  - A: `$LASTEXITCODE` = 1
+
+    ```
+    Get-ItemProperty : Cannot find path 'HKCU:\Software\Valve\SteamNoSuchKey' because it does not exist.
+    ```
+
+  - B: `$LASTEXITCODE` = 1（空のフォルダには `package` が無いので、`Get-ChildItem` がそこで失敗する）
+
+    ```
+    Get-ChildItem : Cannot find path '%TEMP%\wl-empty-steam\package' because it does not exist.
+    ```
+
+  - C: `$LASTEXITCODE` = 1
+
+    ```
+    Get-ChildItem : Cannot find path '%TEMP%\wl-no-such-steam\package' because it does not exist.
+    ```
+
+- 追加で確かめたこと（B2: `%TEMP%\wl-empty-steam\package` を作り、manifest だけが無い状態）:
+  - `$LASTEXITCODE` = 0、出力は空（ワイルドカードが何にも当たらないのはエラーにならない）
+  - Info は「未インストール」（`toolResult` の `output.trim()` が空なので mismatch にならない）。実機で撮り直して確かめた
+- エラーはどれも PowerShell が終了コード 1 で返すので、いまの判定のままで「未インストール」になる。直すところは見当たらない
+- ほか: コピーした案件の `config.local.yaml` が `git` を `pattern: 'git version (\d+)'` に上書きしているため、git は「2」と出る（依頼とは関係なく、意図どおり）
