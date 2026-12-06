@@ -4,7 +4,7 @@
 
 ## 2026-12-06 23:59 mac → win: Steam が無いときの Info の steam の表示
 
-- 状態: 回答済み
+- 状態: 完了
 - 関連: PLAN.md の「課題」の3つ目（Steam の入っていない Windows）
 
 ### 依頼
