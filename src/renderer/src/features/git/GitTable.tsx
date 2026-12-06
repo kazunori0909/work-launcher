@@ -35,11 +35,12 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
     fetch,
     onError
   })
-  /** 開いている一覧（ブランチ、または隠している操作）。行の位置と出す位置 */
+  /** 開いている一覧（ブランチ、または隠している操作）。行の位置と、押したボタンと出す位置 */
   const [menu, setMenu] = useState<{
     kind: 'branch' | 'more'
     index: number
     branches?: string[]
+    anchor: HTMLElement
     left: number
     top: number
   }>()
@@ -57,9 +58,9 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
     menu?.kind === kind && menu.index === index
 
   // 表は横に流れる枠の中にあるので、一覧は画面に固定して重ねる（枠で切れない・表の幅を変えない）
-  const below = (anchor: HTMLElement): { left: number; top: number } => {
+  const below = (anchor: HTMLElement): { anchor: HTMLElement; left: number; top: number } => {
     const rect = anchor.getBoundingClientRect()
-    return { left: rect.left, top: rect.bottom + 4 }
+    return { anchor, left: rect.left, top: rect.bottom + 4 }
   }
 
   const showBranches = async (index: number, anchor: HTMLElement): Promise<void> => {
@@ -263,6 +264,7 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
       </div>
       {menu && (
         <PopupMenu
+          anchor={menu.anchor}
           left={menu.left}
           top={menu.top}
           branch={menu.kind === 'branch'}

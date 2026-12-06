@@ -76,6 +76,7 @@
 | 47  | フォルダ構成 ✅     | core・main・画面を機能ごとに分ける     |
 | 48  | 外の画像 ✅         | image でフォルダの外の画像を出す       |
 | 49  | ファイルの分割 ✅   | 大きいファイル・関数を分ける           |
+| 50  | 確認の消化 ✅       | 候補にたまった実機の確認をする         |
 
 ## 次に扱う候補
 
@@ -88,12 +89,9 @@
 - Electron 46（安定版は 2027-01 予定、Node 26 入り）に上げ、`@types/node` も 26 にする（2026-11）
 - Dependabot #1（minimatch の DoS、開発用の依存のみ）の残り。electron-builder が minimatch 11 に上げたら更新で消す（27 alpha でも ^10、2026-11）
 - ギャラリーの並べ方に一覧（list）・モザイクを足す。PDF などは OS のサムネイルを出す（→ phase43）
-- sounds で wav 以外の形式（mp3・ogg・m4a・flac・opus・aac）を実機で確かめる（→ phase45）
+- sounds の mp3・ogg・opus の見本を `examples/sample/sounds/formats/` に足し、実機で確かめる。見本づくりに ffmpeg が要る（→ phase50）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
 - git の履歴に、ほかのブランチ（`--all`）も出すか決める（→ phase40）
-- git の履歴のダイアログを、ダークテーマで確かめる（→ phase40）
-- 体験ページの git で、チャットの欄をスクロールすると「…」の一覧が閉じる（前からある。2026-12）（→ phase49）
-- Steam の入っていない Windows で、Info の steam が「pattern が一致しません」ではなく「未インストール」と出るか確かめる（→ phase21）
 - 組み込みのツールに pnpm・yarn（corepack の確認ダイアログに注意）・bun・deno・uv・gh・Unity Hub・Visual Studio を足す（→ phase28）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）
 - Windows で Info の「更新」のときにレジストリの PATH を読み直す（いまはアプリを起動し直すまで、入れたツールが見えない）（→ phase28）
