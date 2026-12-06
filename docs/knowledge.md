@@ -19,6 +19,7 @@
 - フォルダに `fs.watchFile` を当てると、ファイルを足す・消すで更新日時が変わるので、Mac でも Windows でも気づける。
   同じ名前のまま中身だけ書き換えると、エディタの保存のしかたによっては気づけない（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
 - `Intl.Collator(undefined)` は OS の言語で比べる。日本語の Windows では、漢字が読みの順に近く並んだ（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
+- Chromium は m4a・aac・flac を再生できる。AAC のファイルは、元の音より 0.3〜0.4 秒長い長さを返す（エンコーダが前後に足す無音のぶん）（由来: [Phase 50](archive/phase50-pending-checks/KNOWLEDGE.md)）
 
 ## macOS
 
@@ -34,6 +35,7 @@
 - 動いているアプリは、Finder のドラッグで置き換えられない（「起動中」で断られる）。ウィンドウを全部閉じてもアプリは終わらないので、⌘Q で終える（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
 - ad-hoc 署名のアプリを置き換えて起動すると、「work-launcher Safe Storage」のキーチェーンの確認が出ることがある。
   Chromium の Cookie の暗号化の鍵は、作ったアプリの署名でしか読めず、ad-hoc 署名はビルドごとに変わるため（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
+- `afconvert` は m4a・aac・flac を書き出せるが、mp3・ogg・opus は書き出せない。Electron の MediaRecorder も、書けるのは webm（opus）と mp4（aac）だけ（由来: [Phase 50](archive/phase50-pending-checks/KNOWLEDGE.md)）
 
 ## Windows
 
@@ -58,6 +60,8 @@
 - 配布の形の exe は、fuse の `enableNodeCliInspectArguments: false` のため Playwright の `_electron.launch` で起動できない。
   `--remote-debugging-port` を付けて起動し、`chromium.connectOverCDP` でつなぐ（由来: [Phase 49](archive/phase49-split-large-files/KNOWLEDGE.md)）
 - 日本語のフォントでは `\`（U+005C）が `¥` の字形で描かれる。画面やヘルプでパスを見せると `¥` に見える（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
+- PowerShell 5.1 の `-Command` は、エラーで止まると終了コード 1 を返す。ワイルドカードが何にも当たらないのはエラーにならず、終了コード 0 で出力が空になる。
+  どちらも Info では「未インストール」になる（由来: [Phase 50](archive/phase50-pending-checks/KNOWLEDGE.md)）
 
 ## electron-builder と配布
 
