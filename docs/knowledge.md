@@ -54,6 +54,9 @@
 - cmd の「コマンドが見つからない」エラーは2行に分かれる。最後の1行だけでは何が無いのかわからない（由来: [Phase 40](archive/phase40-git-repos/KNOWLEDGE.md)）
 - `net.fetch` で落としたファイルには Mark of the Web（`Zone.Identifier`）が付かない。署名の無い setup.exe でも SmartScreen の警告なしで起動する（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
 - `shell.openPath(<setup.exe>)` のすぐあとに `app.quit()` しても、NSIS のインストーラーとはぶつからない（由来: [Phase 44](archive/phase44-app-update/KNOWLEDGE.md)）
+- `path.win32.resolve(base, '/x')` は、`base` のドライブの直下（`C:\x`）を指す（由来: [Phase 49](archive/phase49-split-large-files/KNOWLEDGE.md)）
+- 配布の形の exe は、fuse の `enableNodeCliInspectArguments: false` のため Playwright の `_electron.launch` で起動できない。
+  `--remote-debugging-port` を付けて起動し、`chromium.connectOverCDP` でつなぐ（由来: [Phase 49](archive/phase49-split-large-files/KNOWLEDGE.md)）
 - 日本語のフォントでは `\`（U+005C）が `¥` の字形で描かれる。画面やヘルプでパスを見せると `¥` に見える（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
 
 ## electron-builder と配布
