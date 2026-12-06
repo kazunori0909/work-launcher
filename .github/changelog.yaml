@@ -7,7 +7,12 @@
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
 - version: unreleased
+  breaking:
+    - ja: '`image` の `/` で始まるパスを、ランチャーのフォルダ起点ではなく OS の絶対パスとして読むようにしました。`/img/a.png` と書いていたときは、`img/a.png` に書き換えてください。'
+      en: 'A path starting with `/` in `image` is now read as an absolute path of the OS, not from the launcher folder. If you wrote `/img/a.png`, change it to `img/a.png`.'
   added:
+    - ja: '`image` で、ランチャーのフォルダの外の画像も出せるようにしました。絶対パスや `${workDir}` などの変数も書けます。画像のファイルを書き換えると出し直します。'
+      en: '`image` can now show images outside the launcher folder. Absolute paths and variables such as `${workDir}` also work. When the image file changes, it is shown again.'
     - ja: '`gallery` の上にフォルダ名とファイルの数を出し、フォルダ名を押すとそのフォルダを開けるようにしました（`sounds` の上の帯と同じです）。'
       en: 'A `gallery` now shows the folder name and the number of files at the top; click the folder name to open the folder (as in the top bar of `sounds`).'
 

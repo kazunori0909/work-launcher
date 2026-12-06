@@ -120,3 +120,51 @@ pages:
     )
   })
 })
+
+describe('loadProjectView の image', () => {
+  const root = mkdtempSync(path.join(os.tmpdir(), 'project-image-'))
+  const dir = path.join(root, 'repo')
+  mkdirSync(path.join(dir, 'launcher'), { recursive: true })
+  writeFileSync(path.join(dir, 'work.launcher'), '')
+  writeFileSync(path.join(dir, 'launcher/a.png'), 'x')
+  writeFileSync(path.join(root, 'outside.png'), 'x')
+  const outside = path.join(root, 'outside.png')
+  writeFileSync(
+    path.join(dir, 'launcher/config.yaml'),
+    `version: 1
+pages:
+  - id: top
+    items:
+      - image: launcher/a.png
+      - image: ../outside.png
+      - image: ${JSON.stringify(outside)}
+      - image: \${launcherDir}/launcher/a.png
+      - image: launcher/none.png
+      - image: https://example.com/a.png
+      - group: g
+        items:
+          - image: launcher/a.png
+`
+  )
+
+  it('相対は launcherDir 起点、絶対パス・変数も使え、フォルダの外も指せる。URL は含めない', async () => {
+    const { view, files } = await loadProjectView(dir)
+    const images = view.images
+    expect(Object.keys(images)).toEqual([
+      'launcher/a.png',
+      '../outside.png',
+      outside,
+      '${launcherDir}/launcher/a.png',
+      'launcher/none.png'
+    ])
+    expect(images['launcher/a.png'].file).toBe(path.join(dir, 'launcher/a.png'))
+    expect(images['../outside.png'].file).toBe(outside)
+    expect(images[outside].file).toBe(outside)
+    expect(images['${launcherDir}/launcher/a.png'].file).toBe(path.join(dir, 'launcher/a.png'))
+    expect(images['launcher/a.png'].mtime).toBeGreaterThan(0)
+    expect(images['launcher/none.png'].mtime).toBe(0)
+    expect(new Set(Object.values(images).map((i) => i.id)).size).toBe(5)
+    expect(files).toContain(outside)
+    expect(files).toContain(path.join(dir, 'launcher/none.png'))
+  })
+})

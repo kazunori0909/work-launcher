@@ -7,6 +7,7 @@ import { asItemPath, asString } from '../../core/ipc/args'
 import {
   FILE_SCHEME,
   galleryPathFromUrl,
+  imageIdFromUrl,
   pathFromFileUrl,
   resolveLink
 } from '../../core/embed/links'
@@ -29,13 +30,20 @@ export function registerFileScheme(): void {
 }
 
 /**
- * md・html の画像と、ギャラリーのファイルを画面に渡す。返すのは案件フォルダの中と、gallery 項目に書いたフォルダの中だけ
- * （パスはそのフォルダからの相対で受け取り、`..` で外に出られないようにしてある）。
+ * md・html の画像と、image・gallery 項目のファイルを画面に渡す。返すのは案件フォルダの中と、
+ * image 項目に書いたファイル、gallery 項目に書いたフォルダの中だけ
+ * （フォルダのパスはそのフォルダからの相対で受け取り、`..` で外に出られないようにしてある）。
  * ウィンドウごとのセッションに登録する
  */
 export function handleFileScheme(ses: Session, currentView: () => ProjectView | undefined): void {
   ses.protocol.handle(FILE_SCHEME, (request) => {
     const view = currentView()
+    const imageId = imageIdFromUrl(request.url)
+    if (imageId !== undefined) {
+      const image = Object.values(view?.images ?? {}).find((i) => i.id === imageId)
+      if (!image) return new Response(null, { status: 404 })
+      return sendFile(image.file, request)
+    }
     const gallery = galleryPathFromUrl(request.url)
     const root = gallery
       ? Object.values(view?.galleries ?? {}).find((g) => g.id === gallery.id)?.dir
@@ -44,11 +52,15 @@ export function handleFileScheme(ses: Session, currentView: () => ProjectView | 
     if (!root || !rel) return new Response(null, { status: 404 })
     const abs = path.resolve(root, rel)
     if (!abs.startsWith(path.join(root, path.sep))) return new Response(null, { status: 403 })
-    // 動画の Range をそのまま渡す
-    return net
-      .fetch(pathToFileURL(abs).toString(), { headers: request.headers })
-      .catch(() => new Response(null, { status: 404 }))
+    return sendFile(abs, request)
   })
+}
+
+/** ファイルを返す。動画の Range をそのまま渡す */
+function sendFile(abs: string, request: Request): Promise<Response> {
+  return net
+    .fetch(pathToFileURL(abs).toString(), { headers: request.headers })
+    .catch(() => new Response(null, { status: 404 }))
 }
 
 /** md・html のリンクを開く。外部 URL は openSchemes で確かめて開き、ファイルは OS の既定アプリ */

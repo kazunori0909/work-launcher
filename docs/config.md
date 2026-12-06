@@ -338,7 +338,7 @@ info: # → 7章
 - 中クリックもクリックと同じに扱う（新しいウィンドウは開かない）
 - ファイル・フォルダへのリンクは OS の既定のアプリで開く（`open` と同じ）
 - `#見出し` のリンクはページ内のその見出しへ移る（見出しの id は GitHub と同じ付け方）
-- 画像はランチャーのフォルダの中のファイルと `https` の URL を表示する。フォルダの外の画像は表示しない（gallery に書いたフォルダは別）
+- 画像はランチャーのフォルダの中のファイルと `https` の URL を表示する。フォルダの外の画像は表示しない（image に書いたファイルと gallery に書いたフォルダは別）
 
 アラート（メモ・ヒント・重要・警告・注意）:
 
@@ -360,7 +360,7 @@ info: # → 7章
 画像（image）:
 
 ```yaml
-- image: launcher/img/構成図.png # パスは md の画像と同じ（下の「リンクと画像」）
+- image: launcher/img/構成図.png # 相対パスは ${launcherDir} 起点。絶対パスも書ける
   width: 50% # 数値は px（width: 300）、% はページの幅に対する割合
   label: 構成図 # 画像を読めないときの代わりの文字（任意）
 - image: launcher/img/logo.svg
@@ -371,7 +371,10 @@ info: # → 7章
 - ほかの項目と同じく横に並ぶ。`width` の % は、項目の間の隙間を引いた割合にする（50% を2つ書けば1行に並ぶ）
 - `width` を省くと画像の大きさのまま（ページの幅より大きければ縮める）
 - 押すと、ウィンドウの中に大きく出す。閉じるボタン・Esc・背景か画像を押すと閉じる
-- 読めない画像（ファイルが無い・フォルダの外）は、その位置にエラーを出す
+- ランチャーのフォルダの外の画像も出せる（書いた人が自分で指したファイルのため）。`${workDir}` などの変数も使える
+- `https` などの URL も書ける（`data:` も）
+- ファイルを書き換えると、出し直す
+- 読めない画像（ファイルが無い・画像でない）は、その位置にエラーを出す
 - 書けるキーは `image`・`width`・`zoom`・`label`・`tooltip`・`id`
 
 ギャラリー（gallery）:
@@ -691,11 +694,11 @@ repos の各行に書けるのは `url`（必須）・`dir`・`branch`・`label`
 - `cwd` は項目 → ページ → 最上位の順に引き継ぐ。項目の `cwd` は実行系だけなので、ほかの項目（open・url・function など）は
   ページ → 最上位、`style` は最上位の `cwd` になる
 - `cwd` の中では `${workDir}` は置き換えない（自分自身を指すため）
-- 相対パスの起点: `open`・`excel`・`powerpoint`・`word`・`gallery`・`sounds` は `${workDir}`、それ以外（`md`・`style`・`scripts`・`include`・`cwd`）は `${launcherDir}`
+- 相対パスの起点: `open`・`excel`・`powerpoint`・`word`・`gallery`・`sounds` は `${workDir}`、それ以外（`md`・`image`・`style`・`scripts`・`include`・`cwd`）は `${launcherDir}`
 
-- 置き換える場所: パス（`excel`・`powerpoint`・`word`・`open`・`gallery`・`sounds`・`md` のファイル）・実行系の本文・`cwd`・
+- 置き換える場所: パス（`excel`・`powerpoint`・`word`・`open`・`gallery`・`sounds`・`image`・`md` のファイル）・実行系の本文・`cwd`・
   `env` の値・`url`・`params` の値
-- `${select:ID}` はボタンを押したときの値で置き換える。`cwd`・`md` のファイル・`style` では置き換えずに残す。
+- `${select:ID}` はボタンを押したときの値で置き換える。`cwd`・`md` のファイル・`image`・`style` では置き換えずに残す。
   `confirm` の確認文では `${select:ID}` だけを置き換える
 - **この4つの形だけを置き換え、それ以外の `${...}` はそのまま残す**
   （sh の `${HOME}` などとぶつけないため）

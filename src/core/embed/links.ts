@@ -43,9 +43,14 @@ function projectPath(href: string, baseDir: string): string | undefined {
   return path.replace(/^\/+/, '') || undefined
 }
 
+/** スキーム付きの URL か（`https://…`・`data:…`）。Windows のドライブ名（`C:\`）は含めない */
+export function isUrl(src: string): boolean {
+  return SCHEME.test(src)
+}
+
 /** 画像などの src を画面で読める URL にする。外部・data: はそのまま */
 export function resolveAsset(src: string, baseDir: string): string {
-  if (SCHEME.test(src)) return src
+  if (isUrl(src)) return src
   const path = projectPath(src, baseDir)
   return path ? fileUrl(path) : src
 }
@@ -77,6 +82,20 @@ export function galleryPathFromUrl(url: string): { id: number; path: string } | 
   if (!m) return undefined
   const path = projectPath(m[2], '')
   return path ? { id: Number(m[1]), path } : undefined
+}
+
+const IMAGE_ROOT = `${FILE_SCHEME}://image/`
+
+/** image 項目のファイルを画面で読む URL。更新日時を付けて、ファイルが変わったら読み直させる */
+export function imageFileUrl(id: number, mtime: number): string {
+  return `${IMAGE_ROOT}${id}?v=${Math.round(mtime)}`
+}
+
+/** imageFileUrl の逆（番号）。image の URL でなければ undefined */
+export function imageIdFromUrl(url: string): number | undefined {
+  if (!url.startsWith(IMAGE_ROOT)) return undefined
+  const m = /^(\d+)(?:[?#]|$)/.exec(url.slice(IMAGE_ROOT.length))
+  return m ? Number(m[1]) : undefined
 }
 
 /** ファイルのあるフォルダ（`/` 区切りの相対パス） */

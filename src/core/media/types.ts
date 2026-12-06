@@ -25,6 +25,16 @@ export interface GallerySection {
 }
 
 /** メインが読んだギャラリーの中身 */
+/** image 項目のファイル。場所はメインが決める（https などの URL は含めない） */
+export interface ImageFile {
+  /** ファイルを配るときの番号（wl-file://image/<id>） */
+  id: number
+  /** ファイルの絶対パス */
+  file: string
+  /** 更新日時（ミリ秒）。無いファイルは 0 */
+  mtime: number
+}
+
 export interface GalleryListing {
   /** ファイルを配るときの番号（wl-file://gallery/<id>/…） */
   id: number
