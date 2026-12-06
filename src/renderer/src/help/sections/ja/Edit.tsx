@@ -132,7 +132,12 @@ items: [...]`}</Code>
         rows={[
           ['コマンド（bat・sh など）', '作業フォルダ', 'project-hoge/'],
           ['open・excel・word・powerpoint', '作業フォルダ', 'project-hoge/'],
-          ['md・style・scripts・include', 'ランチャーのフォルダ', 'work-launcher/（変わらない）'],
+          ['gallery・sounds', '作業フォルダ', 'project-hoge/'],
+          [
+            'md・image・style・scripts・include',
+            'ランチャーのフォルダ',
+            'work-launcher/（変わらない）'
+          ],
           ['cwd そのもの', 'ランチャーのフォルダ', 'work-launcher/（変わらない）']
         ]}
       />
@@ -147,6 +152,30 @@ pages:
       <p>
         <code>cwd</code> を書かなければ、2つは同じフォルダなので違いはありません。ページや項目に{' '}
         <code>cwd</code> を書くと、そこではそちらが作業フォルダになります。
+      </p>
+
+      <h3>パスの書き方</h3>
+      <p>
+        相対パスは、上の表の「数え始める所」から数えます。区切りは <code>/</code> と <code>\</code>{' '}
+        のどちらでも書けます。
+      </p>
+      <Table
+        plain
+        head={['書き方', '指す所']}
+        rows={[
+          ['docs/spec.xlsx・./docs/spec.xlsx', '数え始める所からの相対'],
+          ['${launcherDir}/docs・${workDir}/docs', '変数のフォルダから（「変数」の章）'],
+          ['C:\\share\\spec.xlsx・\\\\server\\share', 'Windows の絶対パス'],
+          ['/Volumes/share/spec.xlsx', 'Mac の絶対パス']
+        ]}
+      />
+      <Callout kind="note">
+        Windows では、<code>/</code> か <code>\</code> で始めると、いまのドライブの直下を指します。
+        このときは「設定の問題」に警告が出ます。相対パスにするなら、先頭の <code>/</code>{' '}
+        を外してください。
+      </Callout>
+      <p>
+        md・html の中の画像だけは別で、<code>/</code> で始めるとランチャーのフォルダから数えます。
       </p>
     </>
   )

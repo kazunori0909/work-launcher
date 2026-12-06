@@ -136,7 +136,8 @@ items: [...]`}</Code>
         rows={[
           ['Commands (bat, sh, ...)', 'Working folder', 'project-hoge/'],
           ['open, excel, word, powerpoint', 'Working folder', 'project-hoge/'],
-          ['md, style, scripts, include', 'Launcher folder', 'work-launcher/ (unchanged)'],
+          ['gallery, sounds', 'Working folder', 'project-hoge/'],
+          ['md, image, style, scripts, include', 'Launcher folder', 'work-launcher/ (unchanged)'],
           ['cwd itself', 'Launcher folder', 'work-launcher/ (unchanged)']
         ]}
       />
@@ -151,6 +152,31 @@ pages:
       <p>
         Without <code>cwd</code>, the two are the same folder, so there is no difference. Writing{' '}
         <code>cwd</code> on a page or item makes that the working folder there.
+      </p>
+
+      <h3>Writing paths</h3>
+      <p>
+        A relative path counts from the &quot;Relative to&quot; folder in the table above. You can
+        separate folders with either <code>/</code> or <code>\</code>.
+      </p>
+      <Table
+        plain
+        head={['How it is written', 'Where it points']}
+        rows={[
+          ['docs/spec.xlsx, ./docs/spec.xlsx', 'Relative to that folder'],
+          ['${launcherDir}/docs, ${workDir}/docs', "From the variable's folder (see Variables)"],
+          ['C:\\share\\spec.xlsx, \\\\server\\share', 'Absolute path on Windows'],
+          ['/Volumes/share/spec.xlsx', 'Absolute path on Mac']
+        ]}
+      />
+      <Callout kind="note">
+        On Windows, a path starting with <code>/</code> or <code>\</code> points to the root of the
+        current drive. &quot;Settings problems&quot; then shows a warning. For a relative path,
+        remove the leading <code>/</code>.
+      </Callout>
+      <p>
+        Images inside md and html are the exception: a leading <code>/</code> counts from the
+        launcher folder.
       </p>
     </>
   )

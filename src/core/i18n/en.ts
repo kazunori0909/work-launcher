@@ -60,6 +60,8 @@ export const en: Messages = {
     buttonsNotList: 'List the buttons in buttons with "- "',
     buttonsOnly: (kind) => `Only button items can be placed in buttons (${kind} cannot)`,
     itemNotMap: 'Write an item as key-value pairs',
+    driveRoot: (where, key, value) =>
+      `${where}: ${key} ${value} points to the root of the current drive. For a relative path, remove the leading / or use ./`,
     noTypeKey: (keys) => `No type key (${keys.join(' / ')})`,
     manyTypeKeys: (keys) => `More than one type key: ${keys.join(', ')}`,
     execPair: (keys) => `Only bat and sh can be written together: ${keys.join(', ')}`,

@@ -14,9 +14,12 @@ export function memoryReader(files: Record<string, string>, dir = TEST_DIR): Rea
   return async (p: string) => files[path.relative(dir, p).replaceAll(path.sep, '/')]
 }
 
-/** ファイル一式から読む */
-export function loadFiles(files: Record<string, string>): Promise<LoadResult> {
-  return loadProject(TEST_DIR, memoryReader(files))
+/** ファイル一式から読む。結果を動かす OS で変えないよう、platform は既定で linux にする */
+export function loadFiles(
+  files: Record<string, string>,
+  platform: NodeJS.Platform = 'linux'
+): Promise<LoadResult> {
+  return loadProject(TEST_DIR, memoryReader(files), platform)
 }
 
 /** 項目の YAML（`- ` で始まる並び）を、1ページだけの config.yaml に入れる。字下げはそろえ直す */

@@ -45,7 +45,12 @@ const TOP_KEYS = [
 ]
 const PAGE_KEYS = ['id', 'title', 'icon', 'cwd', 'items', 'replace']
 
-export async function loadProject(launcherDir: string, readFile: ReadFile): Promise<LoadResult> {
+/** platform はパスの警告（Windows のドライブの直下）にだけ使う */
+export async function loadProject(
+  launcherDir: string,
+  readFile: ReadFile,
+  platform: NodeJS.Platform = process.platform
+): Promise<LoadResult> {
   const diagnostics: Diagnostic[] = []
   try {
     const baseText = await readFile(path.join(launcherDir, CONFIG_FILE))
@@ -54,7 +59,7 @@ export async function loadProject(launcherDir: string, readFile: ReadFile): Prom
         diagnostics: [{ level: 'error', file: CONFIG_FILE, message: t().load.noFile }]
       }
     }
-    const r = new Reader(launcherDir, readFile, diagnostics)
+    const r = new Reader(launcherDir, readFile, diagnostics, platform)
     const base = await readProject(r, baseText, CONFIG_FILE, true)
     const localText = await readFile(path.join(launcherDir, LOCAL_FILE))
     const local =
@@ -80,6 +85,14 @@ async function readProject(
   if (isBase && raw.version === undefined) r.error(file, t().load.noVersion)
   r.warnUnknown(raw, TOP_KEYS, file, t().load.top)
 
+  for (const key of ['cwd', 'style'] as const) {
+    r.warnDriveRoot(typeof raw[key] === 'string' ? raw[key] : undefined, file, t().load.top, key)
+  }
+  if (Array.isArray(raw.scripts)) {
+    for (const s of raw.scripts) {
+      if (typeof s === 'string') r.warnDriveRoot(s, file, t().load.top, 'scripts')
+    }
+  }
   const pages: Page[] = []
   for (const entry of r.list(raw.pages, file, 'pages')) {
     const page = await readPageEntry(r, entry, file)
@@ -110,6 +123,7 @@ function readScm(r: Reader, v: unknown, file: string): ScmConfig {
   }
   r.warnUnknown(v, ['root', 'open', 'git'], file, 'scm')
   scm.root = r.str(v, 'root', file)
+  r.warnDriveRoot(scm.root, file, 'scm', 'root')
   scm.open = r.list(v.open, file, 'scm.open').flatMap((x) => readScmOpen(r, x, file) ?? [])
   if (v.git === undefined) return scm
   if (!isObj(v.git)) {
@@ -164,6 +178,7 @@ async function readPageEntry(r: Reader, entry: unknown, file: string): Promise<P
       return undefined
     }
     const included = entry.include
+    r.warnDriveRoot(included, file, 'pages', 'include')
     const text = await r.readFile(path.resolve(r.launcherDir, included))
     if (text === undefined) {
       r.error(file, t().load.includeMissing(included))
@@ -191,6 +206,7 @@ function readPage(r: Reader, raw: unknown, file: string): Page | undefined {
     cwd: r.str(raw, 'cwd', file),
     items: readItems(r, raw.items, file, t().load.pageItems(String(raw.id)))
   }
+  r.warnDriveRoot(page.cwd, file, t().load.page(page.id), 'cwd')
   if (raw.replace === true) page.replace = true
   return page
 }

@@ -47,7 +47,8 @@ export class Reader {
   constructor(
     readonly launcherDir: string,
     readonly readFile: ReadFile,
-    private diagnostics: Diagnostic[]
+    private diagnostics: Diagnostic[],
+    readonly platform: NodeJS.Platform = process.platform
   ) {}
 
   list(v: unknown, file: string, where: string): unknown[] {
@@ -85,6 +86,19 @@ export class Reader {
         this.diagnostics.push({ level: 'warning', file, message: t().load.unknownKey(where, key) })
       }
     }
+  }
+
+  /**
+   * Windows で `/`・`\` が1つだけ先頭にあるパスは、いまのドライブの直下を指す。
+   * 相対のつもりで書かれやすいので警告する（`\\` で始まる UNC は除く）
+   */
+  warnDriveRoot(value: string | undefined, file: string, where: string, key: string): void {
+    if (this.platform !== 'win32' || value === undefined || !/^[\\/](?![\\/])/.test(value)) return
+    this.diagnostics.push({
+      level: 'warning',
+      file,
+      message: t().load.driveRoot(where, key, value)
+    })
   }
 
   error(file: string, message: string): void {

@@ -452,13 +452,19 @@ export function readItem(
   if (typeof read === 'string') return fail(read)
   if (problems.length > 0) return fail(problems.join(' / '))
   const item = when ? ({ ...read, when } as Item) : read
-  r.warnUnknown(
-    raw,
-    [...spec.keys, ...types],
-    file,
-    t().load.item(String(fields.common.label ?? types[0]))
-  )
+  const label = t().load.item(String(fields.common.label ?? types[0]))
+  r.warnUnknown(raw, [...spec.keys, ...types], file, label)
+  warnItemPaths(r, item, types[0], file, label)
   return item
+}
+
+/** 項目に書いたパス（種類キーの値・cwd・git の dir）のうち、Windows でドライブの直下を指すものを警告する */
+function warnItemPaths(r: Reader, item: Item, typeKey: string, file: string, where: string): void {
+  if ('path' in item && typeof item.path === 'string')
+    r.warnDriveRoot(item.path, file, where, typeKey)
+  if (item.kind === 'exec') r.warnDriveRoot(item.cwd, file, where, 'cwd')
+  if (item.kind === 'git')
+    for (const repo of item.repos) r.warnDriveRoot(repo.dir, file, where, 'dir')
 }
 
 /** enabledWhen・disabledWhen。select の ID → 値（並びも書ける）。どちらか一方だけ */

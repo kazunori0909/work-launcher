@@ -72,6 +72,44 @@ items:
     expect(r.diagnostics.map((d) => d.level)).toEqual(['warning', 'warning'])
   })
 
+  it('Windows では、/ や \\ が1つだけ先頭にあるパスを警告する', async () => {
+    const files = {
+      [CONFIG]: `version: 1
+cwd: /work
+style: \\style.css
+scm:
+  root: /repos
+pages:
+  - id: top
+    cwd: ./ok
+    items:
+      - open: /docs/a.pdf
+      - image: \\\\server\\share\\a.png
+      - image: \${workDir}/a.png
+      - bat: a.bat
+        cwd: /tools
+      - git: g
+        repos:
+          - url: https://example.com/a.git
+            dir: /a
+      - group: g
+        items:
+          - gallery: /shots`
+    }
+    const win = await loadFiles(files, 'win32')
+    expect(win.project?.pages[0].items[0].kind).toBe('open')
+    expect(win.diagnostics.map((d) => d.message.split(' は、')[0])).toEqual([
+      '最上位: cwd の /work',
+      '最上位: style の \\style.css',
+      '項目 open: open の /docs/a.pdf',
+      '項目 bat: cwd の /tools',
+      '項目 git: dir の /a',
+      '項目 gallery: gallery の /shots',
+      'scm: root の /repos'
+    ])
+    expect((await loadFiles(files, 'darwin')).diagnostics).toEqual([])
+  })
+
   it('include 先が無い・ページ ID が不正なら、そのページを飛ばす', async () => {
     const r = await loadFiles({
       [CONFIG]: 'version: 1\npages:\n  - include: none.yaml\n  - id: "a b"\n  - id: ok'
