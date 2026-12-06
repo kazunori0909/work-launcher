@@ -2,28 +2,42 @@
 
 依頼と回答のやりとり（書き方は /handoff）。新しい依頼は末尾に足す。
 
-## 2026-12-06 22:30 mac → win: ファイルの分割で Windows の Info・git の表が変わっていないか
+## 2026-12-06 22:30 mac → win: v0.9.0 からの変更で、Windows の動作が変わっていないか
 
 - 状態: 依頼中
-- 関連: PLAN.md の「分け方」
+- 関連: docs/archive/phase46〜48 の PLAN.md、このフォルダの PLAN.md の「分け方」
 
 ### 依頼
 
-- 背景: Phase 49 で、動作を変えずに大きいファイルを分けた。
-  - `src/core/info/info.ts` を `types.ts`・`parse.ts`・`windows.ts`・`labels.ts` に分けた（Windows の PowerShell・レジストリの読み取りは `windows.ts`）
-  - `GitTable.tsx` の状態の取得と操作を `useGitRepos.ts` に出した。一覧はページが変わったときだけ「確認中」に戻る形に書き直した
-  - 体験ページ（`site/`）の `TryLauncher.tsx` を分けた
-  - Mac では、テスト・実機（Info・git の表・メニュー・履歴・ブランチ）・体験ページで変わりがないことを確かめた。Windows だけの経路（PowerShell の出力の読み取り・レジストリ・Windows のツールの取り方）はまだ見ていない
+- 背景: v0.9.0 のあと、次の変更を入れた。Mac ではテスト・実機・体験ページで確かめたが、Windows ではまだ何も見ていない。
+  とくに Phase 47 で core・main・画面のほぼ全部のファイルを移したので、アプリ全体を一通り見たい
+  - Phase 46: gallery の見出しのフォルダ名でフォルダを開く／ヘルプの書き方の例の items をビルドで YAML から作る／
+    ボタンの種類の判定をまとめる／変数の置き換えを `core/expand.ts` にまとめる
+  - Phase 47: core・main・画面を機能ごとのフォルダに分ける（動作は変えない）
+  - Phase 48: `image` でランチャーのフォルダの外の画像を出す。パスは他のパスの項目と同じ読み方
+    （相対は `${launcherDir}` 起点、`C:\` などの絶対パスはそのまま、`${workDir}` などの変数も置き換える）
+  - Phase 49: `info.ts`・`GitTable`・体験ページの `TryLauncher` を分ける（動作は変えない）
 - やってほしいこと:
-  1. `git fetch && git switch phase49/split-large-files && git pull` のあと `npm ci`
+  1. 用意: `git fetch && git switch phase49/split-large-files && git pull` のあと `npm ci`
   2. `npm run lint`・`npm run typecheck`・`npx vitest run` が通るか
-  3. `npx electron-vite build` のあと、`/run-app` で `examples/sample` を開き、次を見る
-     - Info タブ: OS（バージョン・ビルド）・言語（システムロケールと cp）・CPU・メモリ（内訳の 8 GB × 2・DDR4-… など）・GPU（ドライバーのバージョン、NVIDIA なら両方の表記）・ドライブ（ネットワークドライブを含む）・レジストリ・ツール（steam・epic を含む）が、`main` のときと同じに出るか
-     - Info の「テキストでコピー」の中身が崩れていないか（`eval` で `navigator.clipboard.readText()` を見るか、画面の表示と見比べる）
-     - git タブ: 状態・ブランチの一覧・「…」メニュー・履歴が出るか。別のタブへ移って戻ったとき、一度「確認中」になってから状態が出るか
-  4. 違いが疑わしければ、`git switch main` で同じ画面を撮って見比べる
-- 返してほしいもの: 2 の結果（件数）、3 で `main` と違ったところ（無ければ「違いなし」）、気づいたこと。
-  スクリーンショットは貼らず、違いだけを文で。コンピュータ名・ユーザー名・IP などは伏せ字にする
+  3. `npm run build:unpack` が通るか。できたら `dist/win-unpacked` の exe を起動し、スタート画面・ヘルプ・ライセンスの一覧が出るか
+  4. `npx electron-vite build` のあと、`/run-app` で `examples/sample` を開き、タブごとに見る
+     - メイン・サンプル: bat・PowerShell・python の実行とコンソールの出力・止める、select を変えたときの変数の置き換え、
+       確認のダイアログ、md・html の埋め込みとアラート、url・open・Office のボタン（どれか1つ開けばよい）
+     - ギャラリー・サウンド: サムネイル・動画・音声の再生、見出しのフォルダ名でエクスプローラーが開くか
+     - git: 状態・ブランチの一覧・「…」メニュー・履歴。別のタブへ移って戻ると、一度「確認中」になってから状態が出るか
+     - Info: OS（バージョン・ビルド）・言語（システムロケールと cp）・CPU・メモリの内訳・GPU（NVIDIA なら両方の表記）・
+       ドライブ（ネットワークドライブを含む）・レジストリ・ツール（steam・epic を含む）・「テキストでコピー」の中身
+     - ヘルプ: 書き方の例の画面が出るか（日本語・英語の両方）
+     - そのほか: 言語とテーマの切り替え、ウィンドウを閉じる（beforeClose）
+  5. Phase 48 の `image`: `examples/sample` をスクラッチパッドにコピーし、ページに次の3つを足して出るか見る。
+     画像のファイルを上書きしたら出し直されるかも見る
+     - ランチャーのフォルダの外の画像を `C:\` から始まる絶対パスで
+     - `${workDir}` から始まるパスで
+     - `/` から始まるパス（Windows では何を指すか。エラーの出方も）
+  6. 違いが疑わしいところは、`git switch --detach v0.9.0` で同じ画面を見て比べる（Phase 48 の `image` のパスの読み方は、わざと変えている）
+- 返してほしいもの: 2・3 の結果、4・5 の項目ごとの「問題なし」か違い、気づいたこと。
+  スクリーンショットは貼らず、違いだけを文で。コンピュータ名・ユーザー名・IP・パスのユーザー名は伏せ字にする
 
 ### 回答
 
