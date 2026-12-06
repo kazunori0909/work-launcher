@@ -16,6 +16,10 @@
 - YouTube などネットの動画は埋め込まない。外部への通信と CSP をゆるめることが要り、社内やオフラインの環境では出ないため。
   開くなら `url`・`open` で足りる（由来: [Phase 37](archive/phase37-display-items/PLAN.md)）。
   手元のフォルダの動画は `gallery` で並べて再生する。外部へ通信しないので、CSP は `wl-file:` を足すだけで済む（由来: [Phase 43](archive/phase43-gallery/PLAN.md)）
+- ランチャーのフォルダの外のファイルを読めるのは、書いた人が自分で指すパス（`image`・`gallery` など）だけにする。
+  md・html の画像は中身を細かく見ないまま置かれがちなので、ランチャーのフォルダの中と `https` に限る（由来: [Phase 48](archive/phase48-image-outside-folder/PLAN.md)）
+- `image` のパスは他のパスの項目と同じに読む（相対は `${launcherDir}` 起点、`/` 始まりは OS の絶対パス）。
+  `/` 始まりは以前ランチャーのフォルダ起点だった。相対を `${workDir}` 起点にして gallery と揃える案は、ポータブル版で `cwd` を変えた案件の相対パスがずれるため採らない（由来: [Phase 48](archive/phase48-image-outside-folder/PLAN.md)）
 
 ## 実行とスクリプト
 
