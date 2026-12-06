@@ -1,4 +1,4 @@
-import type { SystemInfo } from '../../../src/core/info/info'
+import type { SystemInfo } from '../../../src/core/info/types'
 import { t } from '../../../src/core/i18n'
 import type { Lang } from '../../../src/core/i18n'
 import type { ConsoleRule } from '../../../src/core/console/rules'

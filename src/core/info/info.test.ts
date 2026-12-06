@@ -1,28 +1,32 @@
 import { describe, expect, it } from 'vitest'
 import {
   extractVersion,
-  formatBytes,
-  gpuLabel,
-  infoSections,
-  infoText,
   isUsefulIpv4,
-  languageLabel,
-  memoryModulesLabel,
-  nvidiaDriverVersion,
   parseDisplays,
   parseKeyValues,
   parseImageMountPoints,
   parseMount,
-  parseRegistryPath,
-  parseWindowsInfo,
-  registryDefaultName,
-  sectionText,
   selectDrives,
   toolResult,
-  toolVersionLabel,
   usedMemoryFromVmStat
-} from './info'
-import type { SystemInfo } from './info'
+} from './parse'
+import {
+  nvidiaDriverVersion,
+  parseRegistryPath,
+  parseWindowsInfo,
+  registryDefaultName
+} from './windows'
+import {
+  formatBytes,
+  gpuLabel,
+  infoSections,
+  infoText,
+  languageLabel,
+  memoryModulesLabel,
+  sectionText,
+  toolVersionLabel
+} from './labels'
+import type { SystemInfo } from './types'
 import { builtinToolCommand, isUnsupportedTool, toolDisplayName } from './builtinTools'
 
 it('parseKeyValues: sw_vers の出力', () => {

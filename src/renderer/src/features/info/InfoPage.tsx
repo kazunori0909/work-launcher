@@ -7,8 +7,8 @@ import {
   systemGroups,
   toolVersionLabel,
   VULN_INFO_URL
-} from '../../../../core/info/info'
-import type { InfoSection, InfoSectionKey, SystemInfo } from '../../../../core/info/info'
+} from '../../../../core/info/labels'
+import type { InfoSection, InfoSectionKey, SystemInfo } from '../../../../core/info/types'
 import { EmbedContext } from '../embed/embedContext'
 import { Icon } from '../../shared/ui/Icon'
 import { UpdateBar } from '../update/UpdateBar'

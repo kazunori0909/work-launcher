@@ -1,26 +1,17 @@
-import { useCallback, useContext, useEffect, useRef, useState } from 'react'
-import {
-  LOCAL_STATUS_INTERVAL,
-  LOG_COUNT,
-  repoHostName,
-  repoName,
-  repoWebUrl
-} from '../../../../core/git/git'
-import type {
-  GitCommit,
-  GitOpenTarget,
-  GitRepoStatus,
-  GitRunAction
-} from '../../../../core/git/git'
+import { useContext, useState } from 'react'
+import { LOG_COUNT, repoHostName, repoName, repoWebUrl } from '../../../../core/git/git'
+import type { GitCommit, GitRepoStatus } from '../../../../core/git/git'
 import { isDisabled } from '../../../../core/page/itemState'
 import type { Item } from '../../../../core/page/types'
 import { DisabledContext } from '../page/disabledContext'
-import { askConfirm } from '../../shared/confirm'
 import { GitLogDialog } from './GitLogDialog'
 import type { GitTool } from '../page/pageContext'
 import { Icon } from '../../shared/ui/Icon'
 import { SelectContext } from '../page/selectContext'
 import { t } from '../../../../core/i18n'
+import { PopupMenu } from './PopupMenu'
+import type { MenuEntry } from './PopupMenu'
+import { useGitRepos } from './useGitRepos'
 
 type GitItem = Extract<Item, { kind: 'git' }>
 
@@ -34,22 +25,16 @@ interface Props {
   onError(message: string): void
 }
 
-/** 実行中の操作（行の位置 → runId） */
-type Busy = Record<number, number>
-
-/**
- * git 項目の表。表示している間は手元の状態を一定間隔で取り直し、fetch が 0 でなければ
- * その間隔でサーバーの状態も取りに行く。操作が終わったとき・ウィンドウに戻ったときも取り直す
- */
+/** git 項目の表。状態の取得と操作は useGitRepos にある */
 export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): React.JSX.Element {
   const disabled = isDisabled(useContext(DisabledContext), useContext(SelectContext).values, item)
-  const [repos, setRepos] = useState<GitRepoStatus[]>()
-  const [busy, setBusyState] = useState<Busy>({})
-  const busyRef = useRef<Busy>({})
-  const setBusy = (next: Busy): void => {
-    busyRef.current = next
-    setBusyState(next)
-  }
+  const { repos, busy, refresh, runAction, open, runTool, loadLog, loadBranches } = useGitRepos({
+    item,
+    pageId,
+    path,
+    fetch,
+    onError
+  })
   /** 開いている一覧（ブランチ、または隠している操作）。行の位置と出す位置 */
   const [menu, setMenu] = useState<{
     kind: 'branch' | 'more'
@@ -60,92 +45,12 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
   }>()
   /** 開いている履歴 */
   const [log, setLog] = useState<{ title: string; commits: GitCommit[] }>()
-  const key = `${pageId}/${path.join('.')}`
-  const keyRef = useRef(key)
-  keyRef.current = key
 
-  const refresh = useCallback(
-    async (fetch: boolean) => {
-      const r = await window.launcher.gitStatus(pageId, path, fetch)
-      // 取っている間にページが変わったら捨てる
-      if (keyRef.current !== `${pageId}/${path.join('.')}`) return
-      if ('error' in r) onError(r.error)
-      else setRepos(r.repos)
-    },
-    // path は描くたびに新しい並びになるので、key で見る
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [key, onError]
-  )
-
-  useEffect(() => {
-    setRepos(undefined)
-    void refresh(fetch > 0)
-    const local = setInterval(() => {
-      if (document.visibilityState === 'visible') void refresh(false)
-    }, LOCAL_STATUS_INTERVAL)
-    const remote =
-      fetch > 0
-        ? setInterval(() => {
-            if (document.visibilityState === 'visible') void refresh(true)
-          }, fetch * 1000)
-        : undefined
-    const onFocus = (): void => void refresh(false)
-    window.addEventListener('focus', onFocus)
-    return () => {
-      clearInterval(local)
-      if (remote) clearInterval(remote)
-      window.removeEventListener('focus', onFocus)
-    }
-  }, [refresh, fetch])
-
-  // 操作の実行が終わったら、その行を使えるようにして状態を取り直す
-  useEffect(
-    () =>
-      window.launcher.onRunEvent((event) => {
-        if (event.type !== 'exit') return
-        const cur = busyRef.current
-        const index = Object.entries(cur).find(([, id]) => id === event.runId)?.[0]
-        if (index === undefined) return
-        const next = { ...cur }
-        delete next[Number(index)]
-        setBusy(next)
-        void refresh(false)
-      }),
-    [refresh]
-  )
-
-  const name = (index: number): string => {
-    const repo = item.repos[index]
-    return repoName(repo)
-  }
-
-  const runAction = async (index: number, action: GitRunAction, branch?: string): Promise<void> => {
-    const message =
-      action === 'reset'
-        ? t().git.confirmReset(name(index))
-        : action === 'resetClean'
-          ? t().git.confirmResetClean(name(index))
-          : undefined
-    if (message !== undefined && !(await askConfirm(message))) return
-    const r = await window.launcher.gitRun(pageId, path, index, action, branch)
-    if ('error' in r) onError(`${name(index)}: ${r.error}`)
-    else setBusy({ ...busyRef.current, [index]: r.runId })
-  }
-
-  const open = async (index: number, target: GitOpenTarget): Promise<void> => {
-    const r = await window.launcher.gitOpen(pageId, path, index, target)
-    if (r.error) onError(`${name(index)}: ${r.error}`)
-  }
-
-  const runTool = async (index: number, tool: number): Promise<void> => {
-    const r = await window.launcher.gitTool(pageId, path, index, tool)
-    if (r.error) onError(`${name(index)}: ${r.error}`)
-  }
+  const name = (index: number): string => repoName(item.repos[index])
 
   const showLog = async (index: number): Promise<void> => {
-    const r = await window.launcher.gitLog(pageId, path, index)
-    if ('error' in r) onError(`${name(index)}: ${r.error}`)
-    else setLog({ title: t().git.logTitle(name(index)), commits: r.commits })
+    const r = await loadLog(index)
+    if (r) setLog(r)
   }
 
   const isOpen = (kind: 'branch' | 'more', index: number): boolean =>
@@ -159,9 +64,8 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
 
   const showBranches = async (index: number, anchor: HTMLElement): Promise<void> => {
     if (isOpen('branch', index)) return setMenu(undefined)
-    const r = await window.launcher.gitBranches(pageId, path, index)
-    if ('error' in r) return onError(`${name(index)}: ${r.error}`)
-    setMenu({ kind: 'branch', index, branches: r.branches, ...below(anchor) })
+    const branches = await loadBranches(index)
+    if (branches) setMenu({ kind: 'branch', index, branches, ...below(anchor) })
   }
 
   const showMore = (index: number, anchor: HTMLElement): void => {
@@ -367,77 +271,6 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
         />
       )}
       {log && <GitLogDialog {...log} onClose={() => setLog(undefined)} />}
-    </div>
-  )
-}
-
-/** 一覧の1行（'sep' は区切りの線） */
-type MenuEntry =
-  { label: string; icon?: string; checked?: boolean; disabled?: boolean; onPick(): void } | 'sep'
-
-/**
- * ボタンの下に重ねる一覧（ブランチ・隠している操作）。外を押す・Esc・スクロール・選ぶで閉じる。
- * branch のときは選んでいる印の欄を付け、等幅で出す
- */
-function PopupMenu(props: {
-  left: number
-  top: number
-  branch: boolean
-  items: MenuEntry[]
-  onClose(): void
-}): React.JSX.Element {
-  const { left, top, branch, items, onClose } = props
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const onDown = (e: PointerEvent): void => {
-      if (!ref.current?.contains(e.target as Node)) onClose()
-    }
-    const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') onClose()
-    }
-    const onMove = (e: Event): void => {
-      if (!ref.current?.contains(e.target as Node)) onClose()
-    }
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    window.addEventListener('scroll', onMove, true)
-    window.addEventListener('resize', onClose)
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-      window.removeEventListener('scroll', onMove, true)
-      window.removeEventListener('resize', onClose)
-    }
-  }, [onClose])
-  return (
-    <div
-      className={branch ? 'git-menu git-menu-branch' : 'git-menu'}
-      role="menu"
-      ref={ref}
-      style={{ left, top }}
-    >
-      {items.map((m, n) =>
-        m === 'sep' ? (
-          <hr key={n} />
-        ) : (
-          <button
-            key={n}
-            role={branch ? 'menuitemradio' : 'menuitem'}
-            aria-checked={branch ? m.checked : undefined}
-            disabled={m.disabled}
-            onClick={() => {
-              onClose()
-              m.onPick()
-            }}
-          >
-            {branch && (
-              <span className="git-menu-check">{m.checked && <Icon name="check" size={14} />}</span>
-            )}
-            {m.icon && <Icon name={m.icon} size={14} />}
-            {m.label}
-          </button>
-        )
-      )}
     </div>
   )
 }
