@@ -7,6 +7,7 @@
 - sounds で wav 以外の形式（mp3・ogg・m4a・flac・opus・aac）が鳴るか（→ archive/phase45）
 - git の履歴のダイアログがダークテーマで崩れないか（→ archive/phase40）
 - Steam の入っていない Windows で、Info の steam が「未インストール」と出るか（→ archive/phase21）
+- 体験ページの git で、チャットの欄をスクロールすると「…」の一覧が閉じる（→ archive/phase49）
 
 ## 方針
 
@@ -37,3 +38,9 @@
 
 - `examples/sample/sounds/formats/` に、`jingle.wav` を書き出した m4a・aac・flac を置く（macOS の `afconvert` で作れる）
 - mp3・ogg・opus は ffmpeg が要るので、別の機会に足す
+
+### 2026-12-07: git の「…」の一覧は、ボタンが動くスクロールのときだけ閉じる
+
+- 体験ページのチャットの欄をスクロールすると一覧が閉じていた（チャットは新しい吹き出しで自分でもスクロールする）
+- 一覧は画面に固定して出すので、閉じるのはボタンが動く（スクロールした枠がボタンを含む）ときだけでよい
+- 直すのはアプリと共通の PopupMenu。アプリにはボタンを含まない枠が無いので、見た目に変わるのは体験ページだけ

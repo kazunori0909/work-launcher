@@ -6,17 +6,19 @@ export type MenuEntry =
   { label: string; icon?: string; checked?: boolean; disabled?: boolean; onPick(): void } | 'sep'
 
 /**
- * ボタンの下に重ねる一覧（ブランチ・隠している操作）。外を押す・Esc・スクロール・選ぶで閉じる。
+ * ボタンの下に重ねる一覧（ブランチ・隠している操作）。外を押す・Esc・選ぶと、ボタンが動くスクロールで閉じる
+ * （画面に固定して出すので、ボタンが動くと離れる。ボタンを含まない枠のスクロールでは閉じない）。
  * branch のときは選んでいる印の欄を付け、等幅で出す
  */
 export function PopupMenu(props: {
+  anchor: HTMLElement
   left: number
   top: number
   branch: boolean
   items: MenuEntry[]
   onClose(): void
 }): React.JSX.Element {
-  const { left, top, branch, items, onClose } = props
+  const { anchor, left, top, branch, items, onClose } = props
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onDown = (e: PointerEvent): void => {
@@ -26,7 +28,7 @@ export function PopupMenu(props: {
       if (e.key === 'Escape') onClose()
     }
     const onMove = (e: Event): void => {
-      if (!ref.current?.contains(e.target as Node)) onClose()
+      if (e.target instanceof Node && e.target.contains(anchor)) onClose()
     }
     document.addEventListener('pointerdown', onDown)
     document.addEventListener('keydown', onKey)
@@ -38,7 +40,7 @@ export function PopupMenu(props: {
       window.removeEventListener('scroll', onMove, true)
       window.removeEventListener('resize', onClose)
     }
-  }, [onClose])
+  }, [anchor, onClose])
   return (
     <div
       className={branch ? 'git-menu git-menu-branch' : 'git-menu'}
