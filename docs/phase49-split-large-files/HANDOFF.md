@@ -4,7 +4,7 @@
 
 ## 2026-12-06 22:30 mac → win: v0.9.0 からの変更で、Windows の動作が変わっていないか
 
-- 状態: 回答済み
+- 状態: 完了
 - 関連: docs/archive/phase46〜48 の PLAN.md、このフォルダの PLAN.md の「分け方」
 
 ### 依頼
@@ -109,3 +109,28 @@ v0.9.0 と比べて、意図していない違いは見つからなかった。
 
 **6. v0.9.0 との比較**: 上の Info・エラーの数・ブランチの一覧・image を v0.9.0 で同じように見た。
 違いは image のパスの読み方だけだった。
+
+## 2026-12-06 23:08 mac → win: `/` 始まりのパスの警告が Windows で出るか
+
+- 状態: 依頼中
+- 関連: PLAN.md の「2026-12-06: Windows の `/` 始まりのパスは、読み方を変えずに警告を出す」、前の依頼の回答の 5
+
+### 依頼
+
+- 背景: 前の回答を受けて、Windows で `/` か `\` 1つで始まるパスを書くと、「設定の問題」に警告を出すようにした（読み方は変えない）。
+  対象はパスを書く欄すべて（`cwd`・`style`・`scripts`・`include`・`scm.root`・種類キーの値・git の `dir`）。
+  `\\server\share` の UNC と、`${workDir}/…` のような変数で始まるものには出さない。Mac では警告が出ないので、まだ見ていない
+- やってほしいこと:
+  1. `git pull` のあと、`npm run lint`・`npm run typecheck`・`npx vitest run` が通るか
+  2. `npx electron-vite build` のあと、`examples/sample` をスクラッチパッドにコピーし、次を書いて `/run-app` で開く
+     - `config.yaml` の最上位に `cwd: /work-test`
+     - ページの項目に `- open: /docs/a.pdf`・`- image: \img\a.png`・`- image: ${workDir}/a.png`・`- open: \\server\share`（UNC。開かなくてよい）
+     - git の項目の repo に `dir: /repo-test`
+  3. 「設定の問題」を開き、警告の数と文言を見る。期待は `/work-test`・`/docs/a.pdf`・`\img\a.png`・`/repo-test` の4件で、
+     `${workDir}/a.png` と UNC には出ない
+  4. ヘルプの「設定ファイルの編集」→「パスの書き方」の節と、「エラーが出たとき」→「設定の問題」の1行が、日本語・英語で崩れずに出るか
+- 返してほしいもの: 1 の結果、3 の警告の一覧（文言はそのまま）、4 で気になったところ。パスのユーザー名は伏せ字にする
+
+### 回答
+
+（受けた側が書く）
