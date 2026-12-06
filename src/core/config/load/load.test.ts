@@ -107,6 +107,8 @@ pages:
       '項目 gallery: gallery の /shots',
       'scm: root の /repos'
     ])
+    // 先頭の文字は書いたとおりに案内する
+    expect(win.diagnostics[1].message).toContain('先頭の \\ を外すか')
     expect((await loadFiles(files, 'darwin')).diagnostics).toEqual([])
   })
 

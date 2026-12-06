@@ -160,12 +160,12 @@ pages:
         separate folders with either <code>/</code> or <code>\</code>.
       </p>
       <Table
-        plain
         head={['How it is written', 'Where it points']}
         rows={[
-          ['docs/spec.xlsx, ./docs/spec.xlsx', 'Relative to that folder'],
-          ['${launcherDir}/docs, ${workDir}/docs', "From the variable's folder (see Variables)"],
-          ['C:\\share\\spec.xlsx, \\\\server\\share', 'Absolute path on Windows'],
+          ['docs/spec.xlsx', 'Relative to that folder (./docs/spec.xlsx is the same)'],
+          ['${workDir}/docs', "From the variable's folder (see Variables)"],
+          ['C:\\share\\spec.xlsx', 'Absolute path on Windows'],
+          ['\\\\server\\share', 'Shared folder on Windows'],
           ['/Volumes/share/spec.xlsx', 'Absolute path on Mac']
         ]}
       />

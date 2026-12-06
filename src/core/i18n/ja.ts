@@ -60,7 +60,7 @@ export const ja = {
       `buttons に置けるのはボタンになる項目だけです（${kind} は置けません）`,
     itemNotMap: '項目はキーと値の組で書いてください',
     driveRoot: (where: string, key: string, value: string) =>
-      `${where}: ${key} の ${value} は、いまのドライブの直下を指します。相対パスにするなら、先頭の / を外すか ./ にしてください`,
+      `${where}: ${key} の ${value} は、いまのドライブの直下を指します。相対パスにするなら、先頭の ${value[0]} を外すか ./ にしてください`,
     noTypeKey: (keys: readonly string[]) => `種類キーがありません（${keys.join(' / ')}）`,
     manyTypeKeys: (keys: readonly string[]) => `種類キーが複数あります: ${keys.join(', ')}`,
     execPair: (keys: readonly string[]) => `併記できるのは bat と sh だけです: ${keys.join(', ')}`,

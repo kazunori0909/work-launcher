@@ -160,12 +160,12 @@ pages:
         のどちらでも書けます。
       </p>
       <Table
-        plain
         head={['書き方', '指す所']}
         rows={[
-          ['docs/spec.xlsx・./docs/spec.xlsx', '数え始める所からの相対'],
-          ['${launcherDir}/docs・${workDir}/docs', '変数のフォルダから（「変数」の章）'],
-          ['C:\\share\\spec.xlsx・\\\\server\\share', 'Windows の絶対パス'],
+          ['docs/spec.xlsx', '数え始める所からの相対（./docs/spec.xlsx も同じ）'],
+          ['${workDir}/docs', '変数のフォルダから（「変数」の章）'],
+          ['C:\\share\\spec.xlsx', 'Windows の絶対パス'],
+          ['\\\\server\\share', 'Windows の共有フォルダ'],
           ['/Volumes/share/spec.xlsx', 'Mac の絶対パス']
         ]}
       />

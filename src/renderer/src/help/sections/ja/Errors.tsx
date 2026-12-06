@@ -1,5 +1,5 @@
 import { t } from '../../../../../core/i18n'
-import { Callout, Code, SampleView, Table } from '../../parts'
+import { Callout, Code, SampleView, Sentences, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 import type { Example } from '../../examples'
 
@@ -63,10 +63,10 @@ title: メイン           # ○
   lable: デプロイ
   # 無いアイコン → アイコンが出ない
   icon: rockett`}</Code>
-      <p>
-        Windows で <code>/</code>{' '}
-        から始まるパスを書いたときも、ここに警告が出ます（「設定ファイルの編集」の章の「パスの書き方」）。
-      </p>
+      <Sentences>
+        Windows で <code>/</code> から始まるパスを書いたときも、ここに警告が出ます。
+        書き方は「設定ファイルの編集」の章の「パスの書き方」にあります。
+      </Sentences>
       <Callout kind="warning">
         「設定の問題」は畳まれていて目立ちません。ボタンが書いたとおりに出ないときは、開いて確かめてください。
       </Callout>
