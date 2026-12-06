@@ -10,9 +10,10 @@ import { itemAt, walkItems } from '../../core/page/items'
 import { loadConsoleRules, loadProject, PROJECT_FILE } from '../../core/config/load'
 import type { ReadFile } from '../../core/config/load'
 import type { Diagnostic, MarkdownFile, Project, ProjectView } from '../../core/config/types'
-import type { GalleryListing, GallerySection } from '../../core/media/types'
+import type { GalleryListing, GallerySection, ImageFile } from '../../core/media/types'
 import type { Item, Page } from '../../core/page/types'
 import { expandVariables } from '../../core/config/expand'
+import { isUrl } from '../../core/embed/links'
 import { resolveConfigPath, variableContext } from '../../core/config/variables'
 import { t } from '../../core/i18n'
 
@@ -67,7 +68,15 @@ export async function loadProjectView(launcherDir: string | undefined): Promise<
   // 案件が決まらなければ、画面は開始画面を出す
   if (!launcherDir) {
     return {
-      view: { platform, css: [], consoleRules: [], mdfiles: {}, galleries: {}, diagnostics: [] },
+      view: {
+        platform,
+        css: [],
+        consoleRules: [],
+        mdfiles: {},
+        images: {},
+        galleries: {},
+        diagnostics: []
+      },
       files: []
     }
   }
@@ -81,6 +90,7 @@ export async function loadProjectView(launcherDir: string | undefined): Promise<
   const consoleRules = await loadConsoleRules(launcherDir, read)
   diagnostics.push(...consoleRules.diagnostics)
   const mdfiles = project ? await readMdfiles(project, launcherDir, read, diagnostics) : {}
+  const images = project ? await readImages(project, launcherDir, files) : {}
   const galleries = project ? await readGalleries(project, launcherDir, files, diagnostics) : {}
   return {
     view: {
@@ -91,6 +101,7 @@ export async function loadProjectView(launcherDir: string | undefined): Promise<
       css,
       consoleRules: consoleRules.rules,
       mdfiles,
+      images,
       galleries,
       diagnostics
     },
@@ -130,6 +141,32 @@ async function readMdfiles(
     }
   }
   return mdfiles
+}
+
+/**
+ * image 項目のファイルの場所を決める。相対パスは launcherDir 起点で、フォルダの外も指せる（書いた人が指したファイルのため）。
+ * ファイルは watched に足し、変わったら読み直す
+ */
+async function readImages(
+  project: Project,
+  launcherDir: string,
+  watched: Set<string>
+): Promise<Record<string, ImageFile>> {
+  const images: Record<string, ImageFile> = {}
+  for (const page of project.pages) {
+    for (const item of walkItems(page.items)) {
+      if (item.kind !== 'image' || item.path in images || isUrl(item.path)) continue
+      const ctx = variableContext(project, launcherDir, process.env, page, item)
+      const file = resolveConfigPath(expandVariables(item.path, ctx).value, launcherDir)
+      watched.add(file)
+      const mtime = await stat(file).then(
+        (s) => (s.isFile() ? s.mtimeMs : 0),
+        () => 0
+      )
+      images[item.path] = { id: Object.keys(images).length, file, mtime }
+    }
+  }
+  return images
 }
 
 /** フォルダの中身。無い・フォルダでない・読めないときは undefined */

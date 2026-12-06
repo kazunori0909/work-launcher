@@ -380,6 +380,7 @@ function Demo({ lang }: { lang: Lang }): React.JSX.Element {
   const embed = useMemo<EmbedContextValue>(
     () => ({
       mdfiles: {},
+      images: {},
       galleries,
       fileUrl: mediaFileUrl,
       openSchemes: DEFAULT_OPEN_SCHEMES,

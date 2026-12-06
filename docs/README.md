@@ -74,6 +74,7 @@
 | 45  | サウンド ✅         | フォルダの音声を並べて聞く             |
 | 46  | 細かい修正 ✅       | 使っていて気づいた小さな直し           |
 | 47  | フォルダ構成 ✅     | core・main・画面を機能ごとに分ける     |
+| 48  | 外の画像 ✅         | image でフォルダの外の画像を出す       |
 
 ## 次に扱う候補
 
@@ -82,7 +83,7 @@
 
 - 設定ファイルの JSON Schema を作り、エディタで補完と誤りの指摘を出す（Phase 11 の C のあとが作りやすい）（→ phase11）
 - eslint 10 に上げる。eslint-plugin-react が対応してから（Dependabot の PR を 2026-11 に閉じた）（→ phase12）
-- TypeScript 7 に上げる。lint が通らない（typescript-eslint の対応待ちと思われる）（→ phase12）
+- TypeScript 7.1 に上げる。7.1 RC では型チェック・テストは直さずに通るが、lint は typescript-eslint 8.74 が止める（peer は `<6.1.0`。対応は typescript-eslint#10940）。正式版と typescript-eslint の対応がそろってから（2026-12）（→ phase12）
 - Electron 46（安定版は 2027-01 予定、Node 26 入り）に上げ、`@types/node` も 26 にする（2026-11）
 - Dependabot #1（minimatch の DoS、開発用の依存のみ）の残り。electron-builder が minimatch 11 に上げたら更新で消す（27 alpha でも ^10、2026-11）
 - ギャラリーの並べ方に一覧（list）・モザイクを足す。PDF などは OS のサムネイルを出す（→ phase43）

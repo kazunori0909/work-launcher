@@ -1,12 +1,14 @@
 import { createContext } from 'react'
 import { DEFAULT_OPEN_SCHEMES } from '../../../../core/open/schemes'
 import { galleryFileUrl } from '../../../../core/embed/links'
-import type { GalleryFile, GalleryListing } from '../../../../core/media/types'
+import type { GalleryFile, GalleryListing, ImageFile } from '../../../../core/media/types'
 import type { MarkdownFile } from '../../../../core/config/types'
 
 export interface EmbedContextValue {
   /** mdfile に書いたパスごとの中身 */
   mdfiles: Record<string, MarkdownFile>
+  /** image に書いたパスごとのファイル（ヘルプの見本・体験ページでは空） */
+  images: Record<string, ImageFile>
   /** gallery 項目の中身（鍵は galleryKey） */
   galleries: Record<string, GalleryListing>
   /** gallery・sounds のファイルの URL（アプリは wl-file://gallery。体験ページは Web に置いたファイル） */
@@ -19,6 +21,7 @@ export interface EmbedContextValue {
 
 export const EmbedContext = createContext<EmbedContextValue>({
   mdfiles: {},
+  images: {},
   galleries: {},
   fileUrl: defaultFileUrl,
   onLink: () => {},

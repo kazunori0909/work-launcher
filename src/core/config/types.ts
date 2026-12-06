@@ -4,7 +4,7 @@ import type { Lang } from '../i18n'
 import type { Theme } from '../app/theme'
 import type { ScmConfig } from '../git/types'
 import type { InfoConfig } from '../info/types'
-import type { GalleryListing } from '../media/types'
+import type { GalleryListing, ImageFile } from '../media/types'
 import type { ItemState, Page } from '../page/types'
 
 export interface Project {
@@ -56,6 +56,8 @@ export interface ProjectView {
   remembered?: Record<string, string>
   /** mdfile に書いたパス（未展開）ごとの中身 */
   mdfiles: Record<string, MarkdownFile>
+  /** image に書いたパス（未展開）ごとのファイル。URL は含めない */
+  images: Record<string, ImageFile>
   /** gallery・sounds 項目の中身（鍵は core/media/gallery.ts の galleryKey） */
   galleries: Record<string, GalleryListing>
   diagnostics: Diagnostic[]

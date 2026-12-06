@@ -22,8 +22,12 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
   zoom: false     # do not enlarge on click`}</Code>
       <p>
         Images line up side by side like other items. Two images with <code>width: 50%</code> fit on
-        one line. Without width, the image is shown at its own size. The same images as in md can be
-        shown: files inside the launcher folder and <code>https</code> URLs.
+        one line. Without width, the image is shown at its own size.
+      </p>
+      <p>
+        A relative path is read from the launcher folder. Absolute paths and{' '}
+        <code>{'${workDir}'}</code> also work, so the image may be outside the launcher folder. An{' '}
+        <code>https</code> URL works too. When the file changes, the image is shown again.
       </p>
 
       <h3>Gallery (gallery)</h3>
@@ -56,9 +60,9 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
       <p>
-        Unlike image, the folder may be outside the launcher folder. When files are added to or
-        removed from the folder, the gallery updates. To make a whole page a gallery, put only a
-        gallery on that page. Click the folder name at the top to open the folder.
+        The folder may be outside the launcher folder. When files are added to or removed from the
+        folder, the gallery updates. To make a whole page a gallery, put only a gallery on that
+        page. Click the folder name at the top to open the folder.
       </p>
       <Fold title="Details">
         <p>

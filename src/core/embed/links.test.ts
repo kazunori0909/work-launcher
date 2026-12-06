@@ -3,6 +3,9 @@ import {
   dirOf,
   galleryFileUrl,
   galleryPathFromUrl,
+  imageFileUrl,
+  imageIdFromUrl,
+  isUrl,
   pathFromFileUrl,
   resolveAsset,
   resolveLink
@@ -88,5 +91,30 @@ describe('galleryFileUrl', () => {
     })
     expect(galleryPathFromUrl('wl-file://project/a.png')).toBeUndefined()
     expect(galleryPathFromUrl('wl-file://gallery/x/a.png')).toBeUndefined()
+  })
+})
+
+describe('imageFileUrl', () => {
+  it('番号に戻せる。更新日時の ? は落とす', () => {
+    const url = imageFileUrl(2, 1700000000000.5)
+    expect(url).toBe('wl-file://image/2?v=1700000000001')
+    expect(imageIdFromUrl(url)).toBe(2)
+    expect(imageIdFromUrl('wl-file://image/2')).toBe(2)
+  })
+
+  it('ほかの URL は undefined', () => {
+    expect(imageIdFromUrl('wl-file://image/2/a.png')).toBeUndefined()
+    expect(imageIdFromUrl('wl-file://image/x')).toBeUndefined()
+    expect(imageIdFromUrl('wl-file://project/2')).toBeUndefined()
+  })
+})
+
+describe('isUrl', () => {
+  it('スキーム付きだけ。ドライブ名やパスは含めない', () => {
+    expect(isUrl('https://example.com/a.png')).toBe(true)
+    expect(isUrl('data:image/png;base64,AA')).toBe(true)
+    expect(isUrl('C:\\img\\a.png')).toBe(false)
+    expect(isUrl('/img/a.png')).toBe(false)
+    expect(isUrl('${workDir}/a.png')).toBe(false)
   })
 })
