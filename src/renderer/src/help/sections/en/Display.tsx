@@ -90,10 +90,10 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
         example above, write <code>|</code> and start the text on the next line.
       </Callout>
       <p>Clicking a link opens URLs in the browser and files in the default app.</p>
-      <Fold title="How relative paths in links and images are counted">
+      <Fold title="Where relative paths in links and images start from">
         <p>
-          Relative paths in links and images count from the launcher folder; only those in an md
-          file count from that file&apos;s location. Images can be shown only from inside the
+          Relative paths in links and images start from the launcher folder; only those in an md
+          file start from that file&apos;s location. Images can be shown only from inside the
           launcher folder or from <code>https</code> URLs.
         </p>
       </Fold>

@@ -156,7 +156,7 @@ pages:
 
       <h3>Writing paths</h3>
       <p>
-        A relative path counts from the &quot;Relative to&quot; folder in the table above. You can
+        A relative path starts from the &quot;Relative to&quot; folder in the table above. You can
         separate folders with either <code>/</code> or <code>\</code>.
       </p>
       <Table
@@ -175,7 +175,7 @@ pages:
         remove the leading <code>/</code>.
       </Callout>
       <p>
-        Images inside md and html are the exception: a leading <code>/</code> counts from the
+        Images inside md and html are the exception: a leading <code>/</code> starts from the
         launcher folder.
       </p>
     </>
