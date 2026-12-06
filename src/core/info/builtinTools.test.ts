@@ -11,7 +11,7 @@ import {
   macAppVersion,
   toolCommand
 } from './builtinTools'
-import { extractVersion } from './info'
+import { extractVersion } from './parse'
 
 describe('組み込みのツールの表', () => {
   it('名前は重ならない', () => {

@@ -6,10 +6,10 @@ export function Git(): React.JSX.Element {
     <>
       <p>
         案件で使う git
-        のリポジトリを表に並べ、クローン・pull・ブランチの切り替えをボタンで行います。
+        のリポジトリをテーブルに並べ、クローン・pull・ブランチの切り替えをボタンで行います。
         1行に1つのリポジトリを出し、いまのブランチと状態（変更の数・未送信と未取得のコミット数）を表示します。
       </p>
-      <Code lang="yaml">{`- git: リポジトリ # 表の見出し（省略できる）
+      <Code lang="yaml">{`- git: リポジトリ # テーブルの見出し（省略できる）
   repos:
     - url: https://github.com/org/backend.git
     - url: git@github.com:org/frontend.git
@@ -22,7 +22,7 @@ export function Git(): React.JSX.Element {
           ['url', 'クローン元。https・ssh のどちらでもよい（必須）'],
           ['dir', 'クローンする先のフォルダ名（省略時は URL の最後から .git を除いた名前）'],
           ['branch', '初めてクローンするときのブランチ（省略時はサーバーの既定）'],
-          ['label', '表に出す名前（省略時はフォルダ名）']
+          ['label', 'テーブルに出す名前（省略時はフォルダ名）']
         ]}
       />
       <Callout kind="warning">

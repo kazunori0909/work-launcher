@@ -8,15 +8,16 @@ import {
   parseKeyValues,
   parseImageMountPoints,
   parseMount,
+  selectDrives,
+  usedMemoryFromVmStat
+} from '../../core/info/parse'
+import {
   parseRegistryPath,
   parseWindowsInfo,
   REGISTRY_ENV,
-  selectDrives,
-  usedMemoryFromVmStat,
   windowsInfoScript
-} from '../../core/info/info'
-import type { DriveInfo, SystemInfo, WindowsInfo } from '../../core/info/info'
-import type { InfoConfig } from '../../core/info/types'
+} from '../../core/info/windows'
+import type { DriveInfo, InfoConfig, SystemInfo, WindowsInfo } from '../../core/info/types'
 import type { ProjectView } from '../../core/config/types'
 import type { ViewOf } from '../config/project'
 import { shellPathReady } from '../infra/shellPath'

@@ -75,6 +75,7 @@
 | 46  | 細かい修正 ✅       | 使っていて気づいた小さな直し           |
 | 47  | フォルダ構成 ✅     | core・main・画面を機能ごとに分ける     |
 | 48  | 外の画像 ✅         | image でフォルダの外の画像を出す       |
+| 49  | ファイルの分割 ✅   | 大きいファイル・関数を分ける           |
 
 ## 次に扱う候補
 
@@ -91,10 +92,9 @@
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
 - git の履歴に、ほかのブランチ（`--all`）も出すか決める（→ phase40）
 - git の履歴のダイアログを、ダークテーマで確かめる（→ phase40）
+- 体験ページの git で、チャットの欄をスクロールすると「…」の一覧が閉じる（前からある。2026-12）（→ phase49）
 - Steam の入っていない Windows で、Info の steam が「pattern が一致しません」ではなく「未インストール」と出るか確かめる（→ phase21）
 - 組み込みのツールに pnpm・yarn（corepack の確認ダイアログに注意）・bun・deno・uv・gh・Unity Hub・Visual Studio を足す（→ phase28）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）
 - Windows で Info の「更新」のときにレジストリの PATH を読み直す（いまはアプリを起動し直すまで、入れたツールが見えない）（→ phase28）
-- `core/info/info.ts`（約590行）を、OS の出力を読む処理と画面の文言を作る処理に分ける（→ phase46）
-- GitTable と体験ページの `Demo`（どちらも1関数で約340行）から、状態とデータの取得をフックやファイルに出す（→ phase46）
 - `function` の `wait: true` で受け取る出力に上限が無い。大量に出すコマンドで困る例が出たら考える（→ phase36）

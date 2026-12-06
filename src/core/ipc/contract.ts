@@ -1,7 +1,7 @@
 // メインと画面の IPC の約束。チャンネル名と型はここだけに書き、プリロードとメインはここから作る。
 // 画面とメインの両方から使うため、型と定数だけを置く（node: モジュール・Electron に依存させない）
 import type { GitCommit, GitOpenTarget, GitRepoStatus, GitRunAction } from '../git/git'
-import type { SystemInfo } from '../info/info'
+import type { SystemInfo } from '../info/types'
 import type { ExecKind } from '../run/types'
 import type { ItemState } from '../page/types'
 import type { ProjectView } from '../config/types'

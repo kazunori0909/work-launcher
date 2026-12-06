@@ -13,6 +13,8 @@
   added:
     - ja: '`image` で、ランチャーのフォルダの外の画像も出せるようにしました。絶対パスや `${workDir}` などの変数も書けます。画像のファイルを書き換えると出し直します。'
       en: '`image` can now show images outside the launcher folder. Absolute paths and variables such as `${workDir}` also work. When the image file changes, it is shown again.'
+    - ja: 'Windows で、パスを `/` か `\` で始めたときに「設定の問題」に警告を出すようにしました。Windows ではいまのドライブの直下を指すためです。相対パスにするなら、先頭の `/` を外してください。'
+      en: 'On Windows, a path starting with `/` or `\` now shows a warning in "Settings problems", because it points to the root of the current drive. For a relative path, remove the leading `/`.'
     - ja: '`gallery` の上にフォルダ名とファイルの数を出し、フォルダ名を押すとそのフォルダを開けるようにしました（`sounds` の上の帯と同じです）。'
       en: 'A `gallery` now shows the folder name and the number of files at the top; click the folder name to open the folder (as in the top bar of `sounds`).'
 

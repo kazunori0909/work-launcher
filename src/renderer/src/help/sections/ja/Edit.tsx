@@ -128,11 +128,16 @@ items: [...]`}</Code>
     docs/spec.xlsx`}</Code>
       <Table
         plain
-        head={['書く場所', '数え始める所', '上の例では']}
+        head={['書く場所', '起点', '上の例では']}
         rows={[
           ['コマンド（bat・sh など）', '作業フォルダ', 'project-hoge/'],
           ['open・excel・word・powerpoint', '作業フォルダ', 'project-hoge/'],
-          ['md・style・scripts・include', 'ランチャーのフォルダ', 'work-launcher/（変わらない）'],
+          ['gallery・sounds', '作業フォルダ', 'project-hoge/'],
+          [
+            'md・image・style・scripts・include',
+            'ランチャーのフォルダ',
+            'work-launcher/（変わらない）'
+          ],
           ['cwd そのもの', 'ランチャーのフォルダ', 'work-launcher/（変わらない）']
         ]}
       />
@@ -147,6 +152,31 @@ pages:
       <p>
         <code>cwd</code> を書かなければ、2つは同じフォルダなので違いはありません。ページや項目に{' '}
         <code>cwd</code> を書くと、そこではそちらが作業フォルダになります。
+      </p>
+
+      <h3>パスの書き方</h3>
+      <p>
+        相対パスは、上の表の「起点」のフォルダからのパスです。区切りは <code>/</code> と{' '}
+        <code>\</code> のどちらでも書けます。
+      </p>
+      <Table
+        head={['書き方', '指す所']}
+        rows={[
+          ['docs/spec.xlsx', '起点からの相対パス（./docs/spec.xlsx も同じ）'],
+          ['${workDir}/docs', '変数のフォルダから（「変数」の章）'],
+          ['C:\\share\\spec.xlsx', 'Windows の絶対パス'],
+          ['\\\\server\\share', 'Windows の共有フォルダ'],
+          ['/Volumes/share/spec.xlsx', 'Mac の絶対パス']
+        ]}
+      />
+      <Callout kind="note">
+        Windows では、<code>/</code> か <code>\</code> で始めると、いまのドライブの直下を指します。
+        このときは「設定の問題」に警告が出ます。相対パスにするなら、先頭の <code>/</code>{' '}
+        を外してください。
+      </Callout>
+      <p>
+        md・html の中の画像だけは別で、<code>/</code>{' '}
+        で始めるとランチャーのフォルダが起点になります。
       </p>
     </>
   )

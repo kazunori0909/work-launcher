@@ -135,3 +135,6 @@ export async function mediaListings(): Promise<Record<string, GalleryListing>> {
 export function mediaFileUrl(listing: GalleryListing, file: GalleryFile): string {
   return ASSETS[`${listing.dir}/${file.path}`] ?? ''
 }
+
+export const isMediaTab = (tab: string): tab is MediaTab =>
+  (MEDIA_TABS as readonly string[]).includes(tab)

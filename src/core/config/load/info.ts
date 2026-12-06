@@ -1,5 +1,5 @@
 import { builtinTool } from '../../info/builtinTools'
-import { parseRegistryPath, registryDefaultName } from '../../info/info'
+import { parseRegistryPath, registryDefaultName } from '../../info/windows'
 import type { InfoConfig, InfoRegistry, InfoTool } from '../../info/types'
 import { isObj } from './reader'
 import type { Reader } from './reader'

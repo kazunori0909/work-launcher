@@ -66,6 +66,10 @@ title: Main             # ✓
   lable: Deploy
   # missing icon → no icon is shown
   icon: rockett`}</Code>
+      <p>
+        A path starting with <code>/</code> on Windows also shows a warning here (see &quot;Writing
+        paths&quot; in &quot;Editing the settings&quot;).
+      </p>
       <Callout kind="warning">
         &quot;Settings problems&quot; is collapsed and easy to miss. If a button does not look the
         way you wrote it, open it and check.
