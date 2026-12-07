@@ -159,6 +159,8 @@ export const en: Messages = {
     resetClean: 'Reset all',
     logTip: (n) => `Show history (last ${n})`,
     logTitle: (name) => `History of ${name}`,
+    logAll: 'All branches',
+    logAllTip: 'Also show commits on other branches (local and remote)',
     logClose: 'Close',
     web: (site: string) => `Open in ${site}`,
     folder: 'Open folder',

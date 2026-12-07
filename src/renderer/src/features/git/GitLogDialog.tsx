@@ -19,10 +19,15 @@ const color = (lane: number): string => COLORS[lane % COLORS.length]
 export function GitLogDialog({
   title,
   commits,
+  all,
+  onAllChange,
   onClose
 }: {
   title: string
   commits: GitCommit[]
+  /** ほかのブランチのコミットも出しているか */
+  all: boolean
+  onAllChange(all: boolean): void
   onClose(): void
 }): React.JSX.Element {
   useEffect(() => {
@@ -45,6 +50,14 @@ export function GitLogDialog({
       >
         <div className="git-log-head">
           <span>{title}</span>
+          <label className="git-log-all" data-tooltip={t().git.logAllTip}>
+            <input
+              type="checkbox"
+              checked={all}
+              onChange={(e) => onAllChange(e.currentTarget.checked)}
+            />
+            {t().git.logAll}
+          </label>
           <button
             type="button"
             className="git-log-close"

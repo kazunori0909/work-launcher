@@ -107,11 +107,12 @@ export interface InvokeApi {
     path: number[],
     index: number
   ): Promise<{ branches: string[] } | { error: string }>
-  /** 直近の履歴（LOG_COUNT 件） */
+  /** 直近の履歴（LOG_COUNT 件）。all なら全ブランチ */
   gitLog(
     pageId: string,
     path: number[],
-    index: number
+    index: number,
+    all?: boolean
   ): Promise<{ commits: GitCommit[] } | { error: string }>
   /** リポジトリのフォルダを、ファイラー・ターミナルで開く */
   gitOpen(

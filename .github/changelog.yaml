@@ -10,6 +10,8 @@
   added:
     - ja: Info の組み込みのツールに `pnpm`・`yarn` を足しました。`tools` に名前を書くだけで、バージョンが出ます。
       en: Added `pnpm` and `yarn` to the built-in tools of the Info page. Write the name in `tools` to show the version.
+    - ja: git の「履歴を見る」に「全ブランチ」の切り替えを足しました。入れると、ほかのブランチ（手元・サーバー）のコミットも混ぜて出します。
+      en: Added an "All branches" switch to "Show history" of git. When checked, commits on other branches (local and remote) are also shown.
 
 - version: 0.10.0
   date: 2026-12-06

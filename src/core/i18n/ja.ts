@@ -162,6 +162,8 @@ export const ja = {
     resetClean: '完全に戻す',
     logTip: (n: number) => `履歴を見る（直近 ${n} 件）`,
     logTitle: (name: string) => `${name} の履歴`,
+    logAll: '全ブランチ',
+    logAllTip: 'ほかのブランチ（手元・サーバー）のコミットも出す',
     logClose: '閉じる',
     web: (site: string) => `${site} で開く`,
     folder: 'フォルダを開く',

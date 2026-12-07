@@ -4,6 +4,8 @@ import {
   scmTools,
   commandLine,
   gitRunCommands,
+  LOG_COMMAND,
+  logCommand,
   parseBranches,
   parseLog,
   parseStatus,
@@ -87,6 +89,13 @@ describe('gitRunCommands', () => {
     expect(gitRunCommands('checkout', repo, '/w/app', 'feat/a').commands).toEqual([
       ['git', 'checkout', 'feat/a']
     ])
+  })
+})
+
+describe('logCommand', () => {
+  it('既定はいまのブランチだけ、all なら --all を足す', () => {
+    expect(logCommand(false)).toEqual(LOG_COMMAND)
+    expect(logCommand(true)).toEqual([...LOG_COMMAND, '--all'])
   })
 })
 

@@ -190,6 +190,10 @@ function parseRef(ref: string): GitCommit['refs'][number] {
   return { name: ref, kind: 'branch' }
 }
 
+/** 履歴を取るコマンド。all なら、ほかのブランチ（手元・サーバー）とタグのコミットも混ぜる */
+export const logCommand = (all: boolean): string[] =>
+  all ? [...LOG_COMMAND, '--all'] : LOG_COMMAND
+
 /** LOG_COMMAND の出力を、コミットの並びにする */
 export function parseLog(text: string): GitCommit[] {
   return text
