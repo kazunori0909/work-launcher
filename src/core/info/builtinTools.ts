@@ -30,6 +30,8 @@ export interface BuiltinTool {
    * command -v で path が見つかり、check が失敗したら、呼ばずに未インストールとする
    */
   macStub?: { path: string; check: [command: string, ...args: string[]] }
+  /** command に足す環境変数 */
+  env?: Record<string, string>
 }
 
 /** cmd.exe から動かす PowerShell。script には二重引用符を使わない */
@@ -66,6 +68,12 @@ export const macAppVersion = (app: string, bundleId: string): string =>
   `v "/Applications/${app}.app" || v "$HOME/Applications/${app}.app" || ` +
   `v "$(mdfind "kMDItemCFBundleIdentifier == '${bundleId}'" 2>/dev/null | head -n 1)"`
 
+/**
+ * corepack の入れたシム（pnpm・yarn）は、案件で決めたバージョンが手元に無いと、ダウンロードの確認を出して待つ。
+ * 確認を出さず、Info を開いただけでダウンロードもしない（手元に無ければ取れない）
+ */
+const COREPACK_ENV = { COREPACK_ENABLE_DOWNLOAD_PROMPT: '0', COREPACK_ENABLE_NETWORK: '0' }
+
 /** git・python3 のスタブの本体はコマンドライン・デベロッパツール */
 const XCODE_CHECK: [string, ...string[]] = ['xcode-select', '-p']
 
@@ -95,6 +103,8 @@ export const BUILTIN_TOOLS: BuiltinTool[] = [
   },
   { name: 'node', help: 'Node.js', command: 'node --version', pattern: 'v?(\\S+)' },
   { name: 'npm', help: 'npm', command: 'npm --version' },
+  { name: 'pnpm', help: 'pnpm', command: 'pnpm --version', env: COREPACK_ENV },
+  { name: 'yarn', help: 'Yarn', command: 'yarn --version', env: COREPACK_ENV },
   {
     name: 'python',
     help: {
@@ -242,13 +252,15 @@ export function isUnsupportedTool(name: string, platform: string): boolean {
 export interface ToolCommand {
   command: string
   pattern?: string
+  env?: Record<string, string>
 }
 
 /** 組み込みのツールのバージョンの取り方 */
 export function builtinToolCommand(name: string, platform: string): ToolCommand | undefined {
   const tool = builtinTool(name)
   const command = tool && commandFor(tool, platform)
-  return command ? { command, pattern: tool.pattern } : undefined
+  if (!command) return undefined
+  return { command, pattern: tool.pattern, ...(tool.env && { env: tool.env }) }
 }
 
 /**
@@ -258,7 +270,7 @@ export function builtinToolCommand(name: string, platform: string): ToolCommand 
 export function toolCommand(tool: InfoTool, platform: string): ToolCommand | undefined {
   if (tool.command) return { command: tool.command, pattern: tool.pattern }
   const builtin = builtinToolCommand(tool.name, platform)
-  return builtin && { command: builtin.command, pattern: tool.pattern ?? builtin.pattern }
+  return builtin && { ...builtin, pattern: tool.pattern ?? builtin.pattern }
 }
 
 /** 表示名。組み込みの名前は、取り方を上書きしても製品名で出す */

@@ -24,10 +24,12 @@ export const run = (
 export const runShell = (
   command: string,
   cwd: string | undefined,
-  timeout = 10000
+  timeout = 10000,
+  env?: NodeJS.ProcessEnv
 ): Promise<Output> =>
   new Promise((resolve) => {
-    exec(command, { cwd, timeout, encoding: 'utf8', windowsHide: true }, (err, stdout, stderr) =>
+    const options = { cwd, timeout, windowsHide: true, env: env && { ...process.env, ...env } }
+    exec(command, { ...options, encoding: 'utf8' }, (err, stdout, stderr) =>
       resolve({ ok: !err, text: `${stdout ?? ''}${stderr ?? ''}` })
     )
   })

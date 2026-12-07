@@ -73,6 +73,24 @@ describe('設定での上書き（toolCommand）', () => {
   })
 })
 
+describe('corepack のシム（pnpm・yarn）', () => {
+  const env = { COREPACK_ENABLE_DOWNLOAD_PROMPT: '0', COREPACK_ENABLE_NETWORK: '0' }
+
+  it('確認を出さず、ダウンロードもしない環境変数を付けて動かす', () => {
+    for (const name of ['pnpm', 'yarn']) {
+      for (const platform of ['win32', 'darwin', 'linux']) {
+        expect(builtinToolCommand(name, platform)).toEqual({ command: `${name} --version`, env })
+      }
+    }
+    expect(builtinToolCommand('npm', 'darwin')?.env).toBeUndefined()
+  })
+
+  it('pattern だけの上書きでは環境変数を残し、command を書けば付けない', () => {
+    expect(toolCommand({ name: 'pnpm', pattern: '(\\d+)' }, 'darwin')?.env).toEqual(env)
+    expect(toolCommand({ name: 'pnpm', command: 'pnpm -v' }, 'darwin')?.env).toBeUndefined()
+  })
+})
+
 describe('組み込みの pattern で実際の出力から抜き出す', () => {
   const version = (name: string, output: string): string | undefined =>
     extractVersion(output, builtinToolCommand(name, 'darwin')!.pattern)
