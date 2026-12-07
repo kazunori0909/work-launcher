@@ -89,7 +89,6 @@
 - Electron 46（安定版は 2027-01 予定、Node 26 入り）に上げ、`@types/node` も 26 にする（2026-11）
 - Dependabot #1（minimatch の DoS、開発用の依存のみ）の残り。electron-builder が minimatch 11 に上げたら更新で消す（27 alpha でも ^10、2026-11）
 - ギャラリーの並べ方に一覧（list）・モザイクを足す。PDF などは OS のサムネイルを出す（→ phase43）
-- sounds の mp3・ogg・opus の見本を `examples/sample/sounds/formats/` に足し、実機で確かめる。見本づくりに ffmpeg が要る（→ phase50）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
 - git の履歴に、ほかのブランチ（`--all`）も出すか決める（→ phase40）
 - 組み込みのツールに pnpm・yarn（corepack の確認ダイアログに注意）・bun・deno・uv・gh・Unity Hub・Visual Studio を足す（→ phase28）

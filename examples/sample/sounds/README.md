@@ -2,4 +2,5 @@
 
 `launcher/config.yaml` の「サウンド」のページで、このフォルダの音声を並べています。
 音声は動作確認用に作った短いテスト音です。
-`formats/` は、`jingle.wav` を wav 以外の形式（m4a・aac・flac）に書き出した見本です。
+ギャラリーで鳴らせる形式（wav・mp3・ogg・opus・m4a・aac・flac）を、1つずつ混ぜてあります。
+wav の3つ（`01-title`・`boss`・`click`）は、Web サイトの体験ページでも使っています。
