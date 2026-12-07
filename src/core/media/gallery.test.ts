@@ -15,6 +15,17 @@ function fakeDir(tree: Record<string, Array<string | [string, number]>>) {
 
 const OPTIONS: GalleryOptions = { sort: 'name', subfolders: false }
 
+describe('ファイルの大きさ', () => {
+  it('読めた大きさだけを渡す（list で出す）', async () => {
+    const listDir = async (): Promise<DirEntry[]> => [
+      { name: 'a.png', dir: false, mtime: 0, bytes: 1536 },
+      { name: 'b.png', dir: false, mtime: 0 }
+    ]
+    const r = await listGallery(OPTIONS, listDir)
+    expect('sections' in r && r.sections[0].files.map((f) => f.bytes)).toEqual([1536, undefined])
+  })
+})
+
 describe('mediaOf', () => {
   it('拡張子で画像・動画・そのほかに分ける（大文字も）', () => {
     expect(mediaOf('a.PNG')).toBe('image')

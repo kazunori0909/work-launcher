@@ -48,7 +48,8 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         rows={[
           ['grid', 'Tiles cropped to the same size (default)'],
           ['justified', 'Keeps aspect ratio; rows of equal height, read left to right'],
-          ['masonry', 'Keeps aspect ratio; packed into columns, top to bottom']
+          ['masonry', 'Keeps aspect ratio; packed into columns, top to bottom'],
+          ['list', 'One file per row, with name, type, size and modified date']
         ]}
       />
       <Table

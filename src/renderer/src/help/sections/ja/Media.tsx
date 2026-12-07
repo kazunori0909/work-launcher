@@ -47,7 +47,8 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         rows={[
           ['grid', '同じ大きさのタイルに切り抜いて並べる（既定）'],
           ['justified', '縦横比を保ち、行の高さを揃えて左から順に並べる'],
-          ['masonry', '縦横比を保ち、列ごとに上から詰める（並びは列ごとに上から下）']
+          ['masonry', '縦横比を保ち、列ごとに上から詰める（並びは列ごとに上から下）'],
+          ['list', '1行に1ファイル。名前・種類・大きさ・更新日時を並べる']
         ]}
       />
       <Table

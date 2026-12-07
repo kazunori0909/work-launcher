@@ -31,6 +31,8 @@ export interface DirEntry {
   dir: boolean
   /** 更新日時（ミリ秒） */
   mtime: number
+  /** ファイルの大きさ（バイト） */
+  bytes?: number
 }
 
 /** ギャラリーのフォルダからの相対パス（`/` 区切り。空ならそのフォルダ）の中身。無い・読めないときは undefined */
@@ -80,7 +82,8 @@ export async function listGallery(
         path: rel ? `${rel}/${e.name}` : e.name,
         name: e.name,
         media: mediaOf(e.name),
-        mtime: e.mtime
+        mtime: e.mtime,
+        ...(e.bytes !== undefined && { bytes: e.bytes })
       }))
     files.sort((a, b) =>
       options.sort === 'date'

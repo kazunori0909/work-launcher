@@ -16,6 +16,11 @@ items:
     size: 200
     sort: date
     subfolders: true
+  - heading: list（1行に1ファイル。名前・種類・大きさ・更新日時）
+  - gallery: gallery
+    layout: list
+    files: ['*']
+    sort: date
   - heading: files で選んだファイル（画像でないものは押すとアプリで開く）
   - gallery: gallery
     files: ['*.md', 'star.*', '0?-*']

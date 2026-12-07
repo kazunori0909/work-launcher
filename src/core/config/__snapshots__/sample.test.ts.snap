@@ -856,6 +856,25 @@ echo %DATE%
           {
             "id": undefined,
             "kind": "heading",
+            "text": "list（1行に1ファイル。名前・種類・大きさ・更新日時）",
+          },
+          {
+            "aspect": "1 / 1",
+            "caption": true,
+            "files": [
+              "*",
+            ],
+            "id": undefined,
+            "kind": "gallery",
+            "layout": "list",
+            "path": "gallery",
+            "size": 160,
+            "sort": "date",
+            "subfolders": false,
+          },
+          {
+            "id": undefined,
+            "kind": "heading",
             "text": "files で選んだファイル（画像でないものは押すとアプリで開く）",
           },
           {
