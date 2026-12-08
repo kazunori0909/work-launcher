@@ -1,5 +1,5 @@
 import { t } from '../../../../../core/i18n'
-import { Callout, Code, SampleView, Table } from '../../parts'
+import { Callout, Code, H3, SampleView, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 import type { Example } from '../../examples'
 
@@ -36,7 +36,7 @@ export function Errors({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
 
-      <h3>When the settings cannot be loaded</h3>
+      <H3 id="load-error">When the settings cannot be loaded</H3>
       <p>
         The file name and line number are shown. Check that line and the line above it. The two
         common causes are below.
@@ -49,14 +49,14 @@ title: Main             # ✓
 - bat: build.bat
   label: Build          # ✓`}</Code>
 
-      <h3>When a red box appears in place of an item</h3>
+      <H3 id="item-error">When a red box appears in place of an item</H3>
       <p>
         Only that item is unusable; the other items work as usual. This usually means the type key (
         <code>bat</code>, <code>open</code>, ...) is missing or there are two of them.
       </p>
       <SampleView example={itemError()} platform={platform} />
 
-      <h3>When &quot;Settings problems&quot; shows a warning</h3>
+      <H3 id="warnings">When &quot;Settings problems&quot; shows a warning</H3>
       <p>
         This happens with unknown keys and icon names that do not exist. The window still works, but
         those lines have no effect.
@@ -75,7 +75,7 @@ title: Main             # ✓
         way you wrote it, open it and check.
       </Callout>
 
-      <h3>When a command fails</h3>
+      <H3 id="command-fails">When a command fails</H3>
       <p>
         When a command fails or a file cannot be opened, the console opens and shows the reason.
       </p>

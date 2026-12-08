@@ -1,5 +1,5 @@
 import { t } from '../../../../../core/i18n'
-import { Callout, Code, OnlyApp, Sentences, Table } from '../../parts'
+import { Callout, Code, H3, OnlyApp, Sentences, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 
 /** ヘルプの章「設定ファイルの編集」 */
@@ -29,7 +29,7 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
         保存すると、アプリが自動で読み直します。開いているタブや実行中のコマンドは止まりません。
       </p>
 
-      <h3>自分だけの設定</h3>
+      <H3 id="local-settings">自分だけの設定</H3>
       <Sentences>
         自分の PC だけで使いたいボタンは <code>launcher/config.local.yaml</code>{' '}
         に書きます。書き方は <code>config.yaml</code>{' '}
@@ -61,7 +61,7 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
         ]}
       />
 
-      <h3>ページの追加</h3>
+      <H3 id="pages">ページの追加</H3>
       <p>
         タブは <code>pages</code> に書いた順に並びます。<code>id</code> に使えるのは英数字と{' '}
         <code>-</code>、<code>_</code> です。<code>top</code>{' '}
@@ -92,7 +92,7 @@ items: [...]`}</Code>
         <code>title</code> です。案件ならではの手順やメモを置く場所に使えます。
       </Callout>
 
-      <h3>言語ごとに書く</h3>
+      <H3 id="per-language">言語ごとに書く</H3>
       <p>
         日本語と英語で表示を変えたい文字は、<code>{'{ ja: …, en: … }'}</code>{' '}
         の表で書きます。右上のボタンで選んだ言語の値が出て、表にその言語が無ければ表の最初の値が出ます。文字列で書いたものは、どの言語でもそのまま出ます。訳したいところだけ表にすれば十分です。
@@ -112,7 +112,7 @@ items: [...]`}</Code>
         で表示の言語（<code>ja</code> か <code>en</code>）がわかります。
       </p>
 
-      <h3>作業フォルダを変える（cwd）</h3>
+      <H3 id="cwd">作業フォルダを変える（cwd）</H3>
       <Sentences>
         <code>config.yaml</code> の最上位に <code>cwd</code> を書くと、作業フォルダ（
         <code>{'${workDir}'}</code>）が変わります。ランチャーを案件の外に置くときに使います。
@@ -154,7 +154,7 @@ pages:
         <code>cwd</code> を書くと、そこではそちらが作業フォルダになります。
       </p>
 
-      <h3>パスの書き方</h3>
+      <H3 id="paths">パスの書き方</H3>
       <p>
         相対パスは、上の表の「起点」のフォルダからのパスです。区切りは <code>/</code> と{' '}
         <code>\</code> のどちらでも書けます。

@@ -1,10 +1,10 @@
-import { Code, Sentences } from '../../parts'
+import { Code, H3, Sentences } from '../../parts'
 
 /** ヘルプの章「セキュリティと個人情報」 */
 export function Security(): React.JSX.Element {
   return (
     <>
-      <h3>案件の設定を信頼する</h3>
+      <H3 id="trust">案件の設定を信頼する</H3>
       <p>
         案件の設定に書いたコマンドやスクリプトは、あなたの PC
         の上で何でも実行できます。信頼できる人が書いた設定（たとえば、チームのリポジトリでレビューを通したもの）だけを使ってください。知らない人から受け取った案件は開かないでください。
@@ -28,7 +28,7 @@ export function Security(): React.JSX.Element {
         の埋め込みは、アプリの機能に触れられない場所で表示します。新しいウィンドウを開いたり、カメラなどの権限を使ったりすることもできません。
       </p>
 
-      <h3>個人情報</h3>
+      <H3 id="personal-info">個人情報</H3>
       <p>
         WorkLauncher はアカウントを使わず、集めた情報をどこにも送りません。PC
         に残すのは、次のものだけです。
@@ -48,14 +48,14 @@ Mac:     ~/Library/Application Support/work-launcher`}</Code>
         アドレスなどを出します。画面に出すだけで、送りません。「テキストでコピー」で貼り付けるときは、相手に見せてよい情報か確かめてください。
       </p>
 
-      <h3>署名とハッシュ値</h3>
+      <H3 id="signing">署名とハッシュ値</H3>
       <p>
         アプリには署名がないので、初めて起動するときに OS が警告を出します。代わりに、どの Release
         にも <code>SHA256SUMS.txt</code>{' '}
         とビルド元の証明（attestation）を付けています。アプリからのアップデートでも、ダウンロードしたファイルをハッシュ値と照らしてから開きます。
       </p>
 
-      <h3>問題を見つけたとき</h3>
+      <H3 id="report">問題を見つけたとき</H3>
       <p>
         セキュリティの問題は、公開の Issue には書かないでください。GitHub のリポジトリの Security
         タブの「Report a vulnerability」から知らせてください。

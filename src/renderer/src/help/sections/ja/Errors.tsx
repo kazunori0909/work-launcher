@@ -1,5 +1,5 @@
 import { t } from '../../../../../core/i18n'
-import { Callout, Code, SampleView, Sentences, Table } from '../../parts'
+import { Callout, Code, H3, SampleView, Sentences, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 import type { Example } from '../../examples'
 
@@ -35,7 +35,7 @@ export function Errors({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
 
-      <h3>設定を読み込めないとき</h3>
+      <H3 id="load-error">設定を読み込めないとき</H3>
       <p>
         ファイル名と行番号が出ます。その行と、1つ上の行を見てください。よくある原因は次の2つです。
       </p>
@@ -47,14 +47,14 @@ title: メイン           # ○
 - bat: build.bat
   label: ビルド         # ○`}</Code>
 
-      <h3>項目の位置に赤い枠が出たとき</h3>
+      <H3 id="item-error">項目の位置に赤い枠が出たとき</H3>
       <p>
         使えないのはその項目だけで、ほかの項目はふだんどおり使えます。よくあるのは、種類キー（
         <code>bat</code>・<code>open</code> など）が無い・2つあるときです。
       </p>
       <SampleView example={itemError()} platform={platform} />
 
-      <h3>「設定の問題」に警告が出たとき</h3>
+      <H3 id="warnings">「設定の問題」に警告が出たとき</H3>
       <p>
         知らないキーや、無いアイコン名を書いたときです。画面は使えますが、その行は効いていません。
       </p>
@@ -71,7 +71,7 @@ title: メイン           # ○
         「設定の問題」は畳まれていて目立ちません。ボタンが書いたとおりに出ないときは、開いて確かめてください。
       </Callout>
 
-      <h3>コマンドが失敗したとき</h3>
+      <H3 id="command-fails">コマンドが失敗したとき</H3>
       <p>
         コマンドが失敗したときや、ファイルを開けなかったときは、コンソールが開いて理由が出ます。
       </p>

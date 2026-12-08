@@ -1,5 +1,5 @@
 import { BUILTIN_TOOLS, toolHelp } from '../../../../../core/info/builtinTools'
-import { Callout, Code, Fold, Table } from '../../parts'
+import { Callout, Code, Fold, H3, Table } from '../../parts'
 
 /** ヘルプの章「Info ページ」 */
 export function Info(): React.JSX.Element {
@@ -35,7 +35,7 @@ export function Info(): React.JSX.Element {
       <p>
         レジストリのパスの末尾を <code>\</code> で終えると、キーの既定値を読みます。
       </p>
-      <h3>組み込みのツール</h3>
+      <H3 id="builtin-tools">組み込みのツール</H3>
       <p>
         <code>tools</code>{' '}
         に名前を書くだけで出せるツールです。バージョンの取り方は書かなくてかまいません。どれも
@@ -67,7 +67,7 @@ export function Info(): React.JSX.Element {
     - name: steam              # 表示名は Steam のまま
       pattern: '"version"\\s+"(\\d+)"'`}</Code>
       </Fold>
-      <h3>自分の PC だけツールを変える</h3>
+      <H3 id="local-tools">自分の PC だけツールを変える</H3>
       <p>
         <code>config.local.yaml</code> の <code>tools</code>{' '}
         に書いたツールは、共通の設定の後ろに足されます。共通の設定にあるツールを出したくないときは、同じ名前で{' '}

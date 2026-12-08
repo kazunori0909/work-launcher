@@ -1,4 +1,4 @@
-import { Callout, Code, Table } from '../../parts'
+import { Callout, Code, H3, Table } from '../../parts'
 
 /** ヘルプの章「git のリポジトリ」 */
 export function Git(): React.JSX.Element {
@@ -30,7 +30,7 @@ export function Git(): React.JSX.Element {
         で認証できるようにしておいてください（Credential Manager・ssh の鍵など）。
       </Callout>
 
-      <h3>クローンする先</h3>
+      <H3 id="clone-dir">クローンする先</H3>
       <p>
         クローンする先の親フォルダは、最上位の <code>scm.root</code>{' '}
         で案件に1つ決めます。相対パスは作業フォルダ（最上位の <code>cwd</code>
@@ -55,7 +55,7 @@ scm:
         <code>git.fetch</code> の間隔で取りに行きます。
       </p>
 
-      <h3>操作</h3>
+      <H3 id="actions">操作</H3>
       <p>
         行には pull・フォルダ・ターミナル（未取得ならクローン）を出し、ほかは「…」の一覧に入れます。
       </p>
@@ -83,7 +83,7 @@ scm:
         クローン・pull・戻す・ブランチの切り替えは、コンソールに出力を出します。戻す2つは、確認してから動かします。
       </p>
 
-      <h3>「…」の一覧にコマンドを足す</h3>
+      <H3 id="scm-open">「…」の一覧にコマンドを足す</H3>
       <p>
         <code>scm.open</code>{' '}
         に書いたコマンドを、「…」の一覧に足せます。コマンドはそのリポジトリのフォルダで動きます。

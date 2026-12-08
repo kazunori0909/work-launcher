@@ -723,6 +723,25 @@ img {
   line-height: 1.4;
 }
 
+/* 見出しへのリンク（URL を取るため）。見出しに載せたときだけ出す */
+.s-doc .help .help-anchor {
+  margin-left: 0.4em;
+  color: var(--s-muted);
+  text-decoration: none;
+  opacity: 0;
+}
+
+.s-doc .help h3:hover .help-anchor,
+.s-doc .help .help-anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .s-doc .help .help-anchor {
+    opacity: 1;
+  }
+}
+
 .s-doc .help p,
 .s-doc .help ul {
   margin: 12px 0;

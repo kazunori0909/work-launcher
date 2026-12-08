@@ -101,14 +101,16 @@ const next = sections[index + 1]
   // 狭い画面では章の一覧を閉じておく
   if (matchMedia('(max-width: 820px)').matches) document.querySelector('.s-sidebar details')?.removeAttribute('open')
 
-  // 章の本文は React で描くので、目次は描いたあとの h3 から作る
+  // 章の本文は React で描くので、目次は描いたあとの h3 から作る（id は H3 の部品が付ける。見出しの横の # は目次に入れない）
   const list = document.getElementById('toc')
   const heads = [...document.querySelectorAll<HTMLHeadingElement>('.doc-content h3')]
   for (const h of heads) {
-    h.id ||= h.textContent!.trim().replace(/\s+/g, '-')
     const a = document.createElement('a')
     a.href = `#${h.id}`
-    a.textContent = h.textContent
+    a.textContent = [...h.childNodes]
+      .filter((n) => !(n instanceof Element && n.classList.contains('help-anchor')))
+      .map((n) => n.textContent)
+      .join('')
     const li = document.createElement('li')
     li.append(a)
     list?.append(li)

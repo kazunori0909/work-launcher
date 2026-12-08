@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { EmbedContext } from '../../../features/embed/embedContext'
-import { Callout, CheatSheet, Code, Fold, SampleView, Table } from '../../parts'
+import { Callout, CheatSheet, Code, Fold, H3, SampleView, Table } from '../../parts'
 import { EXAMPLES_EN, LAYOUT_CHEATS_EN } from '../../examples.en'
 import { IconBrowser } from '../../IconBrowser'
 import type { SectionProps } from '../../parts'
@@ -10,17 +10,17 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
   const { onLink } = useContext(EmbedContext)
   return (
     <>
-      <h3>Cheat sheet</h3>
+      <H3 id="cheat-sheet">Cheat sheet</H3>
       <CheatSheet cheats={LAYOUT_CHEATS_EN} platform={platform} />
 
-      <h3>Line breaks and headings (break / heading)</h3>
+      <H3 id="break-heading">Line breaks and headings (break / heading)</H3>
       <p>
         Buttons line up side by side and wrap when there is no more room. Write <code>break</code>{' '}
         to break the line where you like, and <code>heading</code> to add a heading between groups.
       </p>
       <SampleView example={EXAMPLES_EN.layout} platform={platform} />
 
-      <h3>Group (group)</h3>
+      <H3 id="group">Group (group)</H3>
       <p>
         Draws a frame around the items listed in <code>items</code>. The value of <code>group</code>{' '}
         becomes the frame&apos;s heading; write just <code>group:</code> for a frame without a
@@ -28,7 +28,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
       </p>
       <SampleView example={EXAMPLES_EN.group} platform={platform} />
 
-      <h3>Button group (buttons)</h3>
+      <H3 id="buttons">Button group (buttons)</H3>
       <p>
         Joins several buttons with no gap so they look like one block. A common use is a small edit
         button next to a button that opens a file read-only. <code>label: &apos;&apos;</code> makes
@@ -36,7 +36,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
       </p>
       <SampleView example={EXAMPLES_EN.buttons} platform={platform} />
 
-      <h3>Collapsible section (details)</h3>
+      <H3 id="details">Collapsible section (details)</H3>
       <p>
         Clicking the heading opens or closes the contents. Use it to tuck away explanations that
         need not always be shown, or buttons used only now and then. Write short text in{' '}
@@ -59,7 +59,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
         open/closed state is not remembered: reopening the page shows it as written.
       </p>
 
-      <h3>Alerts (note, tip, important, warning, caution)</h3>
+      <H3 id="alerts">Alerts (note, tip, important, warning, caution)</H3>
       <p>
         A colored box that makes a notice stand out. There are five kinds; the heading shows an icon
         and the name of the kind.
@@ -73,7 +73,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
       </p>
       <SampleView example={EXAMPLES_EN.alertMd} platform={platform} />
 
-      <h3>Writing text (md / html)</h3>
+      <H3 id="md-html">Writing text (md / html)</H3>
       <p>
         Shows text in place instead of a button, for things like notes before a task. In{' '}
         <code>md</code>, write Markdown directly or the path of an md file. A{' '}
@@ -98,7 +98,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
         </p>
       </Fold>
 
-      <h3>Icons (icon)</h3>
+      <H3 id="icon">Icons (icon)</H3>
       <p>
         Write a name from{' '}
         <a

@@ -1,4 +1,4 @@
-import { Callout, Code, Fold, Table } from '../../parts'
+import { Callout, Code, Fold, H3, Table } from '../../parts'
 
 /** ヘルプの章「関数から呼び出す」 */
 export function Functions(): React.JSX.Element {
@@ -23,7 +23,7 @@ module.exports = {
   }
 }`}</Code>
 
-      <h3>早見表</h3>
+      <H3 id="cheat-sheet">早見表</H3>
       <Table
         head={['YAML', '関数の中', '2つ目の引数に書けるもの']}
         rows={[
@@ -59,7 +59,7 @@ module.exports = {
   build.bat \\\${select:target}
 \`)`}</Code>
 
-      <h3>終わるのを待つ</h3>
+      <H3 id="wait">終わるのを待つ</H3>
       <p>
         どの関数も <code>await</code>{' '}
         で終わるのを待てます。コマンドの実行は、終わるまで待って終了コードと出力を返します。
@@ -70,7 +70,7 @@ ctx.log(\`終了コード: \${result.code}\`)   // 止めたときは code が n
 // 待たずに始めるだけにする（サーバーの起動など）
 await ctx.sh('npm run dev', { wait: false })`}</Code>
 
-      <h3>動かすフォルダと OS</h3>
+      <H3 id="cwd-os">動かすフォルダと OS</H3>
       <p>
         <code>cwd</code> を書かなければ、関数と同じ作業フォルダ（<code>ctx.workDir</code>
         ）で動きます。相対パスで書いた <code>cwd</code> は、YAML
@@ -85,7 +85,7 @@ await ctx.sh('npm run dev', { wait: false })`}</Code>
       <Code lang="javascript">{`if (process.platform === 'win32') await ctx.bat('build.bat')
 else await ctx.sh('./build.sh')`}</Code>
 
-      <h3>出力を受け取る</h3>
+      <H3 id="output">出力を受け取る</H3>
       <p>
         待った実行の結果には、標準出力が <code>stdout</code>、標準エラー出力が <code>stderr</code>{' '}
         に入ります。<code>console: false</code>{' '}
@@ -110,14 +110,14 @@ else ctx.log(\`変更があります:\\n\${r.stdout}\`)`}</Code>
 \`, { console: false })
 ctx.log(\`ブランチ: \${r.stdout}\`)`}</Code>
       </Fold>
-      <h3>項目の値と押せる・押せないを変える</h3>
+      <H3 id="set-values">項目の値と押せる・押せないを変える</H3>
       <p>
         <code>ctx.set</code>・<code>ctx.reset</code> で select などの値を、<code>ctx.disable</code>
         ・<code>ctx.enable</code>{' '}
         で項目の押せる・押せないを変えられます。書き方は「要素を変更する」の章を見てください。
       </p>
 
-      <h3>失敗したとき</h3>
+      <H3 id="failure">失敗したとき</H3>
       <p>
         ファイルが無い、コマンドを始められない、といったときは例外になります。<code>await</code>{' '}
         していれば関数はそこで止まり、コンソールにエラーが出ます。続けたいときは{' '}

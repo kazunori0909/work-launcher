@@ -1,4 +1,4 @@
-import { Callout, Code, SampleView } from '../../parts'
+import { Callout, Code, H3, SampleView } from '../../parts'
 import { EXAMPLES } from '../../examples'
 import type { SectionProps } from '../../parts'
 
@@ -11,7 +11,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
         に条件を書くだけで済みます。それ以外のときは、JS の関数から変えます。
       </p>
 
-      <h3>YAML で条件を書く（enabledWhen / disabledWhen）</h3>
+      <H3 id="conditions">YAML で条件を書く（enabledWhen / disabledWhen）</H3>
       <p>
         <code>enabledWhen</code> は、条件に合うときだけ押せます。<code>disabledWhen</code>{' '}
         は、条件に合うと押せません。条件は「select の ID: 値」で書きます。select、radio、checkbox
@@ -37,7 +37,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
         です。無い ID や選択肢に無い値を書くと、その項目がエラーになります。
       </p>
 
-      <h3>関数から変える（ctx.disable / ctx.enable）</h3>
+      <H3 id="ctx-disable">関数から変える（ctx.disable / ctx.enable）</H3>
       <p>
         条件が値だけで決まらないときは、JS の関数（function・イベント・<code>change</code>
         ）から変えます。関数の置き場所と呼び方は「ボタンを追加」と「イベント」の章を見てください。
@@ -70,7 +70,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
         <code>ctx.enable</code> で戻しても、YAML の条件に合わなければ押せないままです。
       </p>
 
-      <h3>処理の間だけ全部を止める</h3>
+      <H3 id="disable-all">処理の間だけ全部を止める</H3>
       <p>
         何も渡さない <code>ctx.disable()</code> と <code>ctx.enable()</code>{' '}
         は、全部の項目を切り替えます。ID を渡して押せなくした項目は、<code>ctx.enable()</code>{' '}
@@ -85,7 +85,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
   }
 }`}</Code>
 
-      <h3>押せない状態が続く間</h3>
+      <H3 id="while-disabled">押せない状態が続く間</H3>
       <p>
         関数で押せなくした状態は、設定ファイルを読み直しても変わりません。案件を開き直すと、全部押せる状態に戻ります。開いたときから押せなくしておくときは{' '}
         <code>beforeOpen</code> か <code>afterOpen</code> で呼びます。

@@ -1,4 +1,4 @@
-import { Callout, CheatSheet, SampleView, Table } from '../../parts'
+import { Callout, CheatSheet, H3, SampleView, Table } from '../../parts'
 import { ELEMENT_CHEATS, EXAMPLES } from '../../examples'
 import type { SectionProps } from '../../parts'
 
@@ -11,10 +11,10 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         <code>{'${select:ID}'}</code> と書いて差し込みます。function からは{' '}
         <code>ctx.select.ID</code> で読めます。
       </p>
-      <h3>早見表</h3>
+      <H3 id="cheat-sheet">早見表</H3>
       <CheatSheet cheats={ELEMENT_CHEATS} platform={platform} />
 
-      <h3>選択（select）</h3>
+      <H3 id="select">選択（select）</H3>
       <p>
         ドロップダウンから1つ選びます。<code>{'${select:ID}'}</code> はコマンドのほか、
         <code>env</code>、パス、URL、<code>confirm</code>{' '}
@@ -36,7 +36,7 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         のアプリの中に案件ごとに保存します。案件のファイルは書き換えないので、リポジトリに差分は出ません。
       </p>
 
-      <h3>ラジオボタン（radio）</h3>
+      <H3 id="radio">ラジオボタン（radio）</H3>
       <p>
         選択肢を横に並べて、1つを選びます。選択肢が少ないときは、ドロップダウンより一目でわかります。
         <code>select</code> を <code>radio</code> に変えるだけで、ほかの書き方も値の使い方も select
@@ -54,7 +54,7 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
 
-      <h3>チェックボックス（checkbox）</h3>
+      <H3 id="checkbox">チェックボックス（checkbox）</H3>
       <p>
         オンとオフを切り替えます。それぞれのときに差し込む値を <code>on</code> と <code>off</code>{' '}
         に書きます。下の例では、チェックが入っているときだけ <code>--dry-run</code>{' '}

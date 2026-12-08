@@ -1,4 +1,4 @@
-import { Callout, Code, Fold, Table } from '../../parts'
+import { Callout, Code, Fold, H3, Table } from '../../parts'
 
 /** ヘルプの章「関数から呼び出す」（英語） */
 export function Functions(): React.JSX.Element {
@@ -25,7 +25,7 @@ module.exports = {
   }
 }`}</Code>
 
-      <h3>Cheat sheet</h3>
+      <H3 id="cheat-sheet">Cheat sheet</H3>
       <Table
         head={['YAML', 'In a function', 'Second argument']}
         rows={[
@@ -61,7 +61,7 @@ module.exports = {
   build.bat \\\${select:target}
 \`)`}</Code>
 
-      <h3>Waiting for completion</h3>
+      <H3 id="wait">Waiting for completion</H3>
       <p>
         Every function can be awaited with <code>await</code>. Running a command waits until it
         finishes and returns the exit code and output.
@@ -72,7 +72,7 @@ ctx.log(\`Exit code: \${result.code}\`)   // code is null when stopped
 // just start it without waiting (e.g. starting a server)
 await ctx.sh('npm run dev', { wait: false })`}</Code>
 
-      <h3>Folders and OS</h3>
+      <H3 id="cwd-os">Folders and OS</H3>
       <p>
         Without <code>cwd</code>, commands run in the same working folder as the function (
         <code>ctx.workDir</code>). A relative <code>cwd</code> counts from the launcher folder, as
@@ -87,7 +87,7 @@ await ctx.sh('npm run dev', { wait: false })`}</Code>
       <Code lang="javascript">{`if (process.platform === 'win32') await ctx.bat('build.bat')
 else await ctx.sh('./build.sh')`}</Code>
 
-      <h3>Getting the output</h3>
+      <H3 id="output">Getting the output</H3>
       <p>
         The result of an awaited run has standard output in <code>stdout</code> and standard error
         in <code>stderr</code>. <code>console: false</code> keeps the run out of the console. Use it
@@ -113,14 +113,14 @@ else ctx.log(\`Changes:\\n\${r.stdout}\`)`}</Code>
 \`, { console: false })
 ctx.log(\`Branch: \${r.stdout}\`)`}</Code>
       </Fold>
-      <h3>Changing values and whether items can be pressed</h3>
+      <H3 id="set-values">Changing values and whether items can be pressed</H3>
       <p>
         <code>ctx.set</code> and <code>ctx.reset</code> change the values of selects and the like,
         and <code>ctx.disable</code> and <code>ctx.enable</code> change whether items can be
         pressed. See &quot;Changing elements&quot;.
       </p>
 
-      <h3>When something fails</h3>
+      <H3 id="failure">When something fails</H3>
       <p>
         A missing file or a command that cannot start throws an exception. If you <code>await</code>
         , the function stops there and the error appears in the console. To keep going, catch it

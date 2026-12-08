@@ -1,4 +1,4 @@
-import { Callout, Code } from '../../parts'
+import { Callout, Code, H3 } from '../../parts'
 
 /** ヘルプの章「はじめに」 */
 export function Start(): React.JSX.Element {
@@ -15,7 +15,7 @@ export function Start(): React.JSX.Element {
         <code>{'${launcherDir}'}</code> と書いて参照できます。
       </p>
 
-      <h3>開き方</h3>
+      <H3 id="open-project">開き方</H3>
       <p>
         Windows なら、ポータブル版の <code>WorkLauncher.exe</code>{' '}
         を同じフォルダに置いてダブルクリックするのが手軽です。exe
@@ -31,7 +31,7 @@ export function Start(): React.JSX.Element {
         ）からも選べます。案件ごとに別のウィンドウが開きます。最近開いた案件は、アプリだけを起動したときの画面に並びます。
       </p>
 
-      <h3>フォルダの中身</h3>
+      <H3 id="folder-contents">フォルダの中身</H3>
       <p>
         必要なのは <code>work.launcher</code> と <code>config.yaml</code>{' '}
         の2つだけです。ほかのファイルは、使いたくなったときに足せば十分です。

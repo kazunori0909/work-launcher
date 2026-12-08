@@ -53,6 +53,24 @@ export function Section(props: {
 }
 
 /**
+ * 章の中の見出し。id は日英で同じ英語にし、Web では `docs/<章>/#<id>` でここへ飛べる。
+ * 見出しは h3 まで（→ docs/phase53-try-page-fixes/PLAN.md）
+ */
+export function H3({ id, children }: { id: string; children: ReactNode }): React.JSX.Element {
+  const web = useHelpTarget() === 'web'
+  return (
+    <h3 id={id}>
+      {children}
+      {web && (
+        <a className="help-anchor" href={`#${id}`} aria-label={t().help.anchor}>
+          #
+        </a>
+      )}
+    </h3>
+  )
+}
+
+/**
  * 本文の中のアラート。使う種類と数は docs/writing.md「ヘルプのアラートと折りたたみ」に沿う。
  * 中身は1〜3文の文（コード見本や表は外に置く）
  */

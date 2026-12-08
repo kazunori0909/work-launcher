@@ -1,5 +1,5 @@
 import { t } from '../../../../../core/i18n'
-import { Callout, Code, OnlyApp, Table } from '../../parts'
+import { Callout, Code, H3, OnlyApp, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 
 /** ヘルプの章「設定ファイルの編集」（英語） */
@@ -30,7 +30,7 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
         keep going.
       </p>
 
-      <h3>Your own settings</h3>
+      <H3 id="local-settings">Your own settings</H3>
       <p>
         Buttons you want only on your own machine go in <code>launcher/config.local.yaml</code>. It
         is written the same way as <code>config.yaml</code>, and the app layers it on top of the
@@ -62,7 +62,7 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
         ]}
       />
 
-      <h3>Adding pages</h3>
+      <H3 id="pages">Adding pages</H3>
       <p>
         Tabs appear in the order written in <code>pages</code>. An <code>id</code> can use letters,
         digits, <code>-</code> and <code>_</code>. The <code>top</code> page is shown first when the
@@ -93,7 +93,7 @@ items: [...]`}</Code>
         for steps and notes specific to the project.
       </Callout>
 
-      <h3>Writing per language</h3>
+      <H3 id="per-language">Writing per language</H3>
       <p>
         Text you want to show differently in Japanese and English is written as a{' '}
         <code>{'{ ja: …, en: … }'}</code> table. The value for the language chosen with the button
@@ -116,7 +116,7 @@ items: [...]`}</Code>
         <code>ctx.lang</code> tells you the display language (<code>ja</code> or <code>en</code>).
       </p>
 
-      <h3>Changing the working folder (cwd)</h3>
+      <H3 id="cwd">Changing the working folder (cwd)</H3>
       <p>
         Writing <code>cwd</code> at the top level of <code>config.yaml</code> changes the working
         folder (<code>{'${workDir}'}</code>). Use it when the launcher lives outside the project.
@@ -154,7 +154,7 @@ pages:
         <code>cwd</code> on a page or item makes that the working folder there.
       </p>
 
-      <h3>Writing paths</h3>
+      <H3 id="paths">Writing paths</H3>
       <p>
         A relative path starts from the &quot;Relative to&quot; folder in the table above. You can
         separate folders with either <code>/</code> or <code>\</code>.

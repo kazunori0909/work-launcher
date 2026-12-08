@@ -1,4 +1,4 @@
-import { Callout, Code, SampleView } from '../../parts'
+import { Callout, Code, H3, SampleView } from '../../parts'
 import { EXAMPLES } from '../../examples'
 import type { SectionProps } from '../../parts'
 
@@ -12,7 +12,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
         の関数から変えます。
       </p>
 
-      <h3>YAML で初期値に戻す（reset）</h3>
+      <H3 id="reset">YAML で初期値に戻す（reset）</H3>
       <p>
         <code>reset</code> に戻す項目の ID
         を書くと、押したときに初期値に戻すボタンになります。初期値は <code>default</code>{' '}
@@ -34,7 +34,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
         </li>
       </ul>
 
-      <h3>関数から値を変える（ctx.set）</h3>
+      <H3 id="ctx-set">関数から値を変える（ctx.set）</H3>
       <p>
         JS の関数（function・イベント・<code>change</code>
         ）からは、別の値にもできます。関数の置き場所と呼び方は「ボタンを追加」と「イベント」の章を見てください。
@@ -54,7 +54,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
   }
 }`}</Code>
 
-      <h3>関数から初期値に戻す（ctx.reset）</h3>
+      <H3 id="ctx-reset">関数から初期値に戻す（ctx.reset）</H3>
       <p>
         <code>ctx.reset</code> に ID を渡すと、<code>reset</code>{' '}
         のボタンと同じく初期値に戻します。何も渡さなければ全部を戻します。
@@ -64,7 +64,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
   await ctx.reset('debug-tools')
 }`}</Code>
 
-      <h3>変えたあとの値</h3>
+      <H3 id="after-change">変えたあとの値</H3>
       <p>
         変えた値は、画面で選んだときと同じく <code>remember</code> なら記憶します。
         <code>await</code> したあとは、同じ関数の <code>ctx.select</code>{' '}

@@ -1,4 +1,4 @@
-import { CheatSheet, Code, Fold, Table } from '../../parts'
+import { CheatSheet, Code, Fold, H3, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 import { MEDIA_CHEATS } from '../../examples'
 
@@ -6,10 +6,10 @@ import { MEDIA_CHEATS } from '../../examples'
 export function Media({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <h3>早見表</h3>
+      <H3 id="cheat-sheet">早見表</H3>
       <CheatSheet cheats={MEDIA_CHEATS} platform={platform} />
 
-      <h3>画像（image）</h3>
+      <H3 id="image">画像（image）</H3>
       <p>
         画像を出します。押すと、ウィンドウの中に大きく出します（閉じるボタン・Esc・背景を押すと閉じる）。
       </p>
@@ -29,7 +29,7 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         ファイルを書き換えると、出し直します。
       </p>
 
-      <h3>ギャラリー（gallery）</h3>
+      <H3 id="gallery">ギャラリー（gallery）</H3>
       <p>
         フォルダを書くと、中の画像と動画をタイルにして並べます。押すとウィンドウの中に大きく出し、 ←
         → で前後に送れます。動画はその場で再生します。
@@ -76,7 +76,7 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         </p>
       </Fold>
 
-      <h3>サウンドギャラリー（sounds）</h3>
+      <H3 id="sounds">サウンドギャラリー（sounds）</H3>
       <p>
         フォルダを書くと、中の音声を一覧にして並べます。サブフォルダは字下げせず、パス（bgm /
         battle）の見出しで区切ります。見出しは最初は閉じていて、押すと開きます。▶
