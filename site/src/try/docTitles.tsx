@@ -10,6 +10,16 @@ import type { DocKey, DocTitles } from './docLinks'
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }
 
+/** HTML の文字だけ。タグは消えるまで繰り返し消し、エンティティはそのあとで戻す */
+function textOf(html: string): string {
+  let text = html
+  for (let prev = ''; prev !== text; ) {
+    prev = text
+    text = text.replace(/<[^>]*>/g, '')
+  }
+  return text.replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ENTITIES[e]).trim()
+}
+
 /** 章の h3 の id → 見出しの文字（Web の `#` のリンクは除く） */
 function headings(lang: Lang, chapter: string, Body: HelpSection['Body']): Map<string, string> {
   const html = renderToStaticMarkup(
@@ -19,11 +29,7 @@ function headings(lang: Lang, chapter: string, Body: HelpSection['Body']): Map<s
   )
   const found = new Map<string, string>()
   for (const m of html.matchAll(/<h3 id="([^"]+)">(.*?)<\/h3>/g)) {
-    const text = m[2]
-      .replace(/<a class="help-anchor"[^>]*>.*?<\/a>/g, '')
-      .replace(/<[^>]+>/g, '')
-      .replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ENTITIES[e])
-    found.set(m[1], text.trim())
+    found.set(m[1], textOf(m[2].replace(/<a class="help-anchor"[^>]*>.*?<\/a>/g, '')))
   }
   if (found.size === 0) throw new Error(`docs/${chapter}/ に見出しがありません`)
   return found
