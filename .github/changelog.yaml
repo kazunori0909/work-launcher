@@ -16,9 +16,6 @@
       en: Headings in the website docs now have a `#` link, so you can copy and share a URL to each heading. The same URL points to the same heading in Japanese and English.
     - ja: 体験ページの説明に、ドキュメントの該当する見出しへのリンクを付けました。別のタブで開くので、体験ページの続きから試せます。
       en: The explanations on the try page now link to the matching heading in the docs. The link opens in a new tab, so you can keep trying the page where you left off.
-  changed:
-    - ja: 日本語のヘルプの「早見表」を「チートシート」という名前にしました。
-      en: In the Japanese help, the quick-reference tables are now named "チートシート" (cheat sheet), as in the English help.
   fixed:
     - ja: 体験ページの git の「履歴を見る」で、「全ブランチ」を入れても表示が変わらなかったのを直しました。
       en: Fixed "All branches" in git's "Show history" on the try page not changing what was shown.
