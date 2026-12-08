@@ -8,7 +8,7 @@ const cache = new Map<string, Promise<Buffer | undefined>>()
 
 /**
  * OS のサムネイル（PNG）。作れなければ undefined（ファイルが無い・Linux など）。
- * Mac は中身を描けない種類でも Finder のアイコンを返す（→ docs/phase51-os-thumbnails/KNOWLEDGE.md）
+ * 中身を描けない種類は、Mac は Finder のアイコンを返し、Windows は失敗する（→ docs/phase51-os-thumbnails/KNOWLEDGE.md）
  */
 export function osThumbnail(
   file: string,

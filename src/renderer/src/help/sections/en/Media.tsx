@@ -62,10 +62,10 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
       />
       <p>
         Files other than images and videos show a thumbnail made by the OS, such as the first page
-        of a PDF (types the OS cannot draw get the OS icon). The folder may be outside the launcher
-        folder. When files are added to or removed from the folder, the gallery updates. To make a
-        whole page a gallery, put only a gallery on that page. Click the folder name at the top to
-        open the folder.
+        of a PDF (a file icon when it cannot make one; which types work depends on the OS and the
+        installed apps). The folder may be outside the launcher folder. When files are added to or
+        removed from the folder, the gallery updates. To make a whole page a gallery, put only a
+        gallery on that page. Click the folder name at the top to open the folder.
       </p>
       <Fold title="Details">
         <p>
