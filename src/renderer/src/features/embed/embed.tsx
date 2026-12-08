@@ -150,6 +150,8 @@ function sanitizeHtml(html: string, baseDir: string, openSchemes: readonly strin
     FORBID_TAGS: ['form', 'style'],
     ALLOWED_URI_REGEXP: uriRegExp(openSchemes)
   })
+  // DOMPurify が HTML を処理できなかったとき（null）は何も出さない
+  if (!fragment) return ''
   for (const img of fragment.querySelectorAll('img[src]')) {
     img.setAttribute('src', resolveAsset(img.getAttribute('src')!, baseDir))
   }
