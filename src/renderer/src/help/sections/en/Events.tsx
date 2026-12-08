@@ -1,4 +1,4 @@
-import { Callout, Code, Table } from '../../parts'
+import { Callout, Code, H3, Table } from '../../parts'
 
 /** ヘルプの章「イベント」（英語） */
 export function Events(): React.JSX.Element {
@@ -11,7 +11,7 @@ export function Events(): React.JSX.Element {
         function (see &quot;Adding buttons&quot;).
       </p>
 
-      <h3>Opening and closing</h3>
+      <H3 id="open-close">Opening and closing</H3>
       <p>
         Write functions with these names and the app calls them. Leave out the ones you do not need.
       </p>
@@ -51,7 +51,7 @@ module.exports = {
         anything you want to keep to a file.
       </Callout>
 
-      <h3>When a choice changes (change)</h3>
+      <H3 id="change">When a choice changes (change)</H3>
       <p>
         Write <code>change: functionName</code> on a select, radio or checkbox, and that function is
         called when the value is changed in the window.

@@ -26,7 +26,7 @@ describe.each(LANGS)('ヘルプの書き方の例（%s）', (_, examples) => {
   )
 })
 
-describe('英語の早見表', () => {
+describe('英語のチートシート', () => {
   it('日本語と同じ種類を同じ順に並べる', () => {
     const names = (list: Cheat[]): string[] => list.map((c) => c.name)
     expect(names(ITEM_CHEATS_EN)).toEqual(names(ITEM_CHEATS))

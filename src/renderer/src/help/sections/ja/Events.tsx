@@ -1,4 +1,4 @@
-import { Callout, Code, Table } from '../../parts'
+import { Callout, Code, H3, Table } from '../../parts'
 
 /** ヘルプの章「イベント」 */
 export function Events(): React.JSX.Element {
@@ -10,7 +10,7 @@ export function Events(): React.JSX.Element {
         <code>ctx</code> の中身は function と同じです（「ボタンを追加」の章）。
       </p>
 
-      <h3>開く・閉じる</h3>
+      <H3 id="open-close">開く・閉じる</H3>
       <p>
         決まった名前の関数を書いておくと、アプリが呼びます。要らないものは書かなくてかまいません。
       </p>
@@ -47,7 +47,7 @@ module.exports = {
         は呼ぶたびに読み直すので、関数の間で変数の値を持ち越せません。残したい値はファイルに書いてください。
       </Callout>
 
-      <h3>選択肢を変えたとき（change）</h3>
+      <H3 id="change">選択肢を変えたとき（change）</H3>
       <p>
         select、radio、checkbox に <code>change: 関数名</code>{' '}
         を書くと、画面で値を変えたときにその関数を呼びます。

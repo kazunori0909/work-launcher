@@ -1,4 +1,4 @@
-import { Callout, CheatSheet, Code, Fold, SampleView, Table } from '../../parts'
+import { Callout, CheatSheet, Code, Fold, H3, SampleView, Table } from '../../parts'
 import { EXAMPLES, ITEM_CHEATS } from '../../examples'
 import type { SectionProps } from '../../parts'
 
@@ -6,10 +6,10 @@ import type { SectionProps } from '../../parts'
 export function Items({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <h3>早見表</h3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <CheatSheet cheats={ITEM_CHEATS} platform={platform} />
 
-      <h3>共通の属性</h3>
+      <H3 id="common">共通の属性</H3>
       <p>
         項目の種類は、書いたキーで決まります。<code>bat</code> を書けばコマンドを実行するボタン、
         <code>open</code>{' '}
@@ -38,7 +38,7 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         の本文など、画面に出る多くの文字を同じように書けます。くわしくは「設定ファイルの編集」の「言語ごとに書く」を見てください。
       </p>
 
-      <h3>コマンドを実行する（bat / sh / powershell / python）</h3>
+      <H3 id="commands">コマンドを実行する（bat / sh / powershell / python）</H3>
       <p>
         種類キーの値には、実行したいコマンドをそのまま書きます。出力はコンソールに出ます。使うシェルは
         OS によって違います。
@@ -76,14 +76,14 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         のような入力待ちがあっても、止まらずに先へ進みます。
       </Callout>
 
-      <h3>ファイル・フォルダを開く（open）</h3>
+      <H3 id="open">ファイル・フォルダを開く（open）</H3>
       <p>
         ファイルは、ダブルクリックしたときと同じアプリで開きます。フォルダはエクスプローラー（Mac
         では Finder）で開きます。
       </p>
       <SampleView example={EXAMPLES.open} platform={platform} />
 
-      <h3>Office 製品を開く（excel / powerpoint / word）</h3>
+      <H3 id="office">Office 製品を開く（excel / powerpoint / word）</H3>
       <p>
         <code>readonly: true</code>{' '}
         を書くと読み取り専用で開くので、うっかり上書きしたくない資料に向いています。
@@ -94,7 +94,7 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         や Keynote、Pages など既定のアプリで開きます。
       </Callout>
 
-      <h3>ブラウザで開く（url）</h3>
+      <H3 id="url">ブラウザで開く（url）</H3>
       <p>
         既定のブラウザで開きます。<code>params</code> に書いた値は URL
         エンコードしてから末尾に付けるので、日本語の検索語もそのまま書けます。
@@ -116,7 +116,7 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         </p>
       </Fold>
 
-      <h3>JavaScript の関数を呼ぶ（function）</h3>
+      <H3 id="function">JavaScript の関数を呼ぶ（function）</H3>
       <p>
         <code>launcher/scripts/</code> に置いた JS で <code>module.exports</code>{' '}
         した関数を、名前で呼びます。コマンドだけでは書きにくい処理に使います。初めて押したときは、JS

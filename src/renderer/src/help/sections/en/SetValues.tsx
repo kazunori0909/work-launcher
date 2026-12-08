@@ -1,4 +1,4 @@
-import { Callout, Code, SampleView } from '../../parts'
+import { Callout, Code, H3, SampleView } from '../../parts'
 import { EXAMPLES_EN } from '../../examples.en'
 import type { SectionProps } from '../../parts'
 
@@ -12,7 +12,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
         function.
       </p>
 
-      <h3>Resetting in YAML (reset)</h3>
+      <H3 id="reset">Resetting in YAML (reset)</H3>
       <p>
         Write the ID of the items in <code>reset</code> to make a button that brings them back to
         their initial value: the <code>default</code>, otherwise the first option; a checkbox is
@@ -33,7 +33,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
         </li>
       </ul>
 
-      <h3>Setting a value from a function (ctx.set)</h3>
+      <H3 id="ctx-set">Setting a value from a function (ctx.set)</H3>
       <p>
         A JS function (function, events or <code>change</code>) can also set another value. Where to
         put functions and how to call them is in &quot;Adding buttons&quot; and &quot;Events&quot;.
@@ -53,7 +53,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
   }
 }`}</Code>
 
-      <h3>Resetting from a function (ctx.reset)</h3>
+      <H3 id="ctx-reset">Resetting from a function (ctx.reset)</H3>
       <p>
         Pass an ID to <code>ctx.reset</code> to reset it, just like a <code>reset</code> button.
         With no argument, everything is reset.
@@ -63,7 +63,7 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
   await ctx.reset('debug-tools')
 }`}</Code>
 
-      <h3>The value after the change</h3>
+      <H3 id="after-change">The value after the change</H3>
       <p>
         A changed value is remembered with <code>remember</code>, just like a value chosen in the
         window. After you <code>await</code> it, it is also in <code>ctx.select</code> of the same

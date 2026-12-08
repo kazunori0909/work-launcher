@@ -350,6 +350,7 @@ export const ja = {
   /** ヘルプの部品の文言（章の本文は renderer/src/help/sections/<言語>/） */
   help: {
     notOpen: '（開かれていません）',
+    anchor: 'この見出しへのリンク',
     cheatKind: '種類',
     cheatCode: 'コード',
     preview: '表示',

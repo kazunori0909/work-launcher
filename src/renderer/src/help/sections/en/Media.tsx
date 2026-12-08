@@ -1,4 +1,4 @@
-import { CheatSheet, Code, Fold, Table } from '../../parts'
+import { CheatSheet, Code, Fold, H3, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 import { MEDIA_CHEATS_EN } from '../../examples.en'
 
@@ -6,10 +6,10 @@ import { MEDIA_CHEATS_EN } from '../../examples.en'
 export function Media({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <h3>Cheat sheet</h3>
+      <H3 id="cheat-sheet">Cheat sheet</H3>
       <CheatSheet cheats={MEDIA_CHEATS_EN} platform={platform} />
 
-      <h3>Image (image)</h3>
+      <H3 id="image">Image (image)</H3>
       <p>
         Shows an image. Clicking it shows it large inside the window (close it with the close
         button, Esc, or by clicking the background).
@@ -30,7 +30,7 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         <code>https</code> URL works too. When the file changes, the image is shown again.
       </p>
 
-      <h3>Gallery (gallery)</h3>
+      <H3 id="gallery">Gallery (gallery)</H3>
       <p>
         Give a folder and its images and videos are shown as tiles. Clicking one shows it large
         inside the window; use ← → to move to the previous or next one. Videos play in place.
@@ -76,7 +76,7 @@ export function Media({ platform }: SectionProps): React.JSX.Element {
         </p>
       </Fold>
 
-      <h3>Sound gallery (sounds)</h3>
+      <H3 id="sounds">Sound gallery (sounds)</H3>
       <p>
         Give a folder and its audio files are listed. Subfolders are not indented; each gets a
         heading with its path (bgm / battle). Headings start closed; click one to open it. Click ▶

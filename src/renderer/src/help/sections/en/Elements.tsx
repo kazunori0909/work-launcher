@@ -1,4 +1,4 @@
-import { Callout, CheatSheet, SampleView, Table } from '../../parts'
+import { Callout, CheatSheet, H3, SampleView, Table } from '../../parts'
 import { ELEMENT_CHEATS_EN, EXAMPLES_EN } from '../../examples.en'
 import type { SectionProps } from '../../parts'
 
@@ -11,10 +11,10 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         command or path by writing <code>{'${select:ID}'}</code>. In a function, read it with{' '}
         <code>ctx.select.ID</code>.
       </p>
-      <h3>Cheat sheet</h3>
+      <H3 id="cheat-sheet">Cheat sheet</H3>
       <CheatSheet cheats={ELEMENT_CHEATS_EN} platform={platform} />
 
-      <h3>Select (select)</h3>
+      <H3 id="select">Select (select)</H3>
       <p>
         Pick one from a drop-down. Besides commands, <code>{'${select:ID}'}</code> can be written in{' '}
         <code>env</code>, paths, URLs and <code>confirm</code> messages. In the example below, you
@@ -36,7 +36,7 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         changed, so there is no diff in the repository.
       </p>
 
-      <h3>Radio buttons (radio)</h3>
+      <H3 id="radio">Radio buttons (radio)</H3>
       <p>
         Choices are shown in a row and you pick one. With few choices, this is easier to see at a
         glance than a drop-down. Just change <code>select</code> to <code>radio</code>; everything
@@ -54,7 +54,7 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         ]}
       />
 
-      <h3>Checkbox (checkbox)</h3>
+      <H3 id="checkbox">Checkbox (checkbox)</H3>
       <p>
         Switches on and off. Write the value to put in for each state in <code>on</code> and{' '}
         <code>off</code>. In the example below, <code>--dry-run</code> is added only when it is

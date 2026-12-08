@@ -1,5 +1,5 @@
 import { AppLicense, LicenseList } from '../../Licenses'
-import { OnlyApp } from '../../parts'
+import { H3, OnlyApp } from '../../parts'
 
 /** ヘルプの章「ライセンス」（英語） */
 export function LicensesSection(): React.JSX.Element {
@@ -8,7 +8,7 @@ export function LicensesSection(): React.JSX.Element {
       <p>WorkLauncher is distributed under the MIT License.</p>
       <AppLicense />
 
-      <h3>Software used</h3>
+      <H3 id="software">Software used</H3>
       <p>
         WorkLauncher runs on Electron, which includes Chromium and Node.js. The license texts of
         Electron and Chromium are in <code>LICENSE.electron.txt</code> and{' '}

@@ -1,5 +1,5 @@
 import { BUILTIN_TOOLS, toolHelp } from '../../../../../core/info/builtinTools'
-import { Callout, Code, Fold, Table } from '../../parts'
+import { Callout, Code, Fold, H3, Table } from '../../parts'
 
 /** ヘルプの章「Info ページ」（英語） */
 export function Info(): React.JSX.Element {
@@ -38,7 +38,7 @@ export function Info(): React.JSX.Element {
       <p>
         Ending a registry path with <code>\</code> reads the key&apos;s default value.
       </p>
-      <h3>Built-in tools</h3>
+      <H3 id="builtin-tools">Built-in tools</H3>
       <p>
         These tools can be shown by writing just the name in <code>tools</code>, without saying how
         to get the version. All of them work on Windows and Mac. For anything else, write{' '}
@@ -71,7 +71,7 @@ export function Info(): React.JSX.Element {
     - name: steam              # still shown as Steam
       pattern: '"version"\\s+"(\\d+)"'`}</Code>
       </Fold>
-      <h3>Changing tools on your PC only</h3>
+      <H3 id="local-tools">Changing tools on your PC only</H3>
       <p>
         Tools written in <code>tools</code> of <code>config.local.yaml</code> are added after the
         shared ones. To hide a tool from the shared settings, write <code>hidden: true</code> under

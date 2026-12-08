@@ -346,6 +346,7 @@ export const en: Messages = {
 
   help: {
     notOpen: '(not open)',
+    anchor: 'Link to this heading',
     cheatKind: 'Type',
     cheatCode: 'Code',
     preview: 'Preview',

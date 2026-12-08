@@ -9,6 +9,7 @@ import type { ExecKind } from '../../../src/core/run/types'
 import type { Item } from '../../../src/core/page/types'
 import { LATEST_RELEASE_PAGE } from '../../../src/core/update/update'
 import { Code } from '../../../src/renderer/src/help/parts'
+import { DocLinks } from '../components/DocLinks'
 import { OpenHere } from '../components/OpenHere'
 import { SITE } from '../i18n'
 import { DEMO_WORK_DIR } from './demo'
@@ -73,12 +74,23 @@ export function explainGit(event: GitDemoEvent, platform: string, lang: Lang): R
         <>
           <p>{m.run[event.action]}</p>
           <p>{m.runAfter}</p>
+          <DocLinks to={['gitActions']} />
         </>
       )
     case 'log':
-      return <p>{m.log}</p>
+      return (
+        <>
+          <p>{m.log}</p>
+          <DocLinks to={['gitActions']} />
+        </>
+      )
     case 'tool':
-      return <p>{m.tool}</p>
+      return (
+        <>
+          <p>{m.tool}</p>
+          <DocLinks to={['gitTool']} />
+        </>
+      )
     case 'open':
       return (
         <>
@@ -90,6 +102,7 @@ export function explainGit(event: GitDemoEvent, platform: string, lang: Lang): R
                 : m.terminal(win ? 'Windows Terminal' : m.macTerminal)}
           </p>
           <Code>{event.url}</Code>
+          <DocLinks to={['gitActions']} />
         </>
       )
   }
@@ -117,25 +130,41 @@ export function explainUpdate(event: UpdateDemoEvent, platform: string, lang: La
   const win = platform === 'win32'
   switch (event.type) {
     case 'check':
-      return <p>{u.check(DEMO_NEXT)}</p>
+      return (
+        <>
+          <p>{u.check(DEMO_NEXT)}</p>
+          <DocLinks to={['update']} />
+        </>
+      )
     case 'page':
       return (
         <>
           <p>{u.page}</p>
           <OpenHere href={LATEST_RELEASE_PAGE} label={m.tryOpen} />
+          <DocLinks to={['update']} />
         </>
       )
     case 'download':
-      return win ? (
+      return (
         <>
-          <p>{u.install}</p>
-          <p>{u.portable}</p>
+          {win ? (
+            <>
+              <p>{u.install}</p>
+              <p>{u.portable}</p>
+            </>
+          ) : (
+            <p>{u.open}</p>
+          )}
+          <DocLinks to={['update']} />
         </>
-      ) : (
-        <p>{u.open}</p>
       )
     case 'apply':
-      return <p>{event.open ? (win ? u.applyInstall : u.applyOpen) : u.cancel}</p>
+      return (
+        <>
+          <p>{event.open ? (win ? u.applyInstall : u.applyOpen) : u.cancel}</p>
+          <DocLinks to={['update']} />
+        </>
+      )
   }
 }
 
@@ -174,6 +203,7 @@ export function explain(
         {demo.note && <p>{demo.note}</p>}
         <code className="s-try-value">{url}</code>
         {isExample(url) ? <p>{m.example}</p> : <OpenHere href={url} label={m.tryOpen} />}
+        <DocLinks to={['url']} />
       </>
     )
   }
@@ -185,6 +215,7 @@ export function explain(
       <>
         <p>{isFile ? m.file : m.folder(app)}</p>
         <code className="s-try-value">{workPath(item.path, platform)}</code>
+        <DocLinks to={['open']} />
       </>
     )
   }
@@ -202,6 +233,7 @@ export function explain(
           </p>
         )}
         <code className="s-try-value">{workPath(item.path, platform)}</code>
+        <DocLinks to={['office']} />
       </>
     )
   }
@@ -226,6 +258,13 @@ export function explain(
         <p>{m.console}</p>
         {code !== 0 && <p>{m.failed}</p>}
         {demo.lineDelay !== undefined && <p>{m.stoppable(t().console.stop(label))}</p>}
+        <DocLinks
+          to={[
+            'commands',
+            ...(used.length > 0 ? (['variables'] as const) : []),
+            ...(code !== 0 ? (['console'] as const) : [])
+          ]}
+        />
       </>
     )
   }
@@ -270,6 +309,7 @@ export function explainTab(
             <p>{m.git.tab}</p>
             <Code lang="yaml">{GIT_DEMO[lang].yaml}</Code>
             <p>{m.git.press}</p>
+            <DocLinks to={['git']} />
           </>
         )
       }
@@ -281,6 +321,7 @@ export function explainTab(
             <p>{m.info}</p>
             <p>{m.infoCopy(t().info.copyText)}</p>
             <p>{m.infoUpdate(t().update.check)}</p>
+            <DocLinks to={['info']} />
           </>
         )
       }
@@ -292,6 +333,7 @@ export function explainTab(
             <p>{m[tab].tab}</p>
             <Code lang="yaml">{mediaTab(tab, lang).yaml}</Code>
             <p>{m[tab].press}</p>
+            <DocLinks to={[tab]} />
           </>
         )
       }

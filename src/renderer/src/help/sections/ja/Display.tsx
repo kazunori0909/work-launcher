@@ -1,6 +1,6 @@
 import { useContext } from 'react'
 import { EmbedContext } from '../../../features/embed/embedContext'
-import { Callout, CheatSheet, Code, Fold, SampleView, Table } from '../../parts'
+import { Callout, CheatSheet, Code, Fold, H3, SampleView, Table } from '../../parts'
 import { EXAMPLES, LAYOUT_CHEATS } from '../../examples'
 import { IconBrowser } from '../../IconBrowser'
 import type { SectionProps } from '../../parts'
@@ -10,17 +10,17 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
   const { onLink } = useContext(EmbedContext)
   return (
     <>
-      <h3>早見表</h3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <CheatSheet cheats={LAYOUT_CHEATS} platform={platform} />
 
-      <h3>改行と見出し（break / heading）</h3>
+      <H3 id="break-heading">改行と見出し（break / heading）</H3>
       <p>
         ボタンは横に並び、幅が足りなくなると折り返します。好きな位置で改行したいときは{' '}
         <code>break</code>、区切りに見出しを付けたいときは <code>heading</code> を書きます。
       </p>
       <SampleView example={EXAMPLES.layout} platform={platform} />
 
-      <h3>グループ（group）</h3>
+      <H3 id="group">グループ（group）</H3>
       <p>
         <code>items</code> に並べた項目を枠で囲みます。<code>group</code> の値が枠の見出しになり、
         <code>group:</code>{' '}
@@ -28,7 +28,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
       </p>
       <SampleView example={EXAMPLES.group} platform={platform} />
 
-      <h3>ボタングループ（buttons）</h3>
+      <H3 id="buttons">ボタングループ（buttons）</H3>
       <p>
         いくつかのボタンを隙間なくくっつけて、1つの塊に見せます。よく使うのは、読み取り専用で開くボタンの横に、編集用の小さなボタンを添える形です。
         <code>label: &apos;&apos;</code>{' '}
@@ -36,7 +36,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
       </p>
       <SampleView example={EXAMPLES.buttons} platform={platform} />
 
-      <h3>折りたたみ（details）</h3>
+      <H3 id="details">折りたたみ（details）</H3>
       <p>
         見出しを押すと、中身が開いたり閉じたりします。ふだんは見せなくてよい説明や、たまにしか使わないボタンをしまっておけます。
         短い文なら <code>text</code> に書き、ボタンなども入れたいときは group と同じく{' '}
@@ -58,7 +58,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
         を先に出します。開閉は覚えないので、ページを開き直すと書いたとおりに戻ります。
       </p>
 
-      <h3>アラート（note・tip・important・warning・caution）</h3>
+      <H3 id="alerts">アラート（note・tip・important・warning・caution）</H3>
       <p>
         色付きの枠で、注意書きを目立たせます。種類は5つで、見出しにアイコンと種類の名前が出ます。
       </p>
@@ -71,7 +71,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
       </p>
       <SampleView example={EXAMPLES.alertMd} platform={platform} />
 
-      <h3>説明を書く（md / html）</h3>
+      <H3 id="md-html">説明を書く（md / html）</H3>
       <p>
         ボタンではなく、その位置に文章を出します。作業の前の注意書きなどに使います。
         <code>md</code> には Markdown を直接書くか、md ファイルのパスを書きます。<code>html</code>{' '}
@@ -98,7 +98,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
         </p>
       </Fold>
 
-      <h3>アイコン（icon）</h3>
+      <H3 id="icon">アイコン（icon）</H3>
       <p>
         <code>icon</code> に{' '}
         <a

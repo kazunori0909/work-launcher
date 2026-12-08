@@ -1,4 +1,4 @@
-import { Callout, Code } from '../../parts'
+import { Callout, Code, H3 } from '../../parts'
 
 /** ヘルプの章「はじめに」（英語） */
 export function Start(): React.JSX.Element {
@@ -16,7 +16,7 @@ export function Start(): React.JSX.Element {
         <code>{'${launcherDir}'}</code>.
       </p>
 
-      <h3>Opening a project</h3>
+      <H3 id="open-project">Opening a project</H3>
       <p>
         On Windows, the easiest way is to put the portable <code>WorkLauncher.exe</code> in the same
         folder and double-click it. If you commit the exe to the repository, everyone on the team
@@ -30,7 +30,7 @@ export function Start(): React.JSX.Element {
         the screen shown when you start the app by itself.
       </p>
 
-      <h3>What goes in the folder</h3>
+      <H3 id="folder-contents">What goes in the folder</H3>
       <p>
         Only <code>work.launcher</code> and <code>config.yaml</code> are required. Add the other
         files when you need them.

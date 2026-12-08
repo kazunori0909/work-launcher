@@ -1,4 +1,4 @@
-import { Callout, Code, SampleView } from '../../parts'
+import { Callout, Code, H3, SampleView } from '../../parts'
 import { EXAMPLES_EN } from '../../examples.en'
 import type { SectionProps } from '../../parts'
 
@@ -12,7 +12,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
         function.
       </p>
 
-      <h3>Conditions in YAML (enabledWhen / disabledWhen)</h3>
+      <H3 id="conditions">Conditions in YAML (enabledWhen / disabledWhen)</H3>
       <p>
         With <code>enabledWhen</code>, the item can be pressed only when the condition matches. With{' '}
         <code>disabledWhen</code>, it cannot be pressed when the condition matches. Write the
@@ -39,7 +39,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
         checkbox. An unknown ID, or a value that is not an option, turns the item into an error.
       </p>
 
-      <h3>From a function (ctx.disable / ctx.enable)</h3>
+      <H3 id="ctx-disable">From a function (ctx.disable / ctx.enable)</H3>
       <p>
         When the condition is not just a value, change it from a JS function (function, events or{' '}
         <code>change</code>). Where to put functions and how to call them is in &quot;Adding
@@ -73,7 +73,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
         After <code>ctx.enable</code>, it stays disabled while the YAML condition says so.
       </p>
 
-      <h3>Stopping everything during a task</h3>
+      <H3 id="disable-all">Stopping everything during a task</H3>
       <p>
         With no argument, <code>ctx.disable()</code> and <code>ctx.enable()</code> switch all items.
         Items disabled by ID stay disabled after <code>ctx.enable()</code>, so you can stop
@@ -88,7 +88,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
   }
 }`}</Code>
 
-      <h3>How long items stay disabled</h3>
+      <H3 id="while-disabled">How long items stay disabled</H3>
       <p>
         Items disabled by a function stay disabled when the config file is reloaded. Opening the
         project again makes all items pressable. To start with items disabled, call it in{' '}

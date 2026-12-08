@@ -1,4 +1,4 @@
-import { Callout, Code, Table } from '../../parts'
+import { Callout, Code, H3, Table } from '../../parts'
 
 /** ヘルプの章「git のリポジトリ」（英語） */
 export function Git(): React.JSX.Element {
@@ -30,7 +30,7 @@ export function Git(): React.JSX.Element {
         Set up authentication in git on your PC first (Credential Manager, an ssh key, etc.).
       </Callout>
 
-      <h3>Where to clone</h3>
+      <H3 id="clone-dir">Where to clone</H3>
       <p>
         The parent folder for clones is set once per project with the top-level{' '}
         <code>scm.root</code>. A relative path starts from the working folder (the top-level{' '}
@@ -56,7 +56,7 @@ scm:
         <code>git.fetch</code> seconds.
       </p>
 
-      <h3>Actions</h3>
+      <H3 id="actions">Actions</H3>
       <p>
         Each row has pull, folder and terminal (clone if not cloned yet). The rest are in the
         &quot;…&quot; menu.
@@ -86,7 +86,7 @@ scm:
         ask before running.
       </p>
 
-      <h3>Add commands to the &quot;…&quot; menu</h3>
+      <H3 id="scm-open">Add commands to the &quot;…&quot; menu</H3>
       <p>
         Commands written in <code>scm.open</code> are added to the &quot;…&quot; menu and run in the
         repository folder. Write them like run buttons, with <code>sh</code>, <code>bat</code>,{' '}

@@ -1,4 +1,4 @@
-import { Callout, CheatSheet, Code, Fold, SampleView, Table } from '../../parts'
+import { Callout, CheatSheet, Code, Fold, H3, SampleView, Table } from '../../parts'
 import { EXAMPLES_EN, ITEM_CHEATS_EN } from '../../examples.en'
 import type { SectionProps } from '../../parts'
 
@@ -6,10 +6,10 @@ import type { SectionProps } from '../../parts'
 export function Items({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <h3>Cheat sheet</h3>
+      <H3 id="cheat-sheet">Cheat sheet</H3>
       <CheatSheet cheats={ITEM_CHEATS_EN} platform={platform} />
 
-      <h3>Common attributes</h3>
+      <H3 id="common">Common attributes</H3>
       <p>
         The key you write decides the kind of item: <code>bat</code> makes a button that runs a
         command, <code>open</code> a button that opens a file. This key is called the &quot;type
@@ -42,7 +42,7 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         &quot;Editing the settings&quot; for details.
       </p>
 
-      <h3>Running commands (bat / sh / powershell / python)</h3>
+      <H3 id="commands">Running commands (bat / sh / powershell / python)</H3>
       <p>
         Write the command as the value of the type key. Its output goes to the console. The shell
         used depends on the OS.
@@ -80,14 +80,14 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         it continues without stopping.
       </Callout>
 
-      <h3>Opening files and folders (open)</h3>
+      <H3 id="open">Opening files and folders (open)</H3>
       <p>
         Files open in the same app as when you double-click them. Folders open in Explorer (Finder
         on Mac).
       </p>
       <SampleView example={EXAMPLES_EN.open} platform={platform} />
 
-      <h3>Opening Office files (excel / powerpoint / word)</h3>
+      <H3 id="office">Opening Office files (excel / powerpoint / word)</H3>
       <p>
         <code>readonly: true</code> opens the file read-only, which suits documents you do not want
         to overwrite by accident.
@@ -98,7 +98,7 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         default app, such as Numbers, Keynote or Pages.
       </Callout>
 
-      <h3>Opening in the browser (url)</h3>
+      <H3 id="url">Opening in the browser (url)</H3>
       <p>
         Opens in the default browser. Values in <code>params</code> are URL-encoded and added to the
         end, so you can write search words in any language as they are.
@@ -121,7 +121,7 @@ export function Items({ platform }: SectionProps): React.JSX.Element {
         </p>
       </Fold>
 
-      <h3>Calling a JavaScript function (function)</h3>
+      <H3 id="function">Calling a JavaScript function (function)</H3>
       <p>
         Calls, by name, a function exported with <code>module.exports</code> from a JS file in{' '}
         <code>launcher/scripts/</code>. Use it for work that is hard to do with commands alone. The
