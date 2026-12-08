@@ -54,7 +54,7 @@ export function Section(props: {
 
 /**
  * 章の中の見出し。id は日英で同じ英語にし、Web では `docs/<章>/#<id>` でここへ飛べる。
- * 見出しは h3 まで（→ docs/phase53-try-page-fixes/PLAN.md）
+ * 見出しは h3 まで（→ docs/design.md「Web サイト」）
  */
 export function H3({ id, children }: { id: string; children: ReactNode }): React.JSX.Element {
   const web = useHelpTarget() === 'web'
