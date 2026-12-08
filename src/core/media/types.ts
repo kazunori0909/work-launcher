@@ -1,6 +1,6 @@
 // gallery・sounds 項目の並べ方と、メインが読んだフォルダの中身
 
-export const GALLERY_LAYOUTS = ['grid', 'masonry', 'justified'] as const
+export const GALLERY_LAYOUTS = ['grid', 'masonry', 'justified', 'list'] as const
 export type GalleryLayout = (typeof GALLERY_LAYOUTS)[number]
 export const GALLERY_SORTS = ['name', 'date'] as const
 export type GallerySort = (typeof GALLERY_SORTS)[number]
@@ -13,6 +13,8 @@ export interface GalleryFile {
   media: 'image' | 'video' | 'audio' | 'other'
   /** 更新日時（ミリ秒）。画面のキャッシュを捨てるのに使う */
   mtime: number
+  /** ファイルの大きさ（バイト。list で出す） */
+  bytes?: number
   /** 画像の幅と高さ（justified のときだけメインが読む。読めなければ無い） */
   width?: number
   height?: number

@@ -34,7 +34,7 @@ export interface GitRepos {
   open(index: number, target: GitOpenTarget): Promise<void>
   runTool(index: number, tool: number): Promise<void>
   /** 失敗したときは onError に出して undefined */
-  loadLog(index: number): Promise<{ title: string; commits: GitCommit[] } | undefined>
+  loadLog(index: number, all: boolean): Promise<{ title: string; commits: GitCommit[] } | undefined>
   loadBranches(index: number): Promise<string[] | undefined>
 }
 
@@ -133,9 +133,10 @@ export function useGitRepos({ item, pageId, path, fetch, onError }: Options): Gi
   }
 
   const loadLog = async (
-    index: number
+    index: number,
+    all: boolean
   ): Promise<{ title: string; commits: GitCommit[] } | undefined> => {
-    const r = await window.launcher.gitLog(pageId, path, index)
+    const r = await window.launcher.gitLog(pageId, path, index, all)
     if ('error' in r) {
       onError(`${name(index)}: ${r.error}`)
       return undefined

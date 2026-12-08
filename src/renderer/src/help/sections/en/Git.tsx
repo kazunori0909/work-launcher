@@ -74,7 +74,10 @@ scm:
             'Undo changes and delete new files',
             'Also deletes new files (files listed in .gitignore are kept)'
           ],
-          ['Show history', 'The last 30 commits of the current branch, with a branch graph'],
+          [
+            'Show history',
+            'The last 30 commits of the current branch, with a branch graph. Check "All branches" to include commits on other branches'
+          ],
           ['Open in GitHub', 'Opens the repository page in the browser']
         ]}
       />

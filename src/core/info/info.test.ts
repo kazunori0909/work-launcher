@@ -17,7 +17,6 @@ import {
   registryDefaultName
 } from './windows'
 import {
-  formatBytes,
   gpuLabel,
   infoSections,
   infoText,
@@ -28,6 +27,7 @@ import {
 } from './labels'
 import type { SystemInfo } from './types'
 import { builtinToolCommand, isUnsupportedTool, toolDisplayName } from './builtinTools'
+import { formatBytes } from '../shared/format'
 
 it('parseKeyValues: sw_vers の出力', () => {
   const text = 'ProductName:\t\tmacOS\nProductVersion:\t\t26.6.2\nBuildVersion:\t\t25G83\n'

@@ -120,6 +120,76 @@
   object-fit: cover;
 }
 
+/* list … 1行に小さいサムネイル・名前・種類・大きさ・更新日時。列の幅は行どうしで揃える（subgrid） */
+.gallery-rows {
+  display: grid;
+  /* 横幅は中身に合わせる（横いっぱいにすると、名前と日時の間で視線が飛ぶ）。長い名前はウィンドウの幅で切る */
+  grid-template-columns: 40px minmax(0, auto) auto auto auto;
+  column-gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.gallery-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  /* subgrid の横の padding は端の列に食い込むので、縦だけにする */
+  padding: 4px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.gallery-row.other {
+  cursor: pointer;
+}
+
+.gallery-row:hover {
+  background: var(--surface);
+}
+
+.gallery-row .gallery-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+}
+
+.gallery-row .gallery-thumb > img,
+.gallery-row .gallery-thumb > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-row .gallery-play {
+  padding: 3px;
+}
+
+.gallery-row-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-row-type,
+.gallery-row-bytes,
+.gallery-row-date {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gallery-row-bytes {
+  text-align: right;
+}
+
 .gallery-tile {
   display: flex;
   flex-direction: column;

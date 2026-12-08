@@ -45,13 +45,18 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
     top: number
   }>()
   /** 開いている履歴 */
-  const [log, setLog] = useState<{ title: string; commits: GitCommit[] }>()
+  const [log, setLog] = useState<{
+    index: number
+    all: boolean
+    title: string
+    commits: GitCommit[]
+  }>()
 
   const name = (index: number): string => repoName(item.repos[index])
 
-  const showLog = async (index: number): Promise<void> => {
-    const r = await loadLog(index)
-    if (r) setLog(r)
+  const showLog = async (index: number, all = false): Promise<void> => {
+    const r = await loadLog(index, all)
+    if (r) setLog({ index, all, ...r })
   }
 
   const isOpen = (kind: 'branch' | 'more', index: number): boolean =>
@@ -272,7 +277,15 @@ export function GitTable({ item, pageId, path, fetch, tools, onError }: Props): 
           onClose={() => setMenu(undefined)}
         />
       )}
-      {log && <GitLogDialog {...log} onClose={() => setLog(undefined)} />}
+      {log && (
+        <GitLogDialog
+          title={log.title}
+          commits={log.commits}
+          all={log.all}
+          onAllChange={(all) => void showLog(log.index, all)}
+          onClose={() => setLog(undefined)}
+        />
+      )}
     </div>
   )
 }

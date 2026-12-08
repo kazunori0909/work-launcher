@@ -88,10 +88,9 @@
 - TypeScript 7.1 に上げる。7.1 RC では型チェック・テストは直さずに通るが、lint は typescript-eslint 8.74 が止める（peer は `<6.1.0`。対応は typescript-eslint#10940）。正式版と typescript-eslint の対応がそろってから（2026-12）（→ phase12）
 - Electron 46（安定版は 2027-01 予定、Node 26 入り）に上げ、`@types/node` も 26 にする（2026-11）
 - Dependabot #1（minimatch の DoS、開発用の依存のみ）の残り。electron-builder が minimatch 11 に上げたら更新で消す（27 alpha でも ^10、2026-11）
-- ギャラリーの並べ方に一覧（list）・モザイクを足す。PDF などは OS のサムネイルを出す（→ phase43）
+- ギャラリーで PDF などに OS のサムネイルを出す（OS ごとの確認が要る）。モザイクは大きくするタイルの決め方が目的に合わないので作らない（→ phase43）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
-- git の履歴に、ほかのブランチ（`--all`）も出すか決める（→ phase40）
-- 組み込みのツールに pnpm・yarn（corepack の確認ダイアログに注意）・bun・deno・uv・gh・Unity Hub・Visual Studio を足す（→ phase28）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）
 - Windows で Info の「更新」のときにレジストリの PATH を読み直す（いまはアプリを起動し直すまで、入れたツールが見えない）（→ phase28）
+- Windows の実機で、サンプル案件のサウンドの見本9つ（wav・mp3・ogg・opus・m4a・aac・flac）が最後まで鳴るか確かめる。Mac は確かめた（#91）。ほかの Windows の確認とまとめて頼む
 - `function` の `wait: true` で受け取る出力に上限が無い。大量に出すコマンドで困る例が出たら考える（→ phase36）

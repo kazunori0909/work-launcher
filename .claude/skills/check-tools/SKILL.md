@@ -45,6 +45,8 @@ Mac の Homebrew は `HOMEBREW_NO_AUTO_UPDATE=1` を付けて動かす（他の�
 | 名前            | Mac（Homebrew）                          | Windows（winget の ID）      |
 | --------------- | ---------------------------------------- | ---------------------------- |
 | ruby            | `brew install ruby`                      | `RubyInstallerTeam.Ruby.3.4` |
+| pnpm            | `brew install pnpm`                      | `pnpm.pnpm`                  |
+| yarn            | `brew install yarn`                      | `Yarn.Yarn`                  |
 | go              | `brew install go`                        | `GoLang.Go`                  |
 | rust            | 下の注を見る                             | `Rustlang.Rustup`            |
 | php             | `brew install php`                       | `PHP.PHP.8.4`                |

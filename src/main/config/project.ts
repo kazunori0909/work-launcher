@@ -178,7 +178,8 @@ async function listDir(abs: string): Promise<DirEntry[] | undefined> {
         const full = path.join(abs, e.name)
         // シンボリックリンクは先を見て、フォルダかファイルかを決める
         const st = await stat(full).catch(() => undefined)
-        return { name: e.name, dir: st?.isDirectory() ?? false, mtime: st?.mtimeMs ?? 0 }
+        const dir = st?.isDirectory() ?? false
+        return { name: e.name, dir, mtime: st?.mtimeMs ?? 0, ...(st && !dir && { bytes: st.size }) }
       })
     )
   } catch {

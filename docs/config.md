@@ -381,7 +381,7 @@ info: # → 7章
 
 ```yaml
 - gallery: docs/screenshots # 相対パスは ${workDir} 起点（open と同じ）。絶対パスも書ける
-  layout: grid # grid（既定。同じ大きさに切り抜く）| justified（行の高さを揃える）| masonry（列に詰める）
+  layout: grid # grid（既定。同じ大きさに切り抜く）| justified（行の高さを揃える）| masonry（列に詰める）| list（1行に1ファイル）
   size: 160 # タイルの幅（px）。justified では行の高さ
   aspect: 1/1 # grid のタイルの比率。4/3・16:9・1.5 のように書く
   caption: true # タイルの下にファイル名を出す
@@ -397,6 +397,7 @@ info: # → 7章
   - `justified` … 縦横比を保ち、行の高さを揃えて横幅いっぱいに並べる。名前の順（`sort` の順）に左から読める。
     縦横比は画像の先頭を読んで決める。読めない画像と動画は、画面で読み込んでから直す
   - `masonry` … 縦横比を保ち、列ごとに上から詰める。並びは列ごとに上から下になる
+  - `list` … 1行に1ファイルで、小さいサムネイル・名前・種類（拡張子）・大きさ・更新日時を並べる。`size`・`aspect`・`caption` は使わない
 - `files` はファイル名に当てる。`*`（何文字でも）と `?`（1文字）だけを使い、大文字・小文字は区別しない
 - 書いたフォルダの中は、ランチャーのフォルダの外でも表示する（`..` でそのフォルダの外には出られない）
 - フォルダにファイルを足す・消すと並べ直す。`.` で始まるファイル・フォルダは出さない。1つのギャラリーに出すのは 2000 ファイルまで
@@ -672,6 +673,7 @@ repos の各行に書けるのは `url`（必須）・`dir`・`branch`・`label`
 | フォルダ・ターミナル | Mac は Finder・ターミナル、Windows はエクスプローラー・Windows Terminal（無ければ cmd） |
 | `scm.open` の行      | 書いたコマンドを、リポジトリのフォルダで動かす                                          |
 
+- 履歴の「全ブランチ」に入れると、ほかのブランチ（手元・サーバー）とタグのコミットも混ぜる（開くたびに外れた状態に戻る）
 - 行に出すのは pull・フォルダ・ターミナル（未取得ならクローン）だけ。戻す・完全に戻す・履歴・ページを開く・`scm.open` は「…」の一覧に入れる
 - クローン・pull・戻す・ブランチの切り替えはコンソールに出す。戻す・完全に戻すは確認してから動かす
 - pull・戻すは、追いかけるサーバーのブランチが無いと押せない
@@ -789,7 +791,7 @@ info:
   Windows は固定・リムーバブル・ネットワークドライブ）
 - `env`: 表示する環境変数の名前。`PATH` は1行に1つずつ出す
 - `tools`: 名前だけなら組み込みの取り方を使う。組み込みに無い名前は `command` が必須
-  - 組み込み（初期）: `git`・`java`・`dotnet`・`go`・`rust`（`rustc` のバージョン）・`node`・`npm`・`python`（Mac は `python3`、Windows は `py` を先に試す）・`ruby`・`php`・`docker`
+  - 組み込み（初期）: `git`・`java`・`dotnet`・`go`・`rust`（`rustc` のバージョン）・`node`・`npm`・`pnpm`・`yarn`・`python`（Mac は `python3`、Windows は `py` を先に試す）・`ruby`・`php`・`docker`
   - Windows と Mac だけの組み込み: `steam`（「Steam について」に出るクライアントのバージョン）・`epic`（Epic Games Launcher のバージョン）。
     Windows はインストール先をレジストリから探す。Mac は Epic Games Launcher のアプリ（探し方は下のアプリと同じ）と、
     Steam が初回起動で入れるクライアントを見る（一度も起動していなければ「未インストール」）。
@@ -799,6 +801,8 @@ info:
     `antigravity`（Antigravity）・`antigravity-ide`（Antigravity IDE）・`cursor`（Cursor）。アプリの「バージョン情報」と同じ値を出す。
     Windows はアンインストール情報を表示名で探す。Mac はアプリの Info.plist を読む。アプリは `/Applications`・`~/Applications` の順に見て、無ければ Spotlight でバンドル ID から探す（好きな場所に置いたアプリも取れる。Spotlight の索引から外した場所は見つからない）。
     表示名は製品名
+  - `pnpm`・`yarn` を corepack で入れたときは、案件で決めたバージョンが手元にあればそれを出す。
+    手元に無いときは、Info を開いただけでダウンロードはせず「未インストール」と出す（一度 `pnpm`・`yarn` を動かせば取れる）
   - AI の CLI: `claude-code`（`claude`）・`codex-cli`（`codex`）・`gemini-cli`（`gemini`）・`copilot-cli`（GitHub Copilot CLI、`copilot`）・`antigravity-cli`（`agy`）。`--version` の出力から取る。全 OS で取れる
   - 組み込みの名前に `command`・`pattern` を書くと、取り方を上書きする（ツール側の取り方が変わり、アプリを更新できないとき）。
     `command` を書けば `command` と `pattern` をまとめて置き換え、全 OS でそのコマンドを使う。

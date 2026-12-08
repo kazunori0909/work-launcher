@@ -34,6 +34,6 @@ export async function toolInfo(
     return { name }
   }
   // 案件ごとにバージョンを切り替えるツール（mise など）に合わせ、案件フォルダで動かす
-  const r = await runShell(cmd.command, launcherDir)
+  const r = await runShell(cmd.command, launcherDir, undefined, cmd.env)
   return { name, ...toolResult(r.ok, r.text, cmd.pattern) }
 }

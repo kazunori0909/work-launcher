@@ -2,6 +2,7 @@ import { useContext, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { galleryKey, viewableFiles } from '../../../../core/media/gallery'
 import { folderName } from '../../../../core/shared/paths'
+import { formatBytes, formatDateTime } from '../../../../core/shared/format'
 import { t } from '../../../../core/i18n'
 import type { GalleryFile, GalleryListing } from '../../../../core/media/types'
 import type { Item } from '../../../../core/page/types'
@@ -79,21 +80,25 @@ function Gallery({
                   {section.dir}
                 </div>
               )}
-              <div className="gallery-tiles">
-                {section.files.map((f) => (
-                  <Tile
-                    key={f.path}
-                    file={f}
-                    src={src(f)}
-                    caption={item.caption}
-                    justified={item.layout === 'justified'}
-                    onClick={() =>
-                      !isViewable(f)
-                        ? onOpen(f.path)
-                        : setZoomed(viewable.findIndex((v) => v.path === f.path))
-                    }
-                  />
-                ))}
+              <div className={item.layout === 'list' ? 'gallery-rows' : 'gallery-tiles'}>
+                {section.files.map((f) => {
+                  const onClick = (): void =>
+                    !isViewable(f)
+                      ? onOpen(f.path)
+                      : setZoomed(viewable.findIndex((v) => v.path === f.path))
+                  return item.layout === 'list' ? (
+                    <Row key={f.path} file={f} src={src(f)} onClick={onClick} />
+                  ) : (
+                    <Tile
+                      key={f.path}
+                      file={f}
+                      src={src(f)}
+                      caption={item.caption}
+                      justified={item.layout === 'justified'}
+                      onClick={onClick}
+                    />
+                  )
+                })}
               </div>
             </section>
           )
@@ -128,6 +133,37 @@ function justifiedStyle(ratio: number): CSSProperties {
   } as CSSProperties
 }
 
+/** list の1行。小さいサムネイル・名前・種類（拡張子）・大きさ・更新日時 */
+function Row({
+  file,
+  src,
+  onClick
+}: {
+  file: GalleryFile
+  src: string
+  onClick(): void
+}): React.JSX.Element {
+  const dot = file.name.lastIndexOf('.')
+  return (
+    <button
+      type="button"
+      className={`gallery-row ${isViewable(file) ? file.media : 'other'}`}
+      data-tooltip={isViewable(file) ? undefined : t().ui.galleryOpenFile(file.path)}
+      onClick={onClick}
+    >
+      <Thumb file={file} src={src} iconSize={18} />
+      <span className="gallery-row-name">{file.name}</span>
+      <span className="gallery-row-type">
+        {dot > 0 ? file.name.slice(dot + 1).toUpperCase() : ''}
+      </span>
+      <span className="gallery-row-bytes">
+        {file.bytes !== undefined ? formatBytes(file.bytes) : ''}
+      </span>
+      <span className="gallery-row-date">{file.mtime ? formatDateTime(file.mtime) : ''}</span>
+    </button>
+  )
+}
+
 function Tile({
   file,
   src,
@@ -158,36 +194,66 @@ function Tile({
       data-tooltip={caption ? undefined : tooltip}
       onClick={onClick}
     >
-      <span className="gallery-thumb">
-        {!isViewable(file) || failed ? (
-          <Icon name={failed ? 'image-off' : 'file'} size={32} />
-        ) : file.media === 'video' ? (
-          <>
-            {/* #t で最初のコマを出す。読み込みは中身の情報だけにする */}
-            <video
-              src={`${src}#t=0.1`}
-              preload="metadata"
-              muted
-              onLoadedMetadata={(e) =>
-                measure(e.currentTarget.videoWidth, e.currentTarget.videoHeight)
-              }
-              onError={() => setFailed(true)}
-            />
-            <span className="gallery-play">
-              <Icon name="play" size={20} />
-            </span>
-          </>
-        ) : (
-          <img
-            src={src}
-            alt={file.name}
-            loading="lazy"
-            onLoad={(e) => measure(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
-            onError={() => setFailed(true)}
-          />
-        )}
-      </span>
+      <Thumb
+        file={file}
+        src={src}
+        iconSize={32}
+        onFailed={() => setFailed(true)}
+        onSize={measure}
+      />
       {caption && <span className="gallery-caption">{file.name}</span>}
     </button>
+  )
+}
+
+/** タイルと list の行のサムネイル。画像・動画でないもの、読めなかったものはアイコンにする */
+function Thumb({
+  file,
+  src,
+  iconSize,
+  onFailed,
+  onSize
+}: {
+  file: GalleryFile
+  src: string
+  iconSize: number
+  onFailed?(): void
+  onSize?(width: number, height: number): void
+}): React.JSX.Element {
+  const [failed, setFailed] = useState(false)
+  const fail = (): void => {
+    setFailed(true)
+    onFailed?.()
+  }
+  return (
+    <span className="gallery-thumb">
+      {!isViewable(file) || failed ? (
+        <Icon name={failed ? 'image-off' : 'file'} size={iconSize} />
+      ) : file.media === 'video' ? (
+        <>
+          {/* #t で最初のコマを出す。読み込みは中身の情報だけにする */}
+          <video
+            src={`${src}#t=0.1`}
+            preload="metadata"
+            muted
+            onLoadedMetadata={(e) =>
+              onSize?.(e.currentTarget.videoWidth, e.currentTarget.videoHeight)
+            }
+            onError={fail}
+          />
+          <span className="gallery-play">
+            <Icon name="play" size={Math.round(iconSize * 0.6)} />
+          </span>
+        </>
+      ) : (
+        <img
+          src={src}
+          alt={file.name}
+          loading="lazy"
+          onLoad={(e) => onSize?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)}
+          onError={fail}
+        />
+      )}
+    </span>
   )
 }

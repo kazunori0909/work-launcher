@@ -216,6 +216,16 @@
   font-weight: 600;
 }
 
+.git-log-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: normal;
+  cursor: pointer;
+}
+
 .git-log-close {
   display: flex;
   padding: 4px;

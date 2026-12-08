@@ -1,6 +1,7 @@
 // Info の画面とコピー用のテキストに出す文言。画面から使うため、node: モジュールに依存させない
 
 import { t } from '../i18n'
+import { formatBytes } from '../shared/format'
 import type {
   DriveInfo,
   GpuInfo,
@@ -20,17 +21,6 @@ export function toolVersionLabel(tool: ToolInfo): string {
   if (tool.version) return tool.version
   if (tool.unsupported) return t().info.unsupported
   return tool.mismatch ? t().info.mismatch : t().info.notInstalled
-}
-
-export function formatBytes(bytes: number): string {
-  const units = ['B', 'KB', 'MB', 'GB', 'TB']
-  let v = bytes
-  let i = 0
-  while (v >= 1024 && i < units.length - 1) {
-    v /= 1024
-    i++
-  }
-  return `${v >= 100 || i === 0 ? Math.round(v) : v.toFixed(1)} ${units[i]}`
 }
 
 export function osLabel(info: SystemInfo): string {
