@@ -186,7 +186,7 @@ export interface Cheat extends Example {
   more?: Example[]
 }
 
-/** 「ボタンを追加」の先頭に出す早見表。省略できる属性は書かない */
+/** 「ボタンを追加」の先頭に出すチートシート。省略できる属性は書かない */
 export const ITEM_CHEATS: Cheat[] = [
   {
     name: 'bat',
@@ -239,7 +239,7 @@ export const ITEM_CHEATS: Cheat[] = [
   }
 ]
 
-/** 「選択肢」の先頭に出す早見表。値は ${select:ID} で使う */
+/** 「選択肢」の先頭に出すチートシート。値は ${select:ID} で使う */
 export const ELEMENT_CHEATS: Cheat[] = [
   {
     name: 'select',
@@ -258,7 +258,7 @@ export const ELEMENT_CHEATS: Cheat[] = [
   }
 ]
 
-/** 「レイアウトと装飾」の先頭に出す早見表 */
+/** 「レイアウトと装飾」の先頭に出すチートシート */
 export const LAYOUT_CHEATS: Cheat[] = [
   {
     name: 'heading',

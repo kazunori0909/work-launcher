@@ -10,7 +10,7 @@ export function Display({ platform }: SectionProps): React.JSX.Element {
   const { onLink } = useContext(EmbedContext)
   return (
     <>
-      <H3 id="cheat-sheet">早見表</H3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <CheatSheet cheats={LAYOUT_CHEATS} platform={platform} />
 
       <H3 id="break-heading">改行と見出し（break / heading）</H3>

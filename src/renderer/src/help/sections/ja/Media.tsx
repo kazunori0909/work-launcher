@@ -6,7 +6,7 @@ import { MEDIA_CHEATS } from '../../examples'
 export function Media({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <H3 id="cheat-sheet">早見表</H3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <CheatSheet cheats={MEDIA_CHEATS} platform={platform} />
 
       <H3 id="image">画像（image）</H3>

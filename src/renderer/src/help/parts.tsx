@@ -18,7 +18,7 @@ import type { Cheat, Example } from './examples'
 import { t } from '../../../core/i18n'
 import { useHelpTarget } from './target'
 
-// ヘルプの章で使う部品（章の枠・コード・表・見本・早見表）
+// ヘルプの章で使う部品（章の枠・コード・表・見本・チートシート）
 
 /** 章に渡すもの（使う章だけが受け取る） */
 export interface SectionProps {
@@ -210,7 +210,7 @@ function useSampleSelections(items: Item[]): SelectContextValue & { reset(ids: s
   }, [items, chosen])
 }
 
-/** 種類・コード・表示を1行ずつ並べた早見表 */
+/** 種類・コード・表示を1行ずつ並べたチートシート */
 export function CheatSheet({
   cheats,
   platform
@@ -262,7 +262,7 @@ function CheatRow({ cheat, platform }: { cheat: Cheat; platform: string }): Reac
   )
 }
 
-/** 早見表の1つの見本（コードと表示の2列） */
+/** チートシートの1つの見本（コードと表示の2列） */
 function CheatCells({
   example,
   platform

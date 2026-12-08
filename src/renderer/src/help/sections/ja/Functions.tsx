@@ -23,7 +23,7 @@ module.exports = {
   }
 }`}</Code>
 
-      <H3 id="cheat-sheet">早見表</H3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <Table
         head={['YAML', '関数の中', '2つ目の引数に書けるもの']}
         rows={[

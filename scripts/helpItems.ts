@@ -17,7 +17,7 @@ const SOURCES = [
   file('src/renderer/src/help/examples.en.ts')
 ]
 
-/** 例のモジュールが書き出している見本を全部（早見表の more も） */
+/** 例のモジュールが書き出している見本を全部（チートシートの more も） */
 export function examplesOf(mod: Record<string, unknown>): Example[] {
   const out: Example[] = []
   for (const value of Object.values(mod)) {

@@ -6,7 +6,7 @@ import type { SectionProps } from '../../parts'
 export function Items({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
-      <H3 id="cheat-sheet">早見表</H3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <CheatSheet cheats={ITEM_CHEATS} platform={platform} />
 
       <H3 id="common">共通の属性</H3>

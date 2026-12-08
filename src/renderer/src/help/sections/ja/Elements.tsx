@@ -11,7 +11,7 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
         <code>{'${select:ID}'}</code> と書いて差し込みます。function からは{' '}
         <code>ctx.select.ID</code> で読めます。
       </p>
-      <H3 id="cheat-sheet">早見表</H3>
+      <H3 id="cheat-sheet">チートシート</H3>
       <CheatSheet cheats={ELEMENT_CHEATS} platform={platform} />
 
       <H3 id="select">選択（select）</H3>
