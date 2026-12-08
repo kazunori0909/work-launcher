@@ -57,6 +57,9 @@
   わざと誤りを書いた見本（エラーの章）だけは、文言が表示の言語で変わるので項目を手で書く（由来: [Phase 46](archive/phase46-small-fixes/PLAN.md)）
 - gallery はタイルの上に見出し（フォルダ名・ファイルの数）をいつも出し、フォルダ名を押すと開く。sounds と見た目と操作を揃えるため。
   キーで出し分ける案と、右上にアイコンだけ置く案は採らなかった（由来: [Phase 46](archive/phase46-small-fixes/PLAN.md)）
+- gallery の画像・動画でないファイルには、OS のサムネイル（`createThumbnailFromPath`）を返ったとおりに出し、キーは足さない。作れないときはアプリのアイコンにする。
+  Mac は中身を描けない種類でもアイコンを返して縮小画像と見分けられず、Windows は多くの種類で失敗するので、拡張子の表を OS ごとに持つ案は採らない。
+  Windows で `app.getFileIcon` の OS のアイコンを出す案も採らない（最大 32px で小さく見え、Windows だけの分かれ道が増える）（由来: [Phase 51](archive/phase51-os-thumbnails/PLAN.md)）
 - 確認（項目の `confirm`・git の戻す）は、初期のボタンをキャンセルにする。Enter を押し違えたときに、影響の少ない方になるため。
   画面に重ねるダイアログを自前で出す。ブラウザの `window.confirm` は初期のボタンが OK で変えられない。
   OS のダイアログ（`dialog.showMessageBox`）は、Mac で初期と Esc の両方をキャンセルにすると、どのボタンも選ばれていない見た目になる（由来: [Phase 41](archive/phase41-confirm-dialog/PLAN.md)）
