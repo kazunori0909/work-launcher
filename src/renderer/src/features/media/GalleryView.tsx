@@ -22,7 +22,7 @@ export function GalleryView({
   path: number[]
 }): React.JSX.Element {
   const { pageId, onError } = useContext(PageContext)
-  const { galleries, fileUrl } = useContext(EmbedContext)
+  const { galleries, fileUrl, thumbUrl } = useContext(EmbedContext)
   const listing = galleries[galleryKey(pageId ?? '', path)]
   if (pageId === undefined || !listing) {
     return <div className="item-gallery-note">{t().ui.galleryPreview(item.path)}</div>
@@ -32,21 +32,40 @@ export function GalleryView({
     const result = await window.launcher.galleryOpen(pageId, path, file)
     if (result.error) onError(`■ ${file || item.path}: ${result.error}`)
   }
-  return <Gallery item={item} listing={listing} src={(f) => fileUrl(listing, f)} onOpen={open} />
+  return (
+    <Gallery
+      item={item}
+      listing={listing}
+      src={(f) => fileUrl(listing, f)}
+      thumb={thumbUrl && ((f, size) => thumbUrl(listing, f, size))}
+      onOpen={open}
+    />
+  )
 }
+
+/** list の行のサムネイルの1辺（px。gallery.css の .gallery-row .gallery-thumb と揃える） */
+const ROW_THUMB = 40
 
 function Gallery({
   item,
   listing,
   src,
+  thumb,
   onOpen
 }: {
   item: GalleryItem
   listing: GalleryListing
   src(file: GalleryFile): string
+  /** 画像・動画でないファイルの OS のサムネイルの URL（size は1辺の画素）。無ければアイコン */
+  thumb?(file: GalleryFile, size: number): string
   onOpen(file: string): void
 }): React.JSX.Element {
   const [zoomed, setZoomed] = useState<number>()
+  const list = item.layout === 'list'
+  // 画面の画素で頼む（高解像度の画面でぼやけないように）
+  const thumbPx = (list ? ROW_THUMB : item.size) * window.devicePixelRatio
+  const osThumb = (f: GalleryFile): string | undefined =>
+    thumb && !isViewable(f) ? thumb(f, thumbPx) : undefined
   const viewable = viewableFiles(listing)
   const style = {
     '--gallery-size': `${item.size}px`,
@@ -80,19 +99,20 @@ function Gallery({
                   {section.dir}
                 </div>
               )}
-              <div className={item.layout === 'list' ? 'gallery-rows' : 'gallery-tiles'}>
+              <div className={list ? 'gallery-rows' : 'gallery-tiles'}>
                 {section.files.map((f) => {
                   const onClick = (): void =>
                     !isViewable(f)
                       ? onOpen(f.path)
                       : setZoomed(viewable.findIndex((v) => v.path === f.path))
-                  return item.layout === 'list' ? (
-                    <Row key={f.path} file={f} src={src(f)} onClick={onClick} />
+                  return list ? (
+                    <Row key={f.path} file={f} src={src(f)} thumb={osThumb(f)} onClick={onClick} />
                   ) : (
                     <Tile
                       key={f.path}
                       file={f}
                       src={src(f)}
+                      thumb={osThumb(f)}
                       caption={item.caption}
                       justified={item.layout === 'justified'}
                       onClick={onClick}
@@ -137,10 +157,12 @@ function justifiedStyle(ratio: number): CSSProperties {
 function Row({
   file,
   src,
+  thumb,
   onClick
 }: {
   file: GalleryFile
   src: string
+  thumb?: string
   onClick(): void
 }): React.JSX.Element {
   const dot = file.name.lastIndexOf('.')
@@ -151,7 +173,7 @@ function Row({
       data-tooltip={isViewable(file) ? undefined : t().ui.galleryOpenFile(file.path)}
       onClick={onClick}
     >
-      <Thumb file={file} src={src} iconSize={18} />
+      <Thumb file={file} src={src} thumb={thumb} iconSize={18} />
       <span className="gallery-row-name">{file.name}</span>
       <span className="gallery-row-type">
         {dot > 0 ? file.name.slice(dot + 1).toUpperCase() : ''}
@@ -167,12 +189,14 @@ function Row({
 function Tile({
   file,
   src,
+  thumb,
   caption,
   justified,
   onClick
 }: {
   file: GalleryFile
   src: string
+  thumb?: string
   caption: boolean
   justified: boolean
   onClick(): void
@@ -197,6 +221,7 @@ function Tile({
       <Thumb
         file={file}
         src={src}
+        thumb={thumb}
         iconSize={32}
         onFailed={() => setFailed(true)}
         onSize={measure}
@@ -206,16 +231,21 @@ function Tile({
   )
 }
 
-/** タイルと list の行のサムネイル。画像・動画でないもの、読めなかったものはアイコンにする */
+/**
+ * タイルと list の行のサムネイル。画像・動画でないものは OS のサムネイル（thumb）を出す。
+ * thumb が無いもの、読めなかったものはアイコンにする
+ */
 function Thumb({
   file,
   src,
+  thumb,
   iconSize,
   onFailed,
   onSize
 }: {
   file: GalleryFile
   src: string
+  thumb?: string
   iconSize: number
   onFailed?(): void
   onSize?(width: number, height: number): void
@@ -227,8 +257,21 @@ function Thumb({
   }
   return (
     <span className="gallery-thumb">
-      {!isViewable(file) || failed ? (
-        <Icon name={failed ? 'image-off' : 'file'} size={iconSize} />
+      {!isViewable(file) ? (
+        thumb && !failed ? (
+          // OS のサムネイルは頼んだ大きさの正方形で、余りは透明（縦横比は分からないので測らない）
+          <img
+            className="gallery-os-thumb"
+            src={thumb}
+            alt={file.name}
+            loading="lazy"
+            onError={fail}
+          />
+        ) : (
+          <Icon name="file" size={iconSize} />
+        )
+      ) : failed ? (
+        <Icon name="image-off" size={iconSize} />
       ) : file.media === 'video' ? (
         <>
           {/* #t で最初のコマを出す。読み込みは中身の情報だけにする */}

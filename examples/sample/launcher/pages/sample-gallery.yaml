@@ -21,9 +21,9 @@ items:
     layout: list
     files: ['*']
     sort: date
-  - heading: files で選んだファイル（画像でないものは押すとアプリで開く）
+  - heading: files で選んだファイル（画像でないものは OS のサムネイルを出し、押すとアプリで開く）
   - gallery: gallery
-    files: ['*.md', 'star.*', '0?-*']
+    files: ['*.md', '*.pdf', 'star.*', '0?-*']
     subfolders: true
     aspect: 4/3
     size: 120
