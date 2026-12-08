@@ -13,10 +13,11 @@ const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"'
 /** HTML の文字だけ。タグは消えるまで繰り返し消し、エンティティはそのあとで戻す */
 function textOf(html: string): string {
   let text = html
-  for (let prev = ''; prev !== text; ) {
+  let prev
+  do {
     prev = text
     text = text.replace(/<[^>]*>/g, '')
-  }
+  } while (text !== prev)
   return text.replace(/&(amp|lt|gt|quot|#39);/g, (_, e: string) => ENTITIES[e]).trim()
 }
 
