@@ -31,7 +31,8 @@ export function helpIconNames(): string[] {
     'src/renderer/src/features/media/GalleryView.tsx',
     'src/renderer/src/features/media/Lightbox.tsx',
     'src/renderer/src/features/media/SoundsView.tsx',
-    'site/src/components/TryLauncher.tsx'
+    'site/src/components/TryLauncher.tsx',
+    'site/src/components/DocLinks.tsx'
   ]) {
     for (const m of read(file).matchAll(/<Icon name=(?:"([a-z0-9-]+)"|\{([^}]*)\})/g)) {
       if (m[1]) names.add(m[1])

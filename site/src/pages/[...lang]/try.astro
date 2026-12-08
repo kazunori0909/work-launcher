@@ -7,6 +7,7 @@ import '../../../../src/renderer/src/features/media/sounds.css'
 import Base from '../../layouts/Base.astro'
 import { TryLauncher } from '../../components/TryLauncher'
 import { LANG_PARAMS, SITE } from '../../i18n'
+import { docTitles } from '../../try/docTitles'
 import { phrase } from '../../phrase'
 
 // 体験ページ。アプリの画面を触ると、何が起こるかをチャット風に出す（→ docs/archive/phase32-try-page/PLAN.md）
@@ -24,6 +25,6 @@ const m = SITE[lang].try
       <h1 set:html={phrase(m.title, lang)} />
       <p class="s-section-lead" set:html={phrase(m.lead, lang)} />
     </header>
-    <TryLauncher client:load lang={lang} />
+    <TryLauncher client:load lang={lang} docTitles={docTitles(lang)} />
   </main>
 </Base>

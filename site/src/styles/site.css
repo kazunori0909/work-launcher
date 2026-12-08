@@ -1387,6 +1387,35 @@ body {
   font-size: 13px;
 }
 
+/* 説明の章・見出しへのリンク。吹き出しの下の端まで広げたフッターにして、本文のリンクと分ける */
+.s-try-bubble > .s-try-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 10px -14px -10px;
+  padding: 7px 14px 8px;
+  border-top: 1px solid color-mix(in srgb, var(--s-accent) 18%, var(--s-border));
+  border-radius: 0 0 16px 4px;
+  /* チャット欄の背景（--s-bg-alt）と同化しないよう、アクセントを薄く混ぜる */
+  background: color-mix(in srgb, var(--s-accent) 8%, var(--s-surface));
+}
+
+.s-try-docs a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  color: var(--s-muted);
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.s-try-docs a:hover,
+.s-try-docs a:focus-visible {
+  color: var(--s-accent);
+  text-decoration: underline;
+}
+
 .s-try-typing {
   display: flex;
   gap: 4px;

@@ -47,6 +47,8 @@ import {
   LINE_DELAY,
   stopFakeRun
 } from '../try/fakeLauncher'
+import { DocLinkContext } from '../try/docLinks'
+import type { DocTitles } from '../try/docLinks'
 import { fakeGit, GIT_DEMO } from '../try/gitDemo'
 import { isMediaTab, mediaFileUrl, mediaListings, mediaTab } from '../try/mediaDemo'
 import { DEMO_CURRENT, fakeUpdate } from '../try/updateDemo'
@@ -71,10 +73,20 @@ const osName = (platform: string): string =>
 const noSubscribe = (): (() => void) => () => {}
 const viewerPlatform = (): string => (navigator.userAgent.includes('Mac') ? 'darwin' : 'win32')
 
-export function TryLauncher({ lang }: { lang: Lang }): React.JSX.Element {
+export function TryLauncher({
+  lang,
+  docTitles
+}: {
+  lang: Lang
+  /** 吹き出しの末尾の、説明へのリンクの文字（ビルド時に try/docTitles.tsx で作る） */
+  docTitles: DocTitles
+}): React.JSX.Element {
+  const docs = useMemo(() => ({ lang, titles: docTitles }), [lang, docTitles])
   return (
     <WebHelp lang={lang}>
-      <Demo lang={lang} />
+      <DocLinkContext.Provider value={docs}>
+        <Demo lang={lang} />
+      </DocLinkContext.Provider>
     </WebHelp>
   )
 }
