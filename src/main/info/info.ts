@@ -20,7 +20,7 @@ import {
 import type { DriveInfo, InfoConfig, SystemInfo, WindowsInfo } from '../../core/info/types'
 import type { ProjectView } from '../../core/config/types'
 import type { ViewOf } from '../config/project'
-import { shellPathReady } from '../infra/shellPath'
+import { shellPathReady, windowsRegistryPath } from '../infra/shellPath'
 import { run } from '../infra/exec'
 import { toolInfo } from './toolVersion'
 import { t } from '../../core/i18n'
@@ -130,6 +130,7 @@ function otherPlatformInfo(): PlatformInfo {
 
 export async function collectInfo(view: ProjectView | undefined): Promise<SystemInfo> {
   await shellPathReady()
+  const path = await windowsRegistryPath()
   const config = view?.project?.info ?? { env: [], tools: [], registry: [] }
 
   const cpus = os.cpus()
@@ -139,7 +140,7 @@ export async function collectInfo(view: ProjectView | undefined): Promise<System
       : process.platform === 'win32'
         ? windowsPlatformInfo(config)
         : Promise.resolve(otherPlatformInfo()),
-    Promise.all(config.tools.map((t) => toolInfo(t, view?.launcherDir)))
+    Promise.all(config.tools.map((t) => toolInfo(t, view?.launcherDir, path)))
   ])
 
   return {

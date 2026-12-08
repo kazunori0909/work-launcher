@@ -1,4 +1,6 @@
 import { execFile } from 'node:child_process'
+import { WINDOWS_PATH_SCRIPT } from '../../core/info/windows'
+import { run } from './exec'
 
 const MARK = '__WORKLAUNCHER_PATH__'
 
@@ -30,4 +32,19 @@ export function loadShellPath(): void {
 
 export function shellPathReady(): Promise<void> {
   return ready
+}
+
+/**
+ * Windows のレジストリに設定されている PATH。アプリの起動のしかたに左右されず、
+ * アプリを開いたまま入れたツールも見つけるため、Info を取得するたびに読む。読めなければ undefined
+ */
+export async function windowsRegistryPath(): Promise<string | undefined> {
+  if (process.platform !== 'win32') return undefined
+  const r = await run('powershell.exe', [
+    '-NoProfile',
+    '-NonInteractive',
+    '-Command',
+    WINDOWS_PATH_SCRIPT
+  ])
+  return (r.ok && r.text.trim()) || undefined
 }

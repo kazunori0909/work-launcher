@@ -7,6 +7,7 @@ import {
   toolDisplayName
 } from '../../core/info/builtinTools'
 import { toolResult } from '../../core/info/parse'
+import { pathEnv } from '../../core/info/windows'
 import type { InfoConfig, ToolInfo } from '../../core/info/types'
 import { run, runShell } from '../infra/exec'
 
@@ -20,9 +21,11 @@ async function macStubMissing(name: string): Promise<boolean> {
   return !(await run(command, args)).ok
 }
 
+/** path を渡すと、アプリの PATH の代わりにそれでコマンドを探す（Windows のレジストリの PATH） */
 export async function toolInfo(
   t: InfoConfig['tools'][number],
-  launcherDir: string | undefined
+  launcherDir: string | undefined,
+  path?: string
 ): Promise<ToolInfo> {
   const name = toolDisplayName(t)
   if (!t.command && isUnsupportedTool(t.name, process.platform)) {
@@ -34,6 +37,7 @@ export async function toolInfo(
     return { name }
   }
   // 案件ごとにバージョンを切り替えるツール（mise など）に合わせ、案件フォルダで動かす
-  const r = await runShell(cmd.command, launcherDir, undefined, cmd.env)
+  const env = path ? { ...cmd.env, ...pathEnv(process.env, path) } : cmd.env
+  const r = await runShell(cmd.command, launcherDir, undefined, env)
   return { name, ...toolResult(r.ok, r.text, cmd.pattern) }
 }
