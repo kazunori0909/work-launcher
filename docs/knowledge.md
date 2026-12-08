@@ -19,6 +19,8 @@
 - フォルダに `fs.watchFile` を当てると、ファイルを足す・消すで更新日時が変わるので、Mac でも Windows でも気づける。
   同じ名前のまま中身だけ書き換えると、エディタの保存のしかたによっては気づけない（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
 - `Intl.Collator(undefined)` は OS の言語で比べる。日本語の Windows では、漢字が読みの順に近く並んだ（由来: [Phase 43](archive/phase43-gallery/KNOWLEDGE.md)）
+- `nativeImage.createThumbnailFromPath` は OS で挙動が違う。Mac は中身を描けない種類でも Finder のアイコンを返し（失敗するのはファイルが無いときだけ）、いつも頼んだ大きさの正方形で、余りは透明。
+  Windows は描けない種類で失敗する（PDF・docx・xlsx も作れないことが多い。pptx はファイルに入っている縮小画像を返す）。返る画像は比率を保った長方形。`app.getFileIcon` は Windows では最大 32×32（由来: [Phase 51](archive/phase51-os-thumbnails/KNOWLEDGE.md)）
 - Chromium は m4a・aac・flac を再生できる。AAC のファイルは、元の音より 0.3〜0.4 秒長い長さを返す（エンコーダが前後に足す無音のぶん）（由来: [Phase 50](archive/phase50-pending-checks/KNOWLEDGE.md)）
 
 ## macOS
