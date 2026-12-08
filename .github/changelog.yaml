@@ -6,6 +6,20 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
+- version: 0.11.1
+  date: 2026-12-08
+  summary:
+    ja: Web サイトのドキュメントで、見出しごとにリンクを張れるようにしました。体験ページからも、説明の見出しへ飛べます。
+    en: You can now link to each heading in the website docs, and the try page links to the matching explanation.
+  added:
+    - ja: Web サイトのドキュメントの見出しに `#` のリンクを付けました。見出しごとの URL を取って共有できます。日本語と英語で、同じ URL が同じ見出しを指します。
+      en: Headings in the website docs now have a `#` link, so you can copy and share a URL to each heading. The same URL points to the same heading in Japanese and English.
+    - ja: 体験ページの説明に、ドキュメントの該当する見出しへのリンクを付けました。別のタブで開くので、体験ページの続きから試せます。
+      en: The explanations on the try page now link to the matching heading in the docs. The link opens in a new tab, so you can keep trying the page where you left off.
+  fixed:
+    - ja: 体験ページの git の「履歴を見る」で、「全ブランチ」を入れても表示が変わらなかったのを直しました。
+      en: Fixed "All branches" in git's "Show history" on the try page not changing what was shown.
+
 - version: 0.11.0
   date: 2026-12-08
   summary:
