@@ -168,3 +168,25 @@ export function nvidiaDriverVersion(driver: string): string | undefined {
   if (digits.length < 5) return undefined
   return `${Number(digits.slice(0, 3))}.${digits.slice(3)}`
 }
+
+/**
+ * レジストリの PATH（Machine・User の順に `;` でつなぐ）を出す PowerShell。
+ * インストーラが書き換えるのはレジストリで、起動したアプリの PATH は古いまま（起動元によっても変わる）。
+ * GetEnvironmentVariable は %SystemRoot% などを展開して返す
+ */
+export const WINDOWS_PATH_SCRIPT = [
+  '[Console]::OutputEncoding = [Text.Encoding]::UTF8',
+  "[Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')"
+].join('; ')
+
+/**
+ * PATH を差し替える環境変数。Windows の環境変数の名前は大文字小文字を区別せず、
+ * process.env を展開すると `Path` のような元の名前で出るため、同じ名前で上書きする
+ */
+export function pathEnv(
+  current: Record<string, string | undefined>,
+  path: string
+): Record<string, string> {
+  const name = Object.keys(current).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH'
+  return { [name]: path }
+}

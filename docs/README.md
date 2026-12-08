@@ -78,6 +78,7 @@
 | 49  | ファイルの分割 ✅   | 大きいファイル・関数を分ける           |
 | 50  | 確認の消化 ✅       | 候補にたまった実機の確認をする         |
 | 51  | OS のサムネイル 🚧  | ギャラリーで PDF などに OS の縮小画像  |
+| 52  | PATH とサウンド ✅  | Win の PATH を読み直す・音を確かめる   |
 
 ## 次に扱う候補
 
@@ -91,6 +92,4 @@
 - Dependabot のアラート（tar・minimatch・glob、開発用の依存のみ）。どれも electron-builder 26 が連れてくる。27 alpha.17 は tar 8・minimatch 11 に上がったので、27 の正式版に上げれば tar と minimatch は消える。glob 7 は 27 でも残るか確かめる（2026-12）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）
-- Windows で Info の「更新」のときにレジストリの PATH を読み直す（いまはアプリを起動し直すまで、入れたツールが見えない）（→ phase28）
-- Windows の実機で、サンプル案件のサウンドの見本9つ（wav・mp3・ogg・opus・m4a・aac・flac）が最後まで鳴るか確かめる。Mac は確かめた（#91）。ほかの Windows の確認とまとめて頼む
 - `function` の `wait: true` で受け取る出力に上限が無い。大量に出すコマンドで困る例が出たら考える（→ phase36）

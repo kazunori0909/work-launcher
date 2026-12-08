@@ -13,6 +13,7 @@ import {
 import {
   nvidiaDriverVersion,
   parseRegistryPath,
+  pathEnv,
   parseWindowsInfo,
   registryDefaultName
 } from './windows'
@@ -374,6 +375,12 @@ describe('Windows', () => {
     expect(parseRegistryPath('HKCU\\Value')).toEqual({ key: 'HKEY_CURRENT_USER', value: 'Value' })
     expect(parseRegistryPath('SOFTWARE\\Example')).toBeUndefined()
     expect(parseRegistryPath('HKLM\\')).toBeUndefined()
+  })
+
+  it('pathEnv: いまの環境変数と同じ名前で PATH を差し替える', () => {
+    expect(pathEnv({ Path: 'old', HOME: 'x' }, 'new')).toEqual({ Path: 'new' })
+    expect(pathEnv({ PATH: 'old' }, 'new')).toEqual({ PATH: 'new' })
+    expect(pathEnv({}, 'new')).toEqual({ PATH: 'new' })
   })
 
   it('registryDefaultName: 値の名前。既定値はキーの最後の部分', () => {
