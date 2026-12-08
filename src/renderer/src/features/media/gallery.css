@@ -257,3 +257,13 @@
   color: var(--muted);
   font-size: 13px;
 }
+
+/* OS のサムネイル（画像・動画でないファイル）。正方形で余りが透明なので、切り抜かずに収める */
+.item-gallery .gallery-thumb > img.gallery-os-thumb {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+}

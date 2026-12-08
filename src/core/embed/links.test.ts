@@ -8,7 +8,10 @@ import {
   isUrl,
   pathFromFileUrl,
   resolveAsset,
-  resolveLink
+  resolveLink,
+  thumbFileUrl,
+  thumbFromUrl,
+  thumbSize
 } from './links'
 
 describe('resolveLink', () => {
@@ -91,6 +94,36 @@ describe('galleryFileUrl', () => {
     })
     expect(galleryPathFromUrl('wl-file://project/a.png')).toBeUndefined()
     expect(galleryPathFromUrl('wl-file://gallery/x/a.png')).toBeUndefined()
+  })
+})
+
+describe('thumbFileUrl', () => {
+  it('番号・相対パス・更新日時・大きさに戻せる', () => {
+    const url = thumbFileUrl(1, 'docs/仕様 1.pdf', 1700000000000.5, 300)
+    expect(url).toBe('wl-file://thumb/1/docs/%E4%BB%95%E6%A7%98%201.pdf?v=1700000000001&s=320')
+    expect(thumbFromUrl(url)).toEqual({
+      id: 1,
+      path: 'docs/仕様 1.pdf',
+      mtime: 1700000000001,
+      size: 320
+    })
+  })
+
+  it('フォルダより上には出ない。大きさは上限と下限に収める。ほかの URL は undefined', () => {
+    expect(thumbFromUrl('wl-file://thumb/0/../a.pdf?s=99999')).toEqual({
+      id: 0,
+      path: 'a.pdf',
+      mtime: 0,
+      size: 1024
+    })
+    expect(thumbFromUrl('wl-file://gallery/0/a.pdf')).toBeUndefined()
+    expect(galleryPathFromUrl('wl-file://thumb/0/a.pdf')).toBeUndefined()
+  })
+
+  it('大きさは 64 刻みに切り上げる', () => {
+    expect(thumbSize(1)).toBe(64)
+    expect(thumbSize(80)).toBe(128)
+    expect(thumbSize(Number.NaN)).toBe(64)
   })
 })
 

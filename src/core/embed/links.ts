@@ -77,11 +77,46 @@ export function galleryFileUrl(id: number, path: string, mtime: number): string 
 
 /** galleryFileUrl の逆。ギャラリーの URL でなければ undefined */
 export function galleryPathFromUrl(url: string): { id: number; path: string } | undefined {
-  if (!url.startsWith(GALLERY_ROOT)) return undefined
-  const m = /^(\d+)\/(.+)$/.exec(url.slice(GALLERY_ROOT.length).split(/[?#]/)[0])
+  return idAndPath(url, GALLERY_ROOT)
+}
+
+/** `<root><番号>/<相対パス>` の番号と相対パス（フォルダより上には出さない） */
+function idAndPath(url: string, root: string): { id: number; path: string } | undefined {
+  if (!url.startsWith(root)) return undefined
+  const m = /^(\d+)\/(.+)$/.exec(url.slice(root.length).split(/[?#]/)[0])
   if (!m) return undefined
   const path = projectPath(m[2], '')
   return path ? { id: Number(m[1]), path } : undefined
+}
+
+const THUMB_ROOT = `${FILE_SCHEME}://thumb/`
+/** OS のサムネイルの大きさ（px）の下限と上限。キャッシュに乗りやすいよう 64 刻みにする */
+const THUMB_MIN = 64
+const THUMB_MAX = 1024
+
+/** OS のサムネイルの大きさ（正方形の1辺）。表示の大きさ（画素）を 64 刻みに切り上げ、上限と下限に収める */
+export function thumbSize(px: number): number {
+  const size = Math.ceil(px / THUMB_MIN) * THUMB_MIN
+  return Math.min(THUMB_MAX, Math.max(THUMB_MIN, Number.isFinite(size) ? size : THUMB_MIN))
+}
+
+/** ギャラリーのファイルの OS のサムネイルを画面で読む URL。size は thumbSize で揃える */
+export function thumbFileUrl(id: number, path: string, mtime: number, size: number): string {
+  return `${THUMB_ROOT}${id}/${path.split('/').map(encodeURIComponent).join('/')}?v=${Math.round(mtime)}&s=${thumbSize(size)}`
+}
+
+/** thumbFileUrl の逆。サムネイルの URL でなければ undefined */
+export function thumbFromUrl(
+  url: string
+): { id: number; path: string; mtime: number; size: number } | undefined {
+  const found = idAndPath(url, THUMB_ROOT)
+  if (!found) return undefined
+  const query = new URLSearchParams(url.split('#')[0].split('?')[1] ?? '')
+  return {
+    ...found,
+    mtime: Number(query.get('v')) || 0,
+    size: thumbSize(Number(query.get('s')))
+  }
 }
 
 const IMAGE_ROOT = `${FILE_SCHEME}://image/`
