@@ -9,11 +9,13 @@ import {
   galleryPathFromUrl,
   imageIdFromUrl,
   pathFromFileUrl,
-  resolveLink
+  resolveLink,
+  thumbFromUrl
 } from '../../core/embed/links'
 import { assertNever } from '../../core/shared/assertNever'
 import type { ProjectView } from '../../core/config/types'
 import { openAbsolute, openExternal } from './open'
+import { osThumbnail } from '../media/thumbnail'
 import { handle } from '../ipc'
 import type { ViewOf } from '../config/project'
 import { t } from '../../core/i18n'
@@ -30,7 +32,7 @@ export function registerFileScheme(): void {
 }
 
 /**
- * md・html の画像と、image・gallery 項目のファイルを画面に渡す。返すのは案件フォルダの中と、
+ * md・html の画像と、image・gallery 項目のファイル（と、gallery の OS のサムネイル）を画面に渡す。返すのは案件フォルダの中と、
  * image 項目に書いたファイル、gallery 項目に書いたフォルダの中だけ
  * （フォルダのパスはそのフォルダからの相対で受け取り、`..` で外に出られないようにしてある）。
  * ウィンドウごとのセッションに登録する
@@ -44,16 +46,36 @@ export function handleFileScheme(ses: Session, currentView: () => ProjectView | 
       if (!image) return new Response(null, { status: 404 })
       return sendFile(image.file, request)
     }
+    const thumb = thumbFromUrl(request.url)
+    if (thumb) {
+      const dir = Object.values(view?.galleries ?? {}).find((g) => g.id === thumb.id)?.dir
+      const abs = dir && inside(dir, thumb.path)
+      if (!abs) return new Response(null, { status: dir ? 403 : 404 })
+      return sendThumbnail(abs, thumb.mtime, thumb.size)
+    }
     const gallery = galleryPathFromUrl(request.url)
     const root = gallery
       ? Object.values(view?.galleries ?? {}).find((g) => g.id === gallery.id)?.dir
       : view?.launcherDir
     const rel = gallery ? gallery.path : pathFromFileUrl(request.url)
     if (!root || !rel) return new Response(null, { status: 404 })
-    const abs = path.resolve(root, rel)
-    if (!abs.startsWith(path.join(root, path.sep))) return new Response(null, { status: 403 })
+    const abs = inside(root, rel)
+    if (!abs) return new Response(null, { status: 403 })
     return sendFile(abs, request)
   })
+}
+
+/** root からの相対パスを絶対パスにする。root の外に出るなら undefined */
+function inside(root: string, rel: string): string | undefined {
+  const abs = path.resolve(root, rel)
+  return abs.startsWith(path.join(root, path.sep)) ? abs : undefined
+}
+
+/** OS のサムネイルを返す。作れなければ 404（画面はアイコンにする） */
+async function sendThumbnail(abs: string, mtime: number, size: number): Promise<Response> {
+  const png = await osThumbnail(abs, mtime, size)
+  if (!png) return new Response(null, { status: 404 })
+  return new Response(new Uint8Array(png), { headers: { 'content-type': 'image/png' } })
 }
 
 /** ファイルを返す。動画の Range をそのまま渡す */

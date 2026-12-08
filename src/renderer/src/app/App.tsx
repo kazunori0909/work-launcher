@@ -8,7 +8,7 @@ import { HELP_ID, INFO_ID, pageLayout } from '../../../core/page/pages'
 import type { Diagnostic, Project } from '../../../core/config/types'
 import { Console } from '../features/console/Console'
 import { Diagnostics } from './Diagnostics'
-import { defaultFileUrl, EmbedContext } from '../features/embed/embedContext'
+import { defaultFileUrl, defaultThumbUrl, EmbedContext } from '../features/embed/embedContext'
 import type { EmbedContextValue } from '../features/embed/embedContext'
 import { Icon } from '../shared/ui/Icon'
 import { InfoPage } from '../features/info/InfoPage'
@@ -93,6 +93,7 @@ function App(): React.JSX.Element {
       images: images ?? {},
       galleries: galleries ?? {},
       fileUrl: defaultFileUrl,
+      thumbUrl: defaultThumbUrl,
       onLink,
       openSchemes
     }),

@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 import { DEFAULT_OPEN_SCHEMES } from '../../../../core/open/schemes'
-import { galleryFileUrl } from '../../../../core/embed/links'
+import { galleryFileUrl, thumbFileUrl } from '../../../../core/embed/links'
 import type { GalleryFile, GalleryListing, ImageFile } from '../../../../core/media/types'
 import type { MarkdownFile } from '../../../../core/config/types'
 
@@ -13,6 +13,8 @@ export interface EmbedContextValue {
   galleries: Record<string, GalleryListing>
   /** gallery・sounds のファイルの URL（アプリは wl-file://gallery。体験ページは Web に置いたファイル） */
   fileUrl(listing: GalleryListing, file: GalleryFile): string
+  /** gallery の画像・動画でないファイルの OS のサムネイルの URL（size は1辺の画素）。無ければアイコンを出す */
+  thumbUrl?(listing: GalleryListing, file: GalleryFile, size: number): string
   /** md・html のリンクを押したとき。baseDir は相対パスの起点（launcherDir からの相対フォルダ） */
   onLink(href: string, baseDir: string): void
   /** リンクとして残すスキーム（config.yaml の openSchemes。省略時は既定） */
@@ -31,4 +33,9 @@ export const EmbedContext = createContext<EmbedContextValue>({
 /** アプリでの gallery・sounds のファイルの URL */
 export function defaultFileUrl(listing: GalleryListing, file: GalleryFile): string {
   return galleryFileUrl(listing.id, file.path, file.mtime)
+}
+
+/** アプリでの gallery の OS のサムネイルの URL */
+export function defaultThumbUrl(listing: GalleryListing, file: GalleryFile, size: number): string {
+  return thumbFileUrl(listing.id, file.path, file.mtime, size)
 }

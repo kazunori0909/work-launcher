@@ -875,13 +875,14 @@ echo %DATE%
           {
             "id": undefined,
             "kind": "heading",
-            "text": "files で選んだファイル（画像でないものは押すとアプリで開く）",
+            "text": "files で選んだファイル（画像でないものは OS のサムネイルを出し、押すとアプリで開く）",
           },
           {
             "aspect": "4 / 3",
             "caption": true,
             "files": [
               "*.md",
+              "*.pdf",
               "star.*",
               "0?-*",
             ],
