@@ -3,7 +3,7 @@
 ## 課題
 
 - TypeScript 7.1 の正式版が出た（2026-12。いまは 7.1.2）。6.0.3 から上げたい
-- 7.1.2 では型チェックが直さずに通り、6.0.3 より速い（node・web・site の3つ合わせて約4.9秒 → 約0.6秒）。
+- 7.1.2 では型チェックが直さずに通り、6.0.3 より速い（3本で 6.9秒 → 1.6秒。→ KNOWLEDGE.md）。
   7.1 の破壊的変更（分配される条件型を厳しく見る・DOM の型）にも引っかからない。tsconfig も直さなくてよい
 - ただし `typescript` を 7 に置き換えると lint が動かない。typescript-eslint 8.76 の peer は `typescript <6.1.0` のままで、
   TS 7 には typescript-eslint が使う JS API（`import ts from 'typescript'`）も無い
