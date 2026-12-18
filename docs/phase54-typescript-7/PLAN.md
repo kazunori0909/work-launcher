@@ -21,6 +21,8 @@
   `@typescript/old`（中身は typescript 6）も `tsc` を持ち、`node_modules/.bin/tsc` がどちらを指すかは入れ方で変わるため
 - site の `.astro` も型チェックする。7.1 の content mapper（`@astrojs/ts-content-mapper`）を `site/tsconfig.json` の
   `contentMappers` に足し、`typecheck:site` に `--runExternalCode` を付ける
+  - Astro の型（`astro/client`。画像の import が `ImageMetadata` になる）は `site/src/env.d.ts` で読む。
+    `site/.astro/types.d.ts` も読んでいるが、`astro sync` で作られ git に無いので、CI では無い（無いと画像の import が `string` になり落ちた）
 - 3本の typecheck のスクリプトはまとめない（合わせて約1秒で、分けたままでも困らない）
 - ES2026 の API（`Map.getOrInsertComputed` など）には書き換えない。使えるのは site の1か所だけで、ブラウザの対応がそろっていない
 
