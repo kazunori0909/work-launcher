@@ -6,10 +6,10 @@
 - [x] lint・型チェック・テスト・ビルド（アプリ・サイト）を確かめる
 - [x] `@astrojs/ts-content-mapper` で site の `.astro` を型チェックに入れる
 - [x] 3本の typecheck のスクリプトをまとめるか決める（まとめない）
-- [ ] CI で型チェック・lint が通るか確かめる（Windows も）
-- [ ] VS Code で困らないか確かめる（組み込みの TS は 6 のまま。TS 7 の拡張は native-preview）
+- [x] CI で型チェック・lint が通るか確かめる（Windows も）
+- [x] VS Code で困らないか確かめる（組み込みの TS 6 で `contentMappers` は誤りにならない。TS 7 の拡張 native-preview は入れていない）
 - [ ] フェーズを閉じる前に、「並べる形をやめる」（PLAN.md）を docs/README.md の「次に扱う候補」に1行で移す
 
 ## 共通
 
-- [ ] 個人情報チェック（追跡ファイルに実値が混入していないか）
+- [x] 個人情報チェック（追跡ファイルに実値が混入していないか）
