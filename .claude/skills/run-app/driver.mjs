@@ -54,6 +54,16 @@ const COMMANDS = {
       .first()
       .selectOption(rest.slice(i + 1))
   },
+  /** フォーカスのある要素でキーを押す（Playwright のキー名: ArrowRight・Enter・End など） */
+  press: (key) => page.keyboard.press(key),
+  /** 入力欄に打ち込む（確定はしない）: fill <セレクタ> <文字> */
+  fill: async (rest) => {
+    const i = rest.lastIndexOf(' ')
+    await page
+      .locator(rest.slice(0, i))
+      .first()
+      .fill(rest.slice(i + 1))
+  },
   text: async (sel) => console.log(await page.locator(sel).first().textContent()),
   ss: async (name) => {
     const file = path.join(shotDir, `${name || Date.now()}.png`)
