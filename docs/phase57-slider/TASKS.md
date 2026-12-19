@@ -7,7 +7,7 @@
 - [x] 値の参照・記憶・`change`・`reset`・`enabledWhen` を select と揃える
 - [x] テスト（vitest）
 - [x] 実機で確かめる（`/run-app`。driver に `press`・`fill` を足した）
-- [ ] Windows の実機で見た目とキー操作を確かめる
+- [x] Windows の実機で見た目とキー操作を確かめる
 - [x] 入力欄つきのスライダーが同じ行のほかの項目より 4px 下がるのを直す（Windows で直し、Mac で確かめる）
 - [x] config.md・ヘルプ（日本語・英語）・examples/sample を直す
 
