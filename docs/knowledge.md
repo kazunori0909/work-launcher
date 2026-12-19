@@ -22,6 +22,8 @@
 - `nativeImage.createThumbnailFromPath` は OS で挙動が違う。Mac は中身を描けない種類でも Finder のアイコンを返し（失敗するのはファイルが無いときだけ）、いつも頼んだ大きさの正方形で、余りは透明。
   Windows は描けない種類で失敗する（PDF・docx・xlsx も作れないことが多い。pptx はファイルに入っている縮小画像を返す）。返る画像は比率を保った長方形。`app.getFileIcon` は Windows では最大 32×32（由来: [Phase 51](archive/phase51-os-thumbnails/KNOWLEDGE.md)）
 - Chromium は m4a・aac・flac を再生できる。AAC のファイルは、元の音より 0.3〜0.4 秒長い長さを返す（エンコーダが前後に足す無音のぶん）（由来: [Phase 50](archive/phase50-pending-checks/KNOWLEDGE.md)）
+- 同じ CSS でも、文字の行の高さは Mac 21px・Windows 18px と違う。数値の入力欄の高さは Mac 27px・Windows 28px（由来: [Phase 57](archive/phase57-slider/KNOWLEDGE.md)）
+- Windows の Chromium では、数値の入力欄の上下ボタンはフォーカスがあるときだけ出る（Mac はマウスを乗せても出る）（由来: [Phase 57](archive/phase57-slider/KNOWLEDGE.md)）
 
 ## macOS
 

@@ -23,6 +23,10 @@
 - Windows で `/`・`\` 1つで始まるパス（いまのドライブの直下を指す）は、読み方を Mac と揃えたまま「設定の問題」に警告を出す。相対のつもりで `/` を書く人が多いため。
   変数を置き換える前の、書いたままの値で見て、`\\` で始まる UNC は除く。Windows だけ `/` 始まりを `${launcherDir}` 起点にする案（同じ設定でも OS で指す先が変わる）と、
   ヘルプに書くだけの案（気づかずに踏む）は採らなかった（由来: [Phase 49](archive/phase49-split-large-files/PLAN.md)）
+- 数値を選ぶ項目は `slider` にし、select の一種として扱う（radio・checkbox と同じ形）。値の参照・記憶・`change`・`reset`・`enabledWhen` を select と共通にするため。
+  値の直接入力（`input: true`）は、範囲と刻みで値が絞られるので、自由入力の項目を作らない方針の例外として認めた（由来: [Phase 57](archive/phase57-slider/PLAN.md)）
+- slider の `width` は、px ならつまみの幅、% なら項目全体の幅にする。つまみだけを割合にすると、ラベルと値の分ではみ出すため。
+  置いた場所より広いときは、つまみだけを縮める（由来: [Phase 57](archive/phase57-slider/PLAN.md)）
 
 ## 実行とスクリプト
 
@@ -63,6 +67,10 @@
 - 確認（項目の `confirm`・git の戻す）は、初期のボタンをキャンセルにする。Enter を押し違えたときに、影響の少ない方になるため。
   画面に重ねるダイアログを自前で出す。ブラウザの `window.confirm` は初期のボタンが OK で変えられない。
   OS のダイアログ（`dialog.showMessageBox`）は、Mac で初期と Esc の両方をキャンセルにすると、どのボタンも選ばれていない見た目になる（由来: [Phase 41](archive/phase41-confirm-dialog/PLAN.md)）
+- slider は、つまみを動かしている間は表示だけを変え、`change` の呼び出しと記憶は、離したときとキーで動かしたときに1回だけにする。
+  ドラッグ中に JS が何度も呼ばれるのを避けるため（由来: [Phase 57](archive/phase57-slider/PLAN.md)）
+- 入力欄つきの slider の縦の揃えは、入力欄に負の margin を付けて文字の行に収める形にする。
+  項目の余白を決まった px で減らす形は、文字の行の高さが OS で違うので片方でずれる（由来: [Phase 57](archive/phase57-slider/PLAN.md)）
 
 ## Info
 
