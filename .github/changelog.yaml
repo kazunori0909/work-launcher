@@ -6,6 +6,23 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
+- version: 0.12.0
+  date: 2026-12-19
+  summary:
+    ja: 数値や選択肢をつまみで選ぶ `slider` を足しました。
+    en: Added `slider`, which lets you choose a number or a choice by dragging a knob.
+  added:
+    - ja: '`slider` の項目を足しました。`min`・`max` で数値を、`options` で選択肢を選べます。値の使い方は `select` と同じで、クリックしてから ← → キーでも動かせます。`input: true` で値を直接入れる欄を、`width` で幅（px か %）を指定できます。'
+      en: 'Added the `slider` item. Choose a number with `min` and `max`, or a choice with `options`. The value is used the same way as `select`, and you can also click it and move it with the ← → keys. Use `input: true` to show a box to type the value in, and `width` to set its width (px or %).'
+    - ja: ヘルプの「セキュリティと個人情報」に、保存フォルダを Finder・エクスプローラーで表示するボタンを足しました。
+      en: Added a button to show the data folder in Finder or File Explorer, under "Security and privacy" in the help.
+  changed:
+    - ja: ヘルプの「設定ファイルの編集」の「フォルダを開く」「config.local.yaml を作る」のボタンにアイコンを付けました。
+      en: Added icons to the "Open folder" and "Create config.local.yaml" buttons in "Editing the settings" in the help.
+  fixed:
+    - ja: '`select`・`radio`・`checkbox` が並んで折り返したとき、次の行の頭が右にずれていたのを直しました。'
+      en: 'Fixed the start of the next line shifting to the right when `select`, `radio` and `checkbox` items wrapped.'
+
 - version: 0.11.1
   date: 2026-12-08
   summary:
