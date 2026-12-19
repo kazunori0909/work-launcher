@@ -36,7 +36,7 @@ jobs:
             code=false
             while IFS= read -r f; do
               case "$f" in
-                docs/* | README.md | AGENTS.md | CLAUDE.md | SECURITY.md | .claude/* | .vscode/* | \
+                docs/* | README.md | README.ja.md | AGENTS.md | CLAUDE.md | SECURITY.md | .claude/* | .vscode/* | \
                   .github/release-notes.md | .github/dependabot.yml) ;;
                 *)
                   echo "流す理由: $f"

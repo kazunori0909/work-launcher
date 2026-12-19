@@ -25,6 +25,7 @@ docs/        # 開発フェーズの記録（README.md が索引）
   design.md  # いま有効な設計の決定と理由（トピックごと）
   knowledge.md  # 実機・OS・外部ツールで確かめた挙動（トピックごと）
   writing.md  # 日本語の文章の書き方と、画面での改行（出典つき）
+  release.md  # リリースの手順（メンテナー向け）
   archive/   # 閉じたフェーズの当時の記録（編集しない）
 src/core/      # Electron 非依存のロジック（vitest でテスト）。機能ごとのフォルダに分け、型はそのフォルダの types.ts に置く
   config/      #   設定の読み込み（load/。項目の種類の表は load/items.ts）・合成・変数の置き換え。Project などの型
