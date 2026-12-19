@@ -1,4 +1,5 @@
 import { t } from '../../../../../core/i18n'
+import { Icon } from '../../../shared/ui/Icon'
 import { Callout, Code, H3, OnlyApp, Table } from '../../parts'
 import type { SectionProps } from '../../parts'
 
@@ -20,6 +21,7 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
           <code>{launcherDir ?? t().help.notOpen}</code>
           {launcherDir && (
             <button className="item" onClick={openFolder}>
+              <Icon name="folder-open" />
               Open folder
             </button>
           )}
@@ -43,6 +45,7 @@ export function Edit({ launcherDir, onError }: SectionProps): React.JSX.Element 
       {launcherDir && (
         <div className="help-row">
           <button className="item" onClick={createLocal}>
+            <Icon name="file-plus" />
             Create config.local.yaml
           </button>
         </div>

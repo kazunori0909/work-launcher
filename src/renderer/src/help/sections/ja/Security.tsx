@@ -1,7 +1,16 @@
-import { Code, H3, Sentences } from '../../parts'
+import { Icon } from '../../../shared/ui/Icon'
+import { Code, H3, OnlyApp, Sentences } from '../../parts'
+import type { SectionProps } from '../../parts'
 
 /** ヘルプの章「セキュリティと個人情報」 */
-export function Security(): React.JSX.Element {
+export function Security({ platform }: SectionProps): React.JSX.Element {
+  // 保存フォルダは OS で場所が違うので、いまの OS の分だけボタンを出す（Linux は配っていないので出さない）
+  const labels: Partial<Record<string, string>> = {
+    darwin: 'Finder で表示',
+    win32: 'エクスプローラーで表示'
+  }
+  const showLabel = labels[platform]
+
   return (
     <>
       <H3 id="trust">案件の設定を信頼する</H3>
@@ -43,6 +52,16 @@ export function Security(): React.JSX.Element {
       </p>
       <Code>{`Windows: %APPDATA%\\work-launcher
 Mac:     ~/Library/Application Support/work-launcher`}</Code>
+      {showLabel && (
+        <OnlyApp>
+          <div className="help-row">
+            <button className="item" onClick={() => window.launcher.showDataFolder()}>
+              <Icon name="folder-open" />
+              {showLabel}
+            </button>
+          </div>
+        </OnlyApp>
+      )}
       <p>
         Info ページには、コンピュータ名・ユーザー名・IP
         アドレスなどを出します。画面に出すだけで、送りません。「テキストでコピー」で貼り付けるときは、相手に見せてよい情報か確かめてください。
