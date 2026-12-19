@@ -319,9 +319,12 @@
   color: var(--muted);
 }
 
-/* select・radio・checkbox が続くときは間を広げる（ラベルが左の項目に付いて見えないように） */
-.item-select + .item-select {
-  margin-left: 12px;
+/*
+ * select・radio・checkbox・slider が続くときは間を広げる（ラベルが左の項目に付いて見えないように）。
+ * 前の項目の右に取り、折り返した行の頭がずれないようにする
+ */
+.item-select:has(+ .item-select) {
+  margin-right: 12px;
 }
 
 .item-select select {
@@ -403,12 +406,12 @@
   width: auto;
 }
 
-/* 左の select などとの間（margin-left）の分だけ狭め、100% でもはみ出さないようにする */
-.item-select + .item-slider {
+/* 右の select などとの間（margin-right）の分だけ狭め、100% でもはみ出さないようにする */
+.item-slider:has(+ .item-select) {
   max-width: calc(100% - 12px);
 }
 
-.item-select + .item-slider-wide {
+.item-slider-wide:has(+ .item-select) {
   width: calc(var(--slider-width) - 12px);
 }
 

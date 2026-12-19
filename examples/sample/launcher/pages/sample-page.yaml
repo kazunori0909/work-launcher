@@ -203,7 +203,7 @@ items:
         remember: true
       - sh: echo "parallel=${select:parallel} quality=${select:quality} speed=${select:speed}"
         bat: echo parallel=${select:parallel} quality=${select:quality} speed=${select:speed}
-        label: { ja: 値を出す, en: Show values }
+        label: { ja: 値を確認する, en: Check values }
         icon: terminal
       - { reset: sliders, label: '' }
   - break
