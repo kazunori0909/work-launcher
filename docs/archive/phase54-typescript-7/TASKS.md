@@ -8,7 +8,7 @@
 - [x] 3本の typecheck のスクリプトをまとめるか決める（まとめない）
 - [x] CI で型チェック・lint が通るか確かめる（Windows も）
 - [x] VS Code で困らないか確かめる（組み込みの TS 6 で `contentMappers` は誤りにならない。TS 7 の拡張 native-preview は入れていない）
-- [ ] フェーズを閉じる前に、「並べる形をやめる」（PLAN.md）を docs/README.md の「次に扱う候補」に1行で移す
+- [x] フェーズを閉じる前に、「並べる形をやめる」（PLAN.md）を docs/README.md の「次に扱う候補」に1行で移す
 
 ## 共通
 
