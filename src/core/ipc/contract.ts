@@ -62,6 +62,8 @@ export interface InvokeApi {
   activate(pageId: string, path: number[], select: Record<string, string>): Promise<ActionResult>
   /** 案件フォルダを開く（ヘルプから使う） */
   openProjectFolder(): Promise<ActionResult>
+  /** アプリの保存フォルダ（userData）を、親フォルダで選んだ状態で見せる（ヘルプから使う） */
+  showDataFolder(): Promise<void>
   /** launcher/config.local.yaml の雛形を作る（ヘルプから使う）。作れた・既にあるはメインがポップアップで知らせる */
   createLocalConfig(): Promise<ActionResult>
   /** md・html のリンクを開く（baseDir は相対パスの起点） */
@@ -155,6 +157,7 @@ export const INVOKE_CHANNELS = {
   activate: 'item:activate',
   openProjectFolder: 'project:openFolder',
   createLocalConfig: 'project:createLocalConfig',
+  showDataFolder: 'app:showDataFolder',
   openLink: 'link:open',
   getInfo: 'info:get',
   listLicenses: 'licenses:list',

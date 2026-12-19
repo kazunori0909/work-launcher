@@ -1,7 +1,16 @@
-import { Code, H3 } from '../../parts'
+import { Icon } from '../../../shared/ui/Icon'
+import { Code, H3, OnlyApp } from '../../parts'
+import type { SectionProps } from '../../parts'
 
 /** ヘルプの章「セキュリティと個人情報」（英語） */
-export function Security(): React.JSX.Element {
+export function Security({ platform }: SectionProps): React.JSX.Element {
+  // 保存フォルダは OS で場所が違うので、いまの OS の分だけボタンを出す（Linux は配っていないので出さない）
+  const labels: Partial<Record<string, string>> = {
+    darwin: 'Show in Finder',
+    win32: 'Show in File Explorer'
+  }
+  const showLabel = labels[platform]
+
   return (
     <>
       <H3 id="trust">Trust the project&apos;s settings</H3>
@@ -45,6 +54,16 @@ export function Security(): React.JSX.Element {
       </p>
       <Code>{`Windows: %APPDATA%\\work-launcher
 Mac:     ~/Library/Application Support/work-launcher`}</Code>
+      {showLabel && (
+        <OnlyApp>
+          <div className="help-row">
+            <button className="item" onClick={() => window.launcher.showDataFolder()}>
+              <Icon name="folder-open" />
+              {showLabel}
+            </button>
+          </div>
+        </OnlyApp>
+      )}
       <p>
         The Info page shows the computer name, user name, IP address, and so on. They are only shown
         on screen, not sent. When you paste them with &quot;Copy as text&quot;, check that they are

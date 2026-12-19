@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { app, BrowserWindow, dialog, Menu, session } from 'electron'
+import { app, BrowserWindow, dialog, Menu, session, shell } from 'electron'
 import type { MenuItemConstructorOptions, WebContents } from 'electron'
 import { is } from '@electron-toolkit/utils'
 import icon from '../../../resources/icon.png?asset'
@@ -190,6 +190,8 @@ export function registerWindowHandlers(): void {
     return {}
   })
   handle('listRecent', () => listRecent())
+  // ヘルプの「セキュリティと個人情報」。消すのは利用者なので、消す対象が見える親フォルダで見せる
+  handle('showDataFolder', () => shell.showItemInFolder(app.getPath('userData')))
   handle('setLang', (_, arg) => {
     if (isLang(arg)) changeLang(arg)
   })
