@@ -383,6 +383,11 @@
   padding-block: 9px;
 }
 
+/* 入力欄（上下の余白 4px と枠 1px で文字より 10px 高い）の分だけ余白を減らし、値を文字で出すものと高さを揃える */
+.item-slider:has(.item-slider-input) {
+  padding-block: 4px;
+}
+
 .item-slider > * {
   flex-shrink: 0;
 }
