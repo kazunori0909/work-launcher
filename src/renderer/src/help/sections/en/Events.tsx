@@ -53,8 +53,8 @@ module.exports = {
 
       <H3 id="change">When a choice changes (change)</H3>
       <p>
-        Write <code>change: functionName</code> on a select, radio or checkbox, and that function is
-        called when the value is changed in the window.
+        Write <code>change: functionName</code> on a select, radio, checkbox or slider, and that
+        function is called when the value is changed in the window.
       </p>
       <Code lang="yaml">{`- select: target
   options: [dev, prod]

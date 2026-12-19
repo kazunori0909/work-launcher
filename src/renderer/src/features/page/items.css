@@ -319,9 +319,12 @@
   color: var(--muted);
 }
 
-/* select・radio・checkbox が続くときは間を広げる（ラベルが左の項目に付いて見えないように） */
-.item-select + .item-select {
-  margin-left: 12px;
+/*
+ * select・radio・checkbox・slider が続くときは間を広げる（ラベルが左の項目に付いて見えないように）。
+ * 前の項目の右に取り、折り返した行の頭がずれないようにする
+ */
+.item-select:has(+ .item-select) {
+  margin-right: 12px;
 }
 
 .item-select select {
@@ -371,6 +374,79 @@
 .item-checkbox input {
   margin: 0;
   accent-color: var(--accent);
+}
+
+/* slider（SliderView）。幅は width で変えられる */
+/* 置いた場所より広くなるときは、つまみだけを縮める（ラベル・値・入力欄は縮めない） */
+.item-slider {
+  max-width: 100%;
+  padding-block: 9px;
+}
+
+/*
+ * 入力欄は上下の余白 4px と枠 1px で文字より 10px 高い。その分を外へはみ出させ、項目の高さは文字で決める
+ * （値を文字で出すものと揃う。文字の行の高さは OS で違うので、項目の余白を減らす形では揃わない）
+ */
+.item-slider-input {
+  margin-block: -5px;
+}
+
+.item-slider > * {
+  flex-shrink: 0;
+}
+
+.item-slider input[type='range'] {
+  flex-shrink: 1;
+  width: 160px;
+  min-width: 48px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* width が %: 項目全体をその幅にし、残りをつまみに充てる */
+.item-slider-wide {
+  width: var(--slider-width);
+}
+
+.item-slider-wide input[type='range'] {
+  flex: 1;
+  width: auto;
+}
+
+/* 右の select などとの間（margin-right）の分だけ狭め、100% でもはみ出さないようにする */
+.item-slider:has(+ .item-select) {
+  max-width: calc(100% - 12px);
+}
+
+.item-slider-wide:has(+ .item-select) {
+  width: calc(var(--slider-width) - 12px);
+}
+
+.item-slider-value {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-slider-input {
+  /* --chars は SliderView が入れる文字数。左右の余白・枠と、増減のボタン（約 16px）の分を足す */
+  width: calc(var(--chars, 3) * 1ch + 36px);
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-slider-input:hover:not(:disabled),
+.item-slider-input:focus:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.item-slider:has(:disabled) input {
+  cursor: not-allowed;
 }
 
 /* 確認（shared/confirm.ts）。画面に重ねて出す */

@@ -3,7 +3,7 @@ import { folderName } from '../shared/paths'
 import { assertNever } from '../shared/assertNever'
 import { isButton } from './types'
 import type { ExecKind } from '../run/types'
-import type { Item } from './types'
+import type { Item, SliderRange } from './types'
 import type { Project } from '../config/types'
 import { t } from '../i18n'
 
@@ -129,9 +129,46 @@ export function itemAt(items: Item[], path: number[]): Item | undefined {
 
 export type SelectItem = Extract<Item, { kind: 'select' }>
 
-/** 記憶した値が無いときの値。default、無ければ最初の選択肢 */
+/** 記憶した値が無いときの値。default、無ければ最初の選択肢（数値の slider は min） */
 export function selectDefault(item: SelectItem): string {
-  return item.default ?? item.options[0]?.value ?? ''
+  if (item.default !== undefined) return item.default
+  return item.range ? String(item.range.min) : (item.options[0]?.value ?? '')
+}
+
+/** 小数の桁数（0.25 なら 2） */
+function decimals(n: number): number {
+  const exp = /e-(\d+)$/.exec(String(n))
+  if (exp) return Number(exp[1])
+  const dot = String(n).indexOf('.')
+  return dot < 0 ? 0 : String(n).length - dot - 1
+}
+
+/**
+ * 数を数値の slider の値にする。範囲に寄せ、いちばん近い刻みに丸める。
+ * 小数の誤差（0.1 + 0.2 など）が値の文字列に出ないよう、min と step の桁数で丸める
+ */
+export function snapToRange(n: number, range: SliderRange): number {
+  const { min, max, step } = range
+  const digits = Math.max(decimals(min), decimals(step))
+  const steps = Math.round((Math.min(Math.max(n, min), max) - min) / step)
+  const v = Number((min + steps * step).toFixed(digits))
+  // 刻みが max で割り切れないとき、丸めで max を越えたら1つ戻す
+  return v > max ? Number((v - step).toFixed(digits)) : v
+}
+
+/** 数値の slider の値が取りうる、いちばん長い文字数（− と小数点を含む。入力欄の幅に使う） */
+export function rangeTextLength(range: SliderRange): number {
+  const { min, max, step } = range
+  const digits = Math.max(decimals(min), decimals(step))
+  const whole = (n: number): number => String(Math.trunc(n)).length + (n < 0 && n > -1 ? 1 : 0)
+  return Math.max(whole(min), whole(max)) + (digits > 0 ? digits + 1 : 0)
+}
+
+/** その値を select に入れられるか（選択肢にあるか。数値の slider は範囲と刻みに合う数か） */
+export function isSelectValue(item: SelectItem, value: string): boolean {
+  if (!item.range) return item.options.some((o) => o.value === value)
+  const n = value.trim() === '' ? NaN : Number(value)
+  return Number.isFinite(n) && String(snapToRange(n, item.range)) === value
 }
 
 /** 案件のすべての select（同じ ID は最初のもの） */
@@ -156,7 +193,7 @@ export function resolveSelections(
   const values: Record<string, string> = {}
   for (const [name, item] of selectItems(project)) {
     const v = requested[name]
-    values[name] = item.options.some((o) => o.value === v) ? (v as string) : selectDefault(item)
+    values[name] = typeof v === 'string' && isSelectValue(item, v) ? v : selectDefault(item)
   }
   return values
 }

@@ -56,9 +56,19 @@ export type Item =
       kind: 'select'
       /** select の ID。`${select:ID}` で参照する（id と同じ値） */
       name: string
-      /** 画面での出し方。radio・checkbox も値の扱いは select と同じ（checkbox は on・off の2択） */
+      /** 画面での出し方。radio・checkbox・slider も値の扱いは select と同じ（checkbox は on・off の2択） */
       control: SelectControl
+      /** 選択肢。数値の slider（range があるとき）は空 */
       options: SelectOption[]
+      /** 数値の slider の範囲。値は刻みに合う数の文字列（→ snapToRange） */
+      range?: SliderRange
+      /**
+       * slider の幅（CSS の px か %）。px はつまみの幅、% は置いた場所に対する項目全体の幅。
+       * 省略時は既定の幅
+       */
+      width?: string
+      /** 数値の slider の横に、値を直接入れる欄を出す */
+      input?: boolean
       default?: string
       remember: boolean
       /** 画面で値を変えたときに呼ぶ関数（scripts の関数名） */
@@ -120,8 +130,15 @@ export type Item =
   | { kind: 'error'; id?: string; message: string }
 
 /** select と同じ扱いになる種類キー */
-export const SELECT_CONTROLS = ['select', 'radio', 'checkbox'] as const
+export const SELECT_CONTROLS = ['select', 'radio', 'checkbox', 'slider'] as const
 export type SelectControl = (typeof SELECT_CONTROLS)[number]
+
+/** 数値の slider の範囲。step は min から数える */
+export interface SliderRange {
+  min: number
+  max: number
+  step: number
+}
 
 export interface SelectOption {
   label: string

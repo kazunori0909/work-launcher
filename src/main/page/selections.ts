@@ -1,4 +1,4 @@
-import { selectItems, walkItems } from '../../core/page/items'
+import { isSelectValue, selectItems, walkItems } from '../../core/page/items'
 import { asSelect, asString } from '../../core/ipc/args'
 import type { Page } from '../../core/page/types'
 import type { Project } from '../../core/config/types'
@@ -9,7 +9,7 @@ import { callFunction } from '../script/scriptCall'
 import type { SessionOf } from '../app/session'
 
 /**
- * この change を書いた、その ID の select・radio・checkbox があるページ（画面から来た関数名を確かめる）。
+ * この change を書いた、その ID の select・radio・checkbox・slider があるページ（画面から来た関数名を確かめる）。
  * 関数はそのページの cwd で動かす（function の項目と同じ）
  */
 function pageWithChange(project: Project, name: string, change: string): Page | undefined {
@@ -34,7 +34,7 @@ export function registerSelectionHandlers(sessionOf: SessionOf): void {
     const item = project && name !== undefined ? selectItems(project).get(name) : undefined
     if (!session || !project || !launcherDir || name === undefined || value === undefined) return {}
     if (!item) return {}
-    if (!item.options.some((o) => o.value === value)) return {}
+    if (!isSelectValue(item, value)) return {}
 
     const previous = session.select[name] ?? ''
     const select = { ...session.select, ...asSelect(selectArg), [name]: value }

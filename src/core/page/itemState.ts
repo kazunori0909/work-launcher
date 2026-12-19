@@ -1,4 +1,5 @@
-import { selectDefault, selectItems, walkItems } from './items'
+import { isSelectValue, selectDefault, selectItems, walkItems } from './items'
+import type { SelectItem } from './items'
 import { t } from '../i18n'
 import { isButton } from './types'
 import type { DisabledItems, Item, ItemWhen } from './types'
@@ -45,11 +46,23 @@ export function changeDisabled(
   return { disabled: { all: current.all, ids: enabled ? rest : [...rest, ...ids] } }
 }
 
-/** ctx.set の値を、select の選択肢の値にする。checkbox は true / false でも書ける */
+/** 選択肢に無い値・数値の slider の範囲と刻みに合わない値の誤り */
+function notValue(item: SelectItem, value: string): string {
+  const { range } = item
+  return range
+    ? t().ctx.notInRange(item.name, value, range.min, range.max, range.step)
+    : t().ctx.notOption(
+        item.name,
+        value,
+        item.options.map((o) => o.value)
+      )
+}
+
+/** ctx.set の値を、select の選択肢の値にする。checkbox は true / false、数値の slider は数でも書ける */
 export function selectValue(
   project: Project,
   id: string,
-  value: string | boolean
+  value: string | number | boolean
 ): { value: string; remember: boolean } | { error: string } {
   const item = selectItems(project).get(id)
   if (!item) return { error: t().ctx.noSelect(id) }
@@ -58,12 +71,12 @@ export function selectValue(
     const [on, off] = item.options
     return { value: (value ? on : off).value, remember: item.remember }
   }
-  const values = item.options.map((o) => o.value)
-  if (!values.includes(value)) return { error: t().ctx.notOption(id, value, values) }
-  return { value, remember: item.remember }
+  const text = String(value)
+  if (!isSelectValue(item, text)) return { error: notValue(item, text) }
+  return { value: text, remember: item.remember }
 }
 
-/** reset で戻す select の ID。ids を省くと全部。group・buttons の ID なら、中の select・radio・checkbox */
+/** reset で戻す select の ID。ids を省くと全部。group・buttons の ID なら、中の select・radio・checkbox・slider */
 function resetNames(project: Project, ids: string[] | undefined): string[] | { error: string } {
   const selects = selectItems(project)
   if (ids === undefined) return [...selects.keys()]
@@ -115,7 +128,6 @@ export function checkItemRefs(project: Project): Project {
     for (const [id, list] of Object.entries(when.values)) {
       const item = selects.get(id)
       if (!item) return t().ctx.noSelect(id)
-      const options = item.options.map((o) => o.value)
       values[id] = []
       for (const v of list) {
         let value: string
@@ -124,7 +136,7 @@ export function checkItemRefs(project: Project): Project {
         } else {
           value = String(v)
         }
-        if (!options.includes(value)) return t().ctx.notOption(id, value, options)
+        if (!isSelectValue(item, value)) return notValue(item, value)
         values[id].push(value)
       }
     }

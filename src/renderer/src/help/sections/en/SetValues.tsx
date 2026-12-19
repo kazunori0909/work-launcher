@@ -7,9 +7,9 @@ export function SetValues({ platform }: SectionProps): React.JSX.Element {
   return (
     <>
       <p>
-        You can bring a select, radio or checkbox back to its initial value, or change its value. To
-        reset only, a <code>reset</code> button in YAML is enough. To set another value, use a JS
-        function.
+        You can bring a select, radio, checkbox or slider back to its initial value, or change its
+        value. To reset only, a <code>reset</code> button in YAML is enough. To set another value,
+        use a JS function.
       </p>
 
       <H3 id="reset">Resetting in YAML (reset)</H3>

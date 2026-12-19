@@ -44,6 +44,8 @@ description: WorkLauncher の実機（Electron）を Playwright で起動し、�
 | `click <セレクタ>`       | クリックする                                                        |
 | `mclick <セレクタ>`      | 中ボタンでクリックする（リンクの中クリックの確かめ）                |
 | `select <セレクタ> <値>` | select の値を選ぶ（最初に当たった要素）                             |
+| `press <キー>`           | フォーカスのある要素でキーを押す（`ArrowRight`・`Enter` など）      |
+| `fill <セレクタ> <文字>` | 入力欄に打ち込む（Enter などの確定は `press` で）                   |
 | `text <セレクタ>`        | 文字を出す                                                          |
 | `ss <名前>`              | スクリーンショットを `SHOT_DIR/<名前>.png` に撮る                   |
 | `close`                  | 閉じるボタン・⌘W と同じ閉じ方（beforeClose を待つ）                 |

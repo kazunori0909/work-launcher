@@ -48,7 +48,7 @@ export function Disable({ platform }: SectionProps): React.JSX.Element {
       <p>
         <code>ctx.disable</code> makes items unable to be pressed, and <code>ctx.enable</code>{' '}
         brings them back. Items are given by ID: for a button, the <code>id</code> you wrote on it;
-        for a select, radio or checkbox, its ID.
+        for a select, radio, checkbox or slider, its ID.
       </p>
       <Code lang="yaml">{`- group: Debug
   id: debug-tools

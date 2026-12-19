@@ -22,6 +22,7 @@ import { GalleryView } from '../media/GalleryView'
 import { ImageView } from '../media/ImageView'
 import { SoundsView } from '../media/SoundsView'
 import { SelectContext } from './selectContext'
+import { SliderView } from './SliderView'
 import { askConfirm } from '../../shared/confirm'
 import { t } from '../../../../core/i18n'
 
@@ -252,6 +253,9 @@ function SelectView({ item }: { item: Extract<Item, { kind: 'select' }> }): Reac
         {item.label ?? item.name}
       </label>
     )
+  }
+  if (item.control === 'slider') {
+    return <SliderView item={item} value={value} disabled={disabled} onChange={change} />
   }
   if (item.control === 'radio') {
     return (
