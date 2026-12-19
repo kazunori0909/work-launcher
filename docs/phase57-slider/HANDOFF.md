@@ -97,4 +97,46 @@
      つまみの幅は 160px（品質は 240px）のままで、縮むところまでは届かなかった
      （420px でも項目の幅 310px が収まるため）
 
-- 直した方がよいかもしれないこと: 1 の 4px のずれ（行の中で項目を中央に揃えるなど）。判断は任せる
+- 1 の 4px のずれは、ユーザーと相談して Windows 側で直した（下の「win → mac: スライダーの入力欄の縦のずれの修正の確認」）
+
+## 2026-12-19 20:30 win → mac: スライダーの入力欄の縦のずれの修正の確認
+
+- 状態: 依頼中
+- 関連: 上の「mac → win: スライダーの見た目とキー操作の確認」の回答の 1
+
+### 依頼
+
+- 背景: 入力欄つきのスライダー（`input: true`）は、入力欄（文字より 10px 高い）の分だけ項目が高くなり、
+  同じ行に並ぶほかのスライダーより 4px 下がっていた（`.items` は `align-items: flex-start`）。
+  `src/renderer/src/features/page/items.css` に `.item-slider:has(.item-slider-input) { padding-block: 4px; }` を足し、
+  項目の高さを 36px に揃えた。Windows では中心が 564・565・565 になり（四捨五入の差だけ）、見た目でも揃った
+- 準備:
+
+  ```bash
+  git fetch && git switch phase57/slider && git pull
+  npx electron-vite build
+  ```
+
+- やってほしいこと:
+  1. Mac でも揃うか測る
+
+     ```bash
+     node .claude/skills/run-app/driver.mjs examples/sample <<'EOF'
+     wait button.tab
+     click button.tab:has-text("サンプル")
+     wait .item-slider-input
+     eval [...document.querySelectorAll('.item-slider')].map(s=>{const b=s.getBoundingClientRect();return 'h='+Math.round(b.height)+' :: '+[...s.querySelectorAll('span,input')].map(e=>{const r=e.getBoundingClientRect();return (e.className||e.type)+' mid='+Math.round(r.top+r.height/2)}).join(' | ')})
+     eval document.querySelector('.item-slider').scrollIntoView()
+     ss slider-fixed
+     EOF
+     ```
+
+     期待: 3つとも `h=` が同じで、`mid=` の差が 1px 以内
+
+  2. 問題が無ければ、上の節と合わせて TASKS.md の「Windows の実機で見た目とキー操作を確かめる」を `[x]` にし、両方の節を `完了` にする
+
+- 返してほしいもの: 1 の出力の行とスクリーンショットの所見（Mac で直接 docs に移すなら回答は短くてよい）
+
+### 回答
+
+（受けた側が書く）
