@@ -72,9 +72,36 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
           ['remember', 'Same as select']
         ]}
       />
+      <H3 id="slider">Slider (slider)</H3>
+      <p>
+        Drag the knob left or right to choose a value. Write <code>min</code> and <code>max</code>{' '}
+        to choose a number, or <code>options</code> to choose from the choices in order from the
+        left. The current value is shown to the right of the knob. You can also click it and move it
+        with the ← → keys.
+      </p>
+      <SampleView example={EXAMPLES_EN.slider} platform={platform} />
+      <Table
+        head={['Key', 'Meaning']}
+        rows={[
+          ['slider', 'ID (letters, digits, - and _)'],
+          ['label', 'Text shown to the left of the knob'],
+          ['min, max', 'Range of the number'],
+          ['step', 'Step of the number (1 if omitted)'],
+          ['options', 'Choices, instead of min and max. Same as select'],
+          ['default', 'Default value (min or the first choice if omitted)'],
+          ['width', 'Width of the slider (px), or of the whole item with a percentage such as 50%'],
+          ['input', 'If true, shows a box to type the value in (numbers only)'],
+          ['remember', 'Same as select']
+        ]}
+      />
+      <p>
+        A typed value is applied when you press Enter or click outside the box. A value out of range
+        becomes min or max, and a value between steps becomes the nearest step.
+      </p>
+
       <Callout kind="warning">
-        IDs are shared by select, radio and checkbox: the same ID means the same value, even on
-        another page or for a different kind. Use different IDs to keep values separate.
+        IDs are shared by select, radio, checkbox and slider: the same ID means the same value, even
+        on another page or for a different kind. Use different IDs to keep values separate.
       </Callout>
     </>
   )

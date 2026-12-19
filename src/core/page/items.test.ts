@@ -5,10 +5,15 @@ import {
   defaultIcon,
   execKindFor,
   itemAt,
+  isSelectValue,
+  rangeTextLength,
   itemLabel,
   resolveSelections,
+  selectDefault,
+  snapToRange,
   walkItems
 } from './items'
+import type { SelectItem } from './items'
 import type { Item } from './types'
 import type { Project } from '../config/types'
 
@@ -62,6 +67,49 @@ describe('resolveSelections', () => {
     expect(resolveSelections(project([{ ...envSelect, default: 'prod' } as Item]))).toEqual({
       env: 'prod'
     })
+  })
+})
+
+describe('snapToRange・isSelectValue（数値の slider）', () => {
+  const volume: SelectItem = {
+    kind: 'select',
+    id: 'volume',
+    name: 'volume',
+    control: 'slider',
+    options: [],
+    range: { min: 0, max: 100, step: 5 },
+    remember: false
+  }
+
+  it('範囲に寄せ、いちばん近い刻みに丸める', () => {
+    const r = { min: 0, max: 100, step: 5 }
+    expect(snapToRange(-3, r)).toBe(0)
+    expect(snapToRange(120, r)).toBe(100)
+    expect(snapToRange(7, r)).toBe(5)
+    expect(snapToRange(8, r)).toBe(10)
+    // 小数の誤差を値に出さない
+    expect(snapToRange(0.3, { min: 0, max: 1, step: 0.1 })).toBe(0.3)
+    expect(snapToRange(0.7, { min: 0.5, max: 2, step: 0.25 })).toBe(0.75)
+    // 刻みが max で割り切れないときは、max を越えない刻みにする
+    expect(snapToRange(10, { min: 0, max: 10, step: 3 })).toBe(9)
+  })
+
+  it('取りうる値のいちばん長い文字数', () => {
+    expect(rangeTextLength({ min: 1, max: 16, step: 1 })).toBe(2)
+    expect(rangeTextLength({ min: 0, max: 1, step: 0.05 })).toBe(4)
+    expect(rangeTextLength({ min: -100, max: 5, step: 1 })).toBe(4)
+    expect(rangeTextLength({ min: -0.5, max: 0.5, step: 0.1 })).toBe(4)
+  })
+
+  it('範囲と刻みに合う数の文字列だけを値にでき、既定は default か min', () => {
+    expect(isSelectValue(volume, '35')).toBe(true)
+    expect(isSelectValue(volume, '37')).toBe(false)
+    expect(isSelectValue(volume, '105')).toBe(false)
+    expect(isSelectValue(volume, '35.0')).toBe(false)
+    expect(isSelectValue(volume, '')).toBe(false)
+    expect(isSelectValue(volume, 'abc')).toBe(false)
+    expect(selectDefault(volume)).toBe('0')
+    expect(selectDefault({ ...volume, default: '50' })).toBe('50')
   })
 })
 

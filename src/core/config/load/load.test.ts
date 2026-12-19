@@ -252,6 +252,58 @@ describe('項目', () => {
     ])
   })
 
+  it('slider は min・max で数値、options で選択肢のスライダーとして読む', async () => {
+    const { items, diagnostics } = await loadItems(`
+- { slider: volume, label: 音量, min: 0, max: 100, step: 5, default: 50, width: 240, input: true }
+- { slider: zoom, min: 0.5, max: 2, step: 0.25 }
+- { slider: level, options: [low, middle, high], default: middle }
+- { slider: wide, options: [a, b], width: 100% }
+`)
+    expect(diagnostics).toEqual([])
+    const select = { kind: 'select', control: 'slider', remember: false }
+    expect(items).toEqual([
+      {
+        ...select,
+        id: 'volume',
+        name: 'volume',
+        label: '音量',
+        options: [],
+        range: { min: 0, max: 100, step: 5 },
+        default: '50',
+        width: '240px',
+        input: true
+      },
+      {
+        ...select,
+        id: 'zoom',
+        name: 'zoom',
+        options: [],
+        range: { min: 0.5, max: 2, step: 0.25 }
+      },
+      {
+        ...select,
+        id: 'level',
+        name: 'level',
+        options: [
+          { label: 'low', value: 'low' },
+          { label: 'middle', value: 'middle' },
+          { label: 'high', value: 'high' }
+        ],
+        default: 'middle'
+      },
+      {
+        ...select,
+        id: 'wide',
+        name: 'wide',
+        options: [
+          { label: 'a', value: 'a' },
+          { label: 'b', value: 'b' }
+        ],
+        width: '100%'
+      }
+    ])
+  })
+
   it('select・radio・checkbox の change は関数名として読む', async () => {
     const { items, diagnostics } = await loadItems(`
 - { select: env, options: [dev], change: onEnvChange }
@@ -287,7 +339,23 @@ describe('項目の誤りは、その項目だけエラーにする', () => {
     ],
     ['radio の options が無い', '- { radio: m }', 'radio には options で選択肢を'],
     ['checkbox の on と off が同じ', '- { checkbox: c, on: x, off: x }', 'on と off が同じ値です'],
-    ['checkbox の default', '- { checkbox: c, default: yes }', 'default は true / false']
+    ['checkbox の default', '- { checkbox: c, default: yes }', 'default は true / false'],
+    ['slider に何も無い', '- { slider: s }', 'slider には options で選択肢を'],
+    [
+      'slider に options と min・max',
+      '- { slider: s, options: [a], min: 0, max: 1 }',
+      'どちらか一方を'
+    ],
+    ['slider の max が min 以下', '- { slider: s, min: 5, max: 5 }', 'max を min より大きく'],
+    ['slider の min が無い', '- { slider: s, max: 5 }', 'min と max は数値で'],
+    ['slider の step', '- { slider: s, min: 0, max: 5, step: 0 }', 'step は 0 より大きい'],
+    ['slider の width', "- { slider: s, min: 0, max: 5, width: '120%' }", 'width は数値（px）か'],
+    ['slider の input', '- { slider: s, options: [a, b], input: true }', 'input: true は'],
+    [
+      'slider の default が刻みに合わない',
+      '- { slider: s, min: 0, max: 10, step: 5, default: 3 }',
+      'default が min・max・step に合いません'
+    ]
   ])('%s', async (_, yaml, message) => {
     const { items } = await loadItems(`${yaml}\n- md: "# OK"`)
     expect(errorMessage(items[0])).toEqual(expect.stringContaining(message))

@@ -173,6 +173,42 @@ items:
   - break
 
   #--------------------------------------
+  # スライダー（slider）
+  #--------------------------------------
+  # min・max で数値、options で選択肢をつまみで選ぶ。値の使い方は select と同じ
+  - group: { ja: スライダー, en: Slider }
+    id: sliders
+    icon: sliders-horizontal
+    items:
+      - slider: parallel
+        label: { ja: 並列数, en: Parallel }
+        min: 1
+        max: 16
+        default: 4
+        input: true # 値を直接入れる欄を出す
+      - slider: quality
+        label: { ja: 品質, en: Quality }
+        min: 0
+        max: 1
+        step: 0.05
+        default: 0.8
+        width: 240 # つまみの幅（px）
+      - slider: speed
+        label: { ja: 速さ, en: Speed }
+        options:
+          - { label: { ja: 遅い, en: Slow }, value: slow }
+          - { label: { ja: ふつう, en: Normal }, value: normal }
+          - { label: { ja: 速い, en: Fast }, value: fast }
+        default: normal
+        remember: true
+      - sh: echo "parallel=${select:parallel} quality=${select:quality} speed=${select:speed}"
+        bat: echo parallel=${select:parallel} quality=${select:quality} speed=${select:speed}
+        label: { ja: 値を出す, en: Show values }
+        icon: terminal
+      - { reset: sliders, label: '' }
+  - break
+
+  #--------------------------------------
   # file: のリンク（config.yaml の openSchemes で file を許可している）
   #--------------------------------------
   - group: 'file: のリンク'

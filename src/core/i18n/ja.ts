@@ -69,6 +69,11 @@ export const ja = {
     defaultNotInOptions: (v: string) => `default が options にありません: ${v}`,
     sameOnOff: (v: string) => `on と off が同じ値です: ${v}`,
     noOptions: (kind: string) => `${kind} には options で選択肢を「- 」で並べてください`,
+    sliderOptionsOrRange: 'slider には options か min・max の、どちらか一方を書いてください',
+    sliderRange: 'min と max は数値で書き、max を min より大きくしてください',
+    sliderStep: 'step は 0 より大きい数値で書いてください',
+    sliderInput: 'input: true は min・max で書いたスライダーにだけ書けます',
+    defaultNotInRange: (v: string) => `default が min・max・step に合いません: ${v}`,
     badOption: 'options には値か { label, value } を並べてください',
     infoNotMap: 'info はキーと値の組で書いてください',
     infoEnv: 'info.env には環境変数の名前を並べてください',
@@ -115,17 +120,19 @@ export const ja = {
     notString: (key: string) => `${key} は文字列で書いてください`,
     notBoolean: (key: string) => `${key} は true / false で書いてください`,
     notMap: (key: string) => `${key} は { 名前: 値 } で書いてください`,
-    setValue: '2つ目の引数は文字列か true / false で書いてください',
+    setValue: '2つ目の引数は文字列・数値か true / false で書いてください',
     ids: '引数は ID の文字列か、その配列で書いてください',
     unknownId: (id: string) => `ID が ${id} の項目がありません`,
     notOperable: (id: string) =>
-      `${id} は押せる項目ではありません（ボタン・group・buttons・select・radio・checkbox を指定してください）`,
-    noSelect: (id: string) => `ID が ${id} の select・radio・checkbox がありません`,
+      `${id} は押せる項目ではありません（ボタン・group・buttons・select・radio・checkbox・slider を指定してください）`,
+    noSelect: (id: string) => `ID が ${id} の select・radio・checkbox・slider がありません`,
     noSelectIn: (id: string) =>
-      `${id} は select・radio・checkbox でなく、中にも select・radio・checkbox がありません`,
+      `${id} は select・radio・checkbox・slider でなく、中にもそれらがありません`,
     booleanForCheckbox: 'true / false で書けるのは checkbox だけです',
     notOption: (id: string, value: string, values: string[]) =>
-      `${value} は ${id} の選択肢にありません（選べるのは ${values.join(' / ')}）`
+      `${value} は ${id} の選択肢にありません（選べるのは ${values.join(' / ')}）`,
+    notInRange: (id: string, value: string, min: number, max: number, step: number) =>
+      `${value} は ${id} の値にできません（${min} から ${max} まで、${step} 刻み）`
   },
 
   script: {

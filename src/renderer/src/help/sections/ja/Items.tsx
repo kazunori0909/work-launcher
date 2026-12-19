@@ -138,7 +138,7 @@ module.exports = {
           ['env', '環境変数'],
           ['log(text)', 'コンソールに1行書く'],
           ['open(path) など', 'ボタンと同じ動作を呼ぶ（→ 関数から呼び出す）'],
-          ['select', 'select・radio・checkbox の値（ctx.select.target など）'],
+          ['select', 'select・radio・checkbox・slider の値（ctx.select.target など）'],
           ['lang', '表示の言語（ja か en）']
         ]}
       />

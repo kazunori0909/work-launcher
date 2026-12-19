@@ -1,11 +1,18 @@
 import type { GitRepo } from '../../git/git'
-import { isMdFilePath } from '../../page/items'
+import { isMdFilePath, snapToRange } from '../../page/items'
 import type { AlertKind } from '../../embed/alert'
 import { EXEC_KINDS } from '../../run/types'
 import { GALLERY_LAYOUTS, GALLERY_SORTS } from '../../media/types'
 import { isButton } from '../../page/types'
 import type { ExecKind } from '../../run/types'
-import type { Item, ItemCommon, ItemWhen, SelectControl, SelectOption } from '../../page/types'
+import type {
+  Item,
+  ItemCommon,
+  ItemWhen,
+  SelectControl,
+  SelectOption,
+  SliderRange
+} from '../../page/types'
 import { isObj, scalar } from './reader'
 import type { Obj, Reader } from './reader'
 import { t } from '../../i18n'
@@ -70,7 +77,7 @@ const alert = (level: AlertKind): KindSpec => ({
   })
 })
 
-/** image・sounds の width。数値は px、`50%` のような文字列は割合。`300px` とも書ける */
+/** image・sounds・slider の width。数値は px、`50%` のような文字列は割合。`300px` とも書ける */
 function itemWidth(raw: unknown, problem: (message: string) => void): string | undefined {
   if (raw === undefined) return undefined
   if (typeof raw === 'number' && raw > 0) return `${raw}px`
@@ -121,11 +128,16 @@ function galleryFiles(raw: unknown, problem: (message: string) => void): string[
 /** ギャラリーのタイルの幅の既定（px） */
 const GALLERY_SIZE = 160
 
+/** 種類ごとに書けるキー（enabledWhen・disabledWhen は別に足す） */
+const CONTROL_KEYS: Record<SelectControl, readonly string[]> = {
+  select: SELECT_KEYS,
+  radio: SELECT_KEYS,
+  checkbox: ['label', 'tooltip', 'on', 'off', 'default', 'remember', 'change'],
+  slider: [...SELECT_KEYS, 'min', 'max', 'step', 'width', 'input']
+}
+
 const select = (control: SelectControl): KindSpec => ({
-  keys:
-    control === 'checkbox'
-      ? ['label', 'tooltip', 'on', 'off', 'default', 'remember', 'change', ...WHEN_KEYS]
-      : [...SELECT_KEYS, ...WHEN_KEYS],
+  keys: [...CONTROL_KEYS[control], ...WHEN_KEYS],
   read: (f) => {
     const name = f.req(control)
     if (name && !PAGE_ID.test(name)) {
@@ -134,10 +146,13 @@ const select = (control: SelectControl): KindSpec => ({
     const remember = f.raw.remember ?? false
     if (typeof remember !== 'boolean') f.problem(t().load.notBoolean('remember'))
     const change = f.str('change')
+    const slider = control === 'slider' ? sliderFields(f.raw, f.problem) : undefined
     const { options, def } =
       control === 'checkbox'
         ? checkboxOptions(f.raw, f.problem)
-        : selectOptionsWithDefault(f.raw, control, f.problem)
+        : slider?.range
+          ? { options: [], def: rangeDefault(f.raw.default, slider.range, f.problem) }
+          : selectOptionsWithDefault(f.raw, control, f.problem)
     return {
       kind: 'select',
       id: name,
@@ -148,7 +163,8 @@ const select = (control: SelectControl): KindSpec => ({
       options,
       default: def,
       remember: remember === true,
-      ...(change !== undefined ? { change } : {})
+      ...(change !== undefined ? { change } : {}),
+      ...slider
     }
   }
 })
@@ -356,7 +372,8 @@ const KINDS = {
   },
   select: select('select'),
   radio: select('radio'),
-  checkbox: select('checkbox')
+  checkbox: select('checkbox'),
+  slider: select('slider')
 } satisfies Record<string, KindSpec>
 
 type KindKey = keyof typeof KINDS
@@ -546,6 +563,51 @@ function selectOptionsWithDefault(
     problem(t().load.defaultNotInOptions(String(raw.default)))
   }
   return { options, def }
+}
+
+/**
+ * slider の range・width・input。min・max を書けば数値のスライダー、書かなければ options のスライダー。
+ * step の省略時は 1
+ */
+function sliderFields(
+  raw: Obj,
+  problem: (message: string) => void
+): { range?: SliderRange; width?: string; input?: boolean } {
+  const fields: { range?: SliderRange; width?: string; input?: boolean } = {}
+  const numeric = raw.min !== undefined || raw.max !== undefined || raw.step !== undefined
+  if (numeric && raw.options !== undefined) problem(t().load.sliderOptionsOrRange)
+  else if (numeric) {
+    const { min, max } = raw
+    const step = raw.step ?? 1
+    if (typeof min !== 'number' || typeof max !== 'number' || !(max > min)) {
+      problem(t().load.sliderRange)
+    } else if (typeof step !== 'number' || !(step > 0)) {
+      problem(t().load.sliderStep)
+    } else {
+      fields.range = { min, max, step }
+    }
+  }
+  const width = itemWidth(raw.width, problem)
+  if (width !== undefined) fields.width = width
+  if (raw.input !== undefined) {
+    if (typeof raw.input !== 'boolean') problem(t().load.notBoolean('input'))
+    else if (raw.input && !numeric) problem(t().load.sliderInput)
+    else if (raw.input) fields.input = true
+  }
+  return fields
+}
+
+/** 数値の slider の default。範囲と刻みに合う数だけ */
+function rangeDefault(
+  raw: unknown,
+  range: SliderRange,
+  problem: (message: string) => void
+): string | undefined {
+  if (raw === undefined) return undefined
+  const n = typeof raw === 'number' ? raw : NaN
+  if (Number.isFinite(n) && snapToRange(n, range) === n) return String(n)
+  problem(t().load.defaultNotInRange(String(raw)))
+  return undefined
 }
 
 /** checkbox は on・off の値を選択肢にする（オンが先）。default は true / false */

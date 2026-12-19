@@ -148,6 +148,21 @@ export const EXAMPLES = {
 - sh: ./deploy.sh \${select:dry}
   label: デプロイ`
   },
+  slider: {
+    yaml: `- slider: volume
+  label: 音量
+  min: 0
+  max: 100
+  step: 5
+  default: 50
+  input: true
+- slider: log-level
+  label: ログ
+  options: [low, middle, high]
+  default: middle
+- sh: ./play.sh \${select:volume} \${select:log-level}
+  label: 再生`
+  },
   when: {
     yaml: `- radio: mode
   label: モード
@@ -255,6 +270,11 @@ export const ELEMENT_CHEATS: Cheat[] = [
     name: 'checkbox',
     note: '既定はオフ',
     yaml: '- checkbox: dry\n  label: 試しに実行'
+  },
+  {
+    name: 'slider',
+    note: '数値か選択肢をつまみで',
+    yaml: '- slider: volume\n  min: 0\n  max: 100'
   }
 ]
 

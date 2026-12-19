@@ -141,6 +141,21 @@ export const EXAMPLES_EN = {
 - sh: ./deploy.sh \${select:dry}
   label: Deploy`
   },
+  slider: {
+    yaml: `- slider: volume
+  label: Volume
+  min: 0
+  max: 100
+  step: 5
+  default: 50
+  input: true
+- slider: log-level
+  label: Log
+  options: [low, middle, high]
+  default: middle
+- sh: ./play.sh \${select:volume} \${select:log-level}
+  label: Play`
+  },
   when: {
     yaml: `- radio: mode
   label: Mode
@@ -235,6 +250,11 @@ export const ELEMENT_CHEATS_EN: Cheat[] = [
     name: 'checkbox',
     note: 'Off by default',
     yaml: '- checkbox: dry\n  label: Dry run'
+  },
+  {
+    name: 'slider',
+    note: 'A number or choices, by dragging',
+    yaml: '- slider: volume\n  min: 0\n  max: 100'
   }
 ]
 

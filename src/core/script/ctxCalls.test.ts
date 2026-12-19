@@ -57,14 +57,15 @@ describe('stateCall', () => {
     expect(stateCall('disable')).toEqual({ action: 'disable' })
     expect(stateCall('disable', 'a')).toEqual({ action: 'disable', ids: ['a'] })
     expect(stateCall('enable', ['a', 'b'])).toEqual({ action: 'enable', ids: ['a', 'b'] })
+    expect(stateCall('set', 'a', 1)).toEqual({ action: 'set', id: 'a', value: 1 })
     expect(stateCall('reset')).toEqual({ action: 'reset' })
     expect(stateCall('reset', 'debug')).toEqual({ action: 'reset', ids: ['debug'] })
   })
 
   it('誤った引数は例外にする', () => {
     expect(() => stateCall('set', '', 'x')).toThrow('ctx.set: 1つ目の引数は文字列')
-    expect(() => stateCall('set', 'a')).toThrow('ctx.set: 2つ目の引数は文字列か true / false')
-    expect(() => stateCall('set', 'a', 1)).toThrow('2つ目の引数')
+    expect(() => stateCall('set', 'a')).toThrow('ctx.set: 2つ目の引数は文字列・数値か true / false')
+    expect(() => stateCall('set', 'a', NaN)).toThrow('2つ目の引数')
     expect(() => stateCall('disable', 1)).toThrow('ctx.disable: 引数は ID の文字列か、その配列')
     expect(() => stateCall('enable', ['a', 2])).toThrow('ctx.enable: 引数は ID')
   })

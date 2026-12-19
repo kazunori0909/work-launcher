@@ -72,8 +72,34 @@ export function Elements({ platform }: SectionProps): React.JSX.Element {
           ['remember', 'select と同じ']
         ]}
       />
+      <H3 id="slider">スライダー（slider）</H3>
+      <p>
+        つまみを左右に動かして値を選びます。<code>min</code> と <code>max</code> を書くと数値を、
+        <code>options</code> を書くと選択肢を左から順に選べます。
+        {'いまの値はつまみの右に出ます。クリックしてから ← → キーでも動かせます。'}
+      </p>
+      <SampleView example={EXAMPLES.slider} platform={platform} />
+      <Table
+        head={['キー', '内容']}
+        rows={[
+          ['slider', 'ID（英数字と - _）'],
+          ['label', 'つまみの左に出す文字'],
+          ['min・max', '数値の範囲'],
+          ['step', '数値の刻み（省略時は 1）'],
+          ['options', 'min・max の代わりに書く選択肢。select と同じ'],
+          ['default', '既定値（省略時は min か、最初の選択肢）'],
+          ['width', 'つまみの幅（px）。50% のような割合なら、ラベルと値を含めた全体の幅'],
+          ['input', 'true なら、値を直接入れる欄を右に出す（数値のときだけ）'],
+          ['remember', 'select と同じ']
+        ]}
+      />
+      <p>
+        直接入れた値は、Enter を押すか欄の外をクリックしたときに確定します。範囲の外の値は min か
+        max に、刻みに合わない値はいちばん近い刻みに直します。
+      </p>
+
       <Callout kind="warning">
-        ID は select・radio・checkbox で共通で、ページや種類が違っても同じ ID
+        ID は select・radio・checkbox・slider で共通で、ページや種類が違っても同じ ID
         なら同じ値です。別の値を持たせたいときは ID を分けてください。
       </Callout>
     </>

@@ -30,6 +30,11 @@ async function project(): Promise<Project> {
             default: middle
           - checkbox: file
             default: true
+      - slider: volume
+        min: 0
+        max: 100
+        step: 5
+        default: 50
     `)
   })
   return r.project!
@@ -86,12 +91,26 @@ describe('selectValue', () => {
   it('無い ID・選択肢に無い値・checkbox でない true / false は誤りにする', async () => {
     const p = await project()
     expect(selectValue(p, 'logs', 'x')).toEqual({
-      error: 'ID が logs の select・radio・checkbox がありません'
+      error: 'ID が logs の select・radio・checkbox・slider がありません'
     })
     expect(selectValue(p, 'target', 'stg')).toEqual({
       error: 'stg は target の選択肢にありません（選べるのは dev / prod）'
     })
     expect(selectValue(p, 'target', true)).toEqual({
+      error: 'true / false で書けるのは checkbox だけです'
+    })
+  })
+})
+
+describe('selectValue（slider）', () => {
+  it('数値の slider は数でも文字列でも書け、範囲と刻みに合わなければ誤りにする', async () => {
+    const p = await project()
+    expect(selectValue(p, 'volume', 35)).toEqual({ value: '35', remember: false })
+    expect(selectValue(p, 'volume', '40')).toEqual({ value: '40', remember: false })
+    expect(selectValue(p, 'volume', 37)).toEqual({
+      error: '37 は volume の値にできません（0 から 100 まで、5 刻み）'
+    })
+    expect(selectValue(p, 'volume', true)).toEqual({
       error: 'true / false で書けるのは checkbox だけです'
     })
   })
@@ -117,7 +136,7 @@ describe('resetValues', () => {
       remember: []
     })
     expect(resetValues(p, undefined)).toMatchObject({
-      select: { target: 'dev', dry: '', level: 'middle', file: 'true' }
+      select: { target: 'dev', dry: '', level: 'middle', file: 'true', volume: '50' }
     })
   })
 
@@ -125,7 +144,7 @@ describe('resetValues', () => {
     const p = await project()
     expect(resetValues(p, ['nope'])).toEqual({ error: 'ID が nope の項目がありません' })
     expect(resetValues(p, ['docs'])).toEqual({
-      error: 'docs は select・radio・checkbox でなく、中にも select・radio・checkbox がありません'
+      error: 'docs は select・radio・checkbox・slider でなく、中にもそれらがありません'
     })
     expect(resetValues(p, ['logs'])).toMatchObject({ error: expect.stringContaining('logs は') })
   })
@@ -207,6 +226,22 @@ describe('enabledWhen・disabledWhen', () => {
     expect(isDisabled({ all: true, ids: [] }, on, items[2])).toBe(true)
   })
 
+  it('数値の slider の値も条件に書け、範囲と刻みに合わない値はエラーにする', async () => {
+    const { items } = await loadItems(`
+      - slider: level
+        min: 1
+        max: 3
+      - open: a
+        enabledWhen: { level: [2, 3] }
+      - open: b
+        enabledWhen: { level: 4 }
+    `)
+    expect(items[1]).toMatchObject({ when: { values: { level: ['2', '3'] } } })
+    expect(isDisabled(NO_DISABLED, { level: '1' }, items[1])).toBe(true)
+    expect(isDisabled(NO_DISABLED, { level: '3' }, items[1])).toBe(false)
+    expect(errorMessage(items[2])).toContain('4 は level の値にできません')
+  })
+
   it('無い select・選択肢に無い値・両方の指定はエラーにする', async () => {
     const { items } = await loadItems(`
       - radio: mode
@@ -222,7 +257,7 @@ describe('enabledWhen・disabledWhen', () => {
         enabledWhen: mode
     `)
     expect(errorMessage(items[1])).toBe(
-      'enabledWhen: ID が nope の select・radio・checkbox がありません'
+      'enabledWhen: ID が nope の select・radio・checkbox・slider がありません'
     )
     expect(errorMessage(items[2])).toContain('test は mode の選択肢にありません')
     expect(errorMessage(items[3])).toContain('どちらか一方だけ')

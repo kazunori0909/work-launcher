@@ -143,7 +143,7 @@ module.exports = {
           ['env', 'Environment variables'],
           ['log(text)', 'Writes a line to the console'],
           ['open(path) etc.', 'Does what a button does (see Calling from functions)'],
-          ['select', 'Values of select, radio and checkbox (ctx.select.target, etc.)'],
+          ['select', 'Values of select, radio, checkbox and slider (ctx.select.target, etc.)'],
           ['lang', 'Display language (ja or en)']
         ]}
       />

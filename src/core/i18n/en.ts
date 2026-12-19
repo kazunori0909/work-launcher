@@ -70,6 +70,11 @@ export const en: Messages = {
     defaultNotInOptions: (v) => `default is not in options: ${v}`,
     sameOnOff: (v) => `on and off have the same value: ${v}`,
     noOptions: (kind) => `List the choices of ${kind} under options with "- "`,
+    sliderOptionsOrRange: 'Write either options or min and max in slider, not both',
+    sliderRange: 'min and max must be numbers, with max greater than min',
+    sliderStep: 'step must be a number greater than 0',
+    sliderInput: 'input: true works only in a slider written with min and max',
+    defaultNotInRange: (v) => `default does not fit min, max and step: ${v}`,
     badOption: 'List values or { label, value } in options',
     infoNotMap: 'Write info as key-value pairs',
     infoEnv: 'List environment variable names in info.env',
@@ -114,16 +119,18 @@ export const en: Messages = {
     notString: (key) => `${key} must be a string`,
     notBoolean: (key) => `${key} must be true or false`,
     notMap: (key) => `${key} must be { name: value }`,
-    setValue: 'The second argument must be a string or true / false',
+    setValue: 'The second argument must be a string, a number or true / false',
     ids: 'The argument must be an ID string or an array of them',
     unknownId: (id) => `No item has the ID ${id}`,
     notOperable: (id) =>
-      `${id} is not an item you can press (use a button, group, buttons, select, radio or checkbox)`,
-    noSelect: (id) => `No select, radio or checkbox has the ID ${id}`,
-    noSelectIn: (id) => `${id} is not a select, radio or checkbox, and has none inside`,
+      `${id} is not an item you can press (use a button, group, buttons, select, radio, checkbox or slider)`,
+    noSelect: (id) => `No select, radio, checkbox or slider has the ID ${id}`,
+    noSelectIn: (id) => `${id} is not a select, radio, checkbox or slider, and has none inside`,
     booleanForCheckbox: 'Only a checkbox takes true / false',
     notOption: (id, value, values) =>
-      `${value} is not an option of ${id} (choose from ${values.join(' / ')})`
+      `${value} is not an option of ${id} (choose from ${values.join(' / ')})`,
+    notInRange: (id, value, min, max, step) =>
+      `${value} cannot be a value of ${id} (from ${min} to ${max}, in steps of ${step})`
   },
 
   script: {

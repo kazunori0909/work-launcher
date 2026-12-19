@@ -121,6 +121,7 @@ info: # → 7章
 | `group` / `buttons`                      | 枠で囲む / ボタンを1つの塊にする |
 | `details`                                | 押すと開閉する枠に入れる         |
 | `select` / `radio` / `checkbox`          | 選択肢。値をほかの項目で使う     |
+| `slider`                                 | つまみで数値・選択肢を選ぶ       |
 | `git`                                    | git のリポジトリの表             |
 | `reset`                                  | select などを初期値に戻す        |
 
@@ -181,19 +182,19 @@ info: # → 7章
   }
   ```
 
-  | `ctx` の中身      | 内容                                         |
-  | ----------------- | -------------------------------------------- |
-  | `launcherDir`     | work.launcher があるフォルダ                 |
-  | `workDir`         | 作業フォルダ（関数もこのフォルダで動く）     |
-  | `env`             | 環境変数                                     |
-  | `log(text)`       | コンソールに1行書く（コンソールは開かない）  |
-  | `open(path)` など | 項目と同じ動作を呼ぶ（下の表）               |
-  | `select`          | select・radio・checkbox の値（→ 3.8）        |
-  | `set(id, value)`  | select・radio・checkbox の値を変える（下）   |
-  | `reset(ids)`      | select・radio・checkbox を初期値に戻す（下） |
-  | `disable(ids)`    | 項目を押せなくする（下）                     |
-  | `enable(ids)`     | 項目を押せるようにする（下）                 |
-  | `lang`            | 表示の言語（`ja` / `en`。→ 8章）             |
+  | `ctx` の中身      | 内容                                                 |
+  | ----------------- | ---------------------------------------------------- |
+  | `launcherDir`     | work.launcher があるフォルダ                         |
+  | `workDir`         | 作業フォルダ（関数もこのフォルダで動く）             |
+  | `env`             | 環境変数                                             |
+  | `log(text)`       | コンソールに1行書く（コンソールは開かない）          |
+  | `open(path)` など | 項目と同じ動作を呼ぶ（下の表）                       |
+  | `select`          | select・radio・checkbox・slider の値（→ 3.8）        |
+  | `set(id, value)`  | select・radio・checkbox・slider の値を変える（下）   |
+  | `reset(ids)`      | select・radio・checkbox・slider を初期値に戻す（下） |
+  | `disable(ids)`    | 項目を押せなくする（下）                             |
+  | `enable(ids)`     | 項目を押せるようにする（下）                         |
+  | `lang`            | 表示の言語（`ja` / `en`。→ 8章）                     |
   - 項目と同じ動作は、種類キーと同じ名前の関数で呼ぶ。2つ目の引数に書けるのは動作に関わるキーだけ
     （`label`・`icon` などは書けない。知らないキーは例外にする）
 
@@ -225,16 +226,17 @@ info: # → 7章
     ```js
     ctx.set('target', 'prod') // select・radio は選択肢の値
     ctx.set('dry', true) // checkbox は on・off の値か true / false
+    ctx.set('volume', 30) // 数値の slider は数でも書ける
     ctx.reset('debug') // 初期値に戻す。group の ID なら中の項目。引数なしなら全部
     ctx.disable('reset-db') // 項目の id。['a', 'b'] のように並べてもよい
     ctx.disable() // 引数なしなら全部の項目
     ctx.enable() // 引数なしの disable() を戻す（ID で押せなくした分はそのまま）
     ```
 
-    - `set` の `id` は select・radio・checkbox の ID。選択肢に無い値・無い ID は例外にする。
+    - `set` の `id` は select・radio・checkbox・slider の ID。選択肢に無い値・数値の slider の範囲と刻みに合わない値・無い ID は例外にする。
       `remember: true` なら記憶する。`change` の関数は呼ばない（互いに書き換えて止まらなくなるのを避ける）
-    - `reset` の初期値は `default`（無ければ最初の選択肢。checkbox はオフ）。ID は select の ID か、
-      `group`・`buttons` の ID（中の select・radio・checkbox を戻す）。`remember`・`change` の扱いは `set` と同じ
+    - `reset` の初期値は `default`（無ければ最初の選択肢。checkbox はオフ、数値の slider は `min`）。ID は select の ID か、
+      `group`・`buttons` の ID（中の select・radio・checkbox・slider を戻す）。`remember`・`change` の扱いは `set` と同じ
     - `set`・`reset` を `await` したあとは、同じ関数の `ctx.select` と、そのあとに頼む動作の `${select:ID}` に入る
     - `disable`・`enable` の ID は、項目の `id`（ボタン・`group`・`buttons`）か select の ID。
       `group`・`buttons` を指定すると中の項目も変わる。同じ ID の項目はページをまたいで全部変わる。
@@ -570,9 +572,37 @@ openSchemes: [http, https, mailto, file] # config.yaml の最上位
   `on` と `off` は違う値にする
 - `buttons` の中には置けない
 
-#### select・radio・checkbox の ID
+#### スライダー（slider）
 
-- ID は3つで共通。種類が違っても、同じ ID は同じ値を指す（別の種類で同じ ID は使わない）
+```yaml
+- slider: volume # 数値のスライダー。min・max を書く
+  label: 音量 # つまみの左に出す文字（任意）
+  min: 0
+  max: 100
+  step: 5 # 刻み（省略時は 1）
+  default: 50 # 既定値（省略時は min）
+  width: 240 # 幅。数値（px）はつまみの幅、50% のような割合は項目全体の幅（省略時は既定の幅）
+  input: true # 値を直接入れる欄を右に出す（省略時は出さない）
+- slider: log-level # 選択肢のスライダー。options を書く（select と同じ）
+  options: [low, middle, high]
+  default: middle
+- sh: ./play.sh ${select:volume} ${select:log-level}
+```
+
+- `min`・`max` か `options` の、どちらか一方を書く。`min`・`max`・`step` は数値で、`max` は `min` より大きくする
+- 値は、数値なら刻みに合う数（`min` から `step` ずつ）、選択肢なら選んだ選択肢の値。参照・記憶・共有は select と同じ
+- いまの値をつまみの右に出す（選択肢なら表示の文字）。`input: true` なら、その代わりに値の入力欄を出す
+- フォーカスがあるときは ← → などのキーで動かせる。値を変える（記憶・`change`）のは、つまみを離したときとキーで動かしたとき
+- 入力欄の値は Enter かフォーカスが外れたときに確定し、範囲の外は `min`・`max` に、刻みに合わない値はいちばん近い刻みにする
+- 書けるキーは `slider`・`label`・`tooltip`・`min`・`max`・`step`・`options`・`default`・`width`・`input`・`remember`・`change`・
+  `enabledWhen`・`disabledWhen`。`input` は数値のスライダーだけ
+- `width` の割合は、置いた場所（ページ・グループ）の幅に対する、ラベル・値を含めた項目全体の幅。`100%` で横いっぱいにする。
+  置いた場所より広くなるときは、つまみだけを縮める
+- `buttons` の中には置けない
+
+#### select・radio・checkbox・slider の ID
+
+- ID は4つで共通。種類が違っても、同じ ID は同じ値を指す（別の種類で同じ ID は使わない）
 
 ### 3.9 初期値に戻す（reset）
 
@@ -588,8 +618,8 @@ openSchemes: [http, https, mailto, file] # config.yaml の最上位
       label: '' # 省略時は「リセット」
 ```
 
-- 値は戻す項目の ID か、`[log-level, log-file]` のような ID の並び。select・radio・checkbox の ID か、
-  `group`・`buttons` の ID（中の select・radio・checkbox をまとめて戻す）
+- 値は戻す項目の ID か、`[log-level, log-file]` のような ID の並び。select・radio・checkbox・slider の ID か、
+  `group`・`buttons` の ID（中の select・radio・checkbox・slider をまとめて戻す）
 - 初期値・記憶・`change` の扱いは JS の `ctx.reset` と同じ（→ 3.2）
 - 書けるキーはボタンと同じ（`label`・`icon`・`tooltip`・`confirm`・`id`・`enabledWhen`・`disabledWhen`）。
   `buttons` の中にも置ける
@@ -609,9 +639,9 @@ openSchemes: [http, https, mailto, file] # config.yaml の最上位
 ```
 
 - `enabledWhen` は条件に合うときだけ押せる。`disabledWhen` は条件に合うと押せない。1つの項目にはどちらか一方だけ
-- 条件は「select・radio・checkbox の ID: 値」の組。値を並べる（`[dev, stg]`）とどれか、ID を並べるとすべてに合うときに合う。
+- 条件は「select・radio・checkbox・slider の ID: 値」の組。値を並べる（`[dev, stg]`）とどれか、ID を並べるとすべてに合うときに合う。
   checkbox は `on`・`off` の値か `true` / `false`。式は書けない
-- 書けるのはボタン（`reset` も）・`group`・`buttons`・select・radio・checkbox。`group`・`buttons` に書くと中の項目も変わる
+- 書けるのはボタン（`reset` も）・`group`・`buttons`・select・radio・checkbox・slider。`group`・`buttons` に書くと中の項目も変わる
 - 値が変わるとすぐに切り替える。JS の `ctx.disable` とは、どちらかが押せなくすれば押せない
 - 無い ID・選択肢に無い値は、その項目をエラーにする
 
@@ -685,12 +715,12 @@ repos の各行に書けるのは `url`（必須）・`dir`・`branch`・`label`
 
 ## 4. 変数
 
-| 変数             | 内容                                                              |
-| ---------------- | ----------------------------------------------------------------- |
-| `${launcherDir}` | work.launcher があるフォルダ（WorkLauncher のルート）             |
-| `${workDir}`     | 作業フォルダ（`cwd` を引き継いだ結果。無ければ `${launcherDir}`） |
-| `${env:NAME}`    | 環境変数 NAME（無ければ空文字と警告）                             |
-| `${select:ID}`   | select・radio・checkbox の値（→ 3.8。無い ID は空文字と警告）     |
+| 変数             | 内容                                                                  |
+| ---------------- | --------------------------------------------------------------------- |
+| `${launcherDir}` | work.launcher があるフォルダ（WorkLauncher のルート）                 |
+| `${workDir}`     | 作業フォルダ（`cwd` を引き継いだ結果。無ければ `${launcherDir}`）     |
+| `${env:NAME}`    | 環境変数 NAME（無ければ空文字と警告）                                 |
+| `${select:ID}`   | select・radio・checkbox・slider の値（→ 3.8。無い ID は空文字と警告） |
 
 - `${launcherDir}` は置いた場所で決まり、案件ごとに書き換えない。`${workDir}` は案件ごとに最上位の `cwd` で決める
   （例: ポータブル版を `tools/launcher/` に置き、`cwd: ../..` でリポジトリのルートを作業フォルダにする）
@@ -893,12 +923,12 @@ info:
 
 案件を開く・閉じるときと、select などの値を変えたときに、`scripts` の関数を呼ぶ。
 
-| 関数          | 呼ぶとき                                                         |
-| ------------- | ---------------------------------------------------------------- |
-| `beforeOpen`  | 案件を開くとき。画面を出す前（終わるまで画面を出さない）         |
-| `afterOpen`   | 案件を開くとき。画面を出したあと                                 |
-| `beforeClose` | 案件を閉じるとき。実行中のプロセスを止める前                     |
-| `change` の値 | select・radio・checkbox の値を画面で変えたとき（項目ごとに書く） |
+| 関数          | 呼ぶとき                                                                 |
+| ------------- | ------------------------------------------------------------------------ |
+| `beforeOpen`  | 案件を開くとき。画面を出す前（終わるまで画面を出さない）                 |
+| `afterOpen`   | 案件を開くとき。画面を出したあと                                         |
+| `beforeClose` | 案件を閉じるとき。実行中のプロセスを止める前                             |
+| `change` の値 | select・radio・checkbox・slider の値を画面で変えたとき（項目ごとに書く） |
 
 ```js
 // launcher/scripts/events.js（要る関数だけ中身を書く。要らない関数は消すかコメントにする）
@@ -954,7 +984,7 @@ module.exports = {
 }
 ```
 
-- select・radio・checkbox に `change: 関数名` と書くと、その項目の値を画面で変えたときに呼ぶ
+- select・radio・checkbox・slider に `change: 関数名` と書くと、その項目の値を画面で変えたときに呼ぶ
 - 開いたときの値の復元・設定の読み直し・JS の `ctx.set`・`ctx.reset`（→ 3.2）では呼ばない
   （開いたときの処理は `beforeOpen`・`afterOpen` に書く）
 - `ctx.changed` は `{ id, value, previous }`（ID・変えたあとの値・前の値）。`ctx.select` は変えたあとの値

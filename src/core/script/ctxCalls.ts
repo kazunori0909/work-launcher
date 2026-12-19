@@ -21,8 +21,8 @@ export type CtxCall =
       /** false なら、コンソールに出さない */
       console: boolean
     }
-  /** select・radio・checkbox の値を変える */
-  | { action: 'set'; id: string; value: string | boolean }
+  /** select・radio・checkbox・slider の値を変える */
+  | { action: 'set'; id: string; value: string | number | boolean }
   /** 項目を押せる・押せなくする・値を初期値に戻す。ids が無ければ全部の項目 */
   | { action: 'enable' | 'disable' | 'reset'; ids?: string[] }
 
@@ -59,8 +59,12 @@ export function stateCall(name: StateAction, first?: unknown, second?: unknown):
   }
   if (name === 'set') {
     if (typeof first !== 'string' || first === '') fail(t().ctx.firstArg)
-    if (typeof second !== 'string' && typeof second !== 'boolean') fail(t().ctx.setValue)
-    return { action: 'set', id: first as string, value: second as string | boolean }
+    const ok =
+      typeof second === 'string' ||
+      typeof second === 'boolean' ||
+      (typeof second === 'number' && Number.isFinite(second))
+    if (!ok) fail(t().ctx.setValue)
+    return { action: 'set', id: first as string, value: second as string | number | boolean }
   }
   if (first === undefined) return { action: name }
   const ids = typeof first === 'string' ? [first] : first
