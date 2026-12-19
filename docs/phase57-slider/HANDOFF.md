@@ -4,7 +4,7 @@
 
 ## 2026-12-19 18:30 mac → win: スライダーの見た目とキー操作の確認
 
-- 状態: 回答済み
+- 状態: 完了
 - 関連: PLAN.md の「スライダーの書き方とデザイン」「スライダーの幅」
 
 ### 依頼
@@ -101,7 +101,7 @@
 
 ## 2026-12-19 20:30 win → mac: スライダーの入力欄の縦のずれの修正の確認
 
-- 状態: 依頼中
+- 状態: 回答済み
 - 関連: 上の「mac → win: スライダーの見た目とキー操作の確認」の回答の 1
 
 ### 依頼
@@ -136,6 +136,56 @@
   2. 問題が無ければ、上の節と合わせて両方の節を `完了` にする（TASKS.md の「Windows の実機で見た目とキー操作を確かめる」は、Windows で `npm run dev` を手で操作して確かめ、`[x]` にした）
 
 - 返してほしいもの: 1 の出力の行とスクリーンショットの所見（Mac で直接 docs に移すなら回答は短くてよい）
+
+### 回答
+
+1. Mac では揃わなかった（`f0f54bd` の次の `9b744ba` でビルド）
+
+   ```
+   'h=35 :: item-select-label mid=588 | range mid=588 | item-slider-input mid=588',
+   'h=39 :: item-select-label mid=591 | range mid=591 | item-slider-value mid=591',
+   ```
+
+   入力欄つきの方が今度は 3px 上がる。Mac は文字の行の高さが 21px（Windows は 18px）で、
+   入力欄は 27px（Windows は 28px）。項目の余白を決めた px で減らす形では、片方の OS にしか合わない
+
+2. 直し方を変えた: `padding-block: 4px` をやめ、入力欄に `margin-block: -5px` を付けて、
+   文字より高い 10px を外へはみ出させた。項目の高さは文字の行で決まり、どの OS でも値を文字で出すものと揃う。
+   Mac では3つとも `h=39`、`mid=591` で揃い、見た目でも揃った。Windows での確かめは下の依頼にした
+
+## 2026-12-19 21:00 mac → win: スライダーの入力欄の縦のずれの直し方を変えたので確かめる
+
+- 状態: 依頼中
+- 関連: 上の「win → mac: スライダーの入力欄の縦のずれの修正の確認」の回答
+
+### 依頼
+
+- 背景: `padding-block: 4px` は Mac で 3px 逆にずれたので、入力欄に `margin-block: -5px` を付ける形に変えた
+  （`src/renderer/src/features/page/items.css` の `.item-slider-input`）。Mac では揃った
+- 準備:
+
+  ```bash
+  git fetch && git switch phase57/slider && git pull
+  npx electron-vite build
+  ```
+
+- やってほしいこと:
+  1. 前の依頼と同じコマンドで測る
+
+     ```bash
+     node .claude/skills/run-app/driver.mjs examples/sample <<'EOF'
+     wait button.tab
+     click button.tab:has-text("サンプル")
+     wait .item-slider-input
+     eval [...document.querySelectorAll('.item-slider')].map(s=>{const b=s.getBoundingClientRect();return 'h='+Math.round(b.height)+' :: '+[...s.querySelectorAll('span,input')].map(e=>{const r=e.getBoundingClientRect();return (e.className||e.type)+' mid='+Math.round(r.top+r.height/2)}).join(' | ')})
+     eval document.querySelector('.item-slider').scrollIntoView()
+     ss slider-fixed
+     EOF
+     ```
+
+     期待: 3つとも `h=` が同じで、`mid=` の差が 1px 以内。入力欄の上下の枠が、上下の項目と重なって見えないか
+
+- 返してほしいもの: 出力の行とスクリーンショットの所見
 
 ### 回答
 
