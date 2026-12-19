@@ -124,6 +124,8 @@
 - 体験ページの説明の吹き出しには、フッターに説明の章・見出しへのリンク（「章 › 見出し」）を置き、別のタブで開く。同じタブだとチャット・選んだ OS が消えるため。
   リンクの文字はビルド時に章を描いて取り、見出しを直しても古いまま残らないようにする。どこでも同じ文言にする案（飛ぶ先が分からない）と、
   本文の語をリンクにする案（日英で揃えにくい）は採らなかった（由来: [Phase 53](archive/phase53-try-page-fixes/PLAN.md)）
+- site の `.astro` は TS 7.1 の content mapper（`@astrojs/ts-content-mapper`、`--runExternalCode`）で型チェックする。
+  パッケージは 0.x なので、困ったら `contentMappers` とフラグを外せば元に戻る（由来: [Phase 54](archive/phase54-typescript-7/PLAN.md)）
 
 ## コードの構成
 
@@ -149,6 +151,9 @@
 - リリースのバージョンは出す直前まで決めないため、`release/0.6` のようにブランチ名にバージョンを入れない。
   出したバージョンの修正は、要るときにタグから切る（2026-11-28）
 - リファクタリングは機能のフェーズに混ぜず、別のフェーズにする。差分を見分けやすく、壊れたときに原因を追いやすいため（由来: [Phase 49](archive/phase49-split-large-files/PLAN.md)）
+- TypeScript は 6 と 7 を並べて入れ、型チェックだけ 7 で回す。`typescript` は lint（typescript-eslint）が読む 6.0 の API（`@typescript/typescript6`）、
+  7 は `@typescript/native`。typescript-eslint の peer が TS 7 を含んだら並べる形をやめる（手順は Phase 54 の「並べる形をやめるとき」）。
+  対応を待つ案は、時期が見えないので採らなかった（由来: [Phase 54](archive/phase54-typescript-7/PLAN.md)）
 
 - いまの正（config.md・design.md・knowledge.md）と当時の記録（archive）を分け、記録は要約せずに移す。
   編集しない記録なら古い記述が残っても不整合にならず、要約で情報も落ちない。

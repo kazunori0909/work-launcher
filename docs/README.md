@@ -80,6 +80,7 @@
 | 51  | OS のサムネイル ✅  | ギャラリーで PDF などに OS の縮小画像  |
 | 52  | PATH とサウンド ✅  | Win の PATH を読み直す・音を確かめる   |
 | 53  | 体験ページの修正 ✅ | 体験ページを直す                       |
+| 54  | TypeScript 7 ✅     | TypeScript 7.1 に上げる                |
 
 ## 次に扱う候補
 
@@ -88,8 +89,8 @@
 
 - 設定ファイルの JSON Schema を作り、エディタで補完と誤りの指摘を出す（Phase 11 の C のあとが作りやすい）（→ phase11）
 - eslint 10 に上げる。eslint-plugin-react が対応してから（Dependabot の PR を 2026-11 に閉じた）（→ phase12）
-- TypeScript 7.1 に上げる。7.1 RC では型チェック・テストは直さずに通るが、lint は typescript-eslint 8.74 が止める（peer は `<6.1.0`。対応は typescript-eslint#10940）。正式版と typescript-eslint の対応がそろってから（2026-12）（→ phase12）
 - Electron 46（安定版は 2027-01 予定、Node 26 入り）に上げ、`@types/node` も 26 にする（2026-11）
+- TypeScript を 6 と 7 の並べる形から 7 だけにする。typescript-eslint の peer が TS 7 を含んでから。やり方は Phase 54 の「並べる形をやめるとき」（→ phase54）
 - Dependabot のアラート（tar・minimatch・glob、開発用の依存のみ）。どれも electron-builder 26 が連れてくる。27 alpha.17 は tar 8・minimatch 11 に上がったので、27 の正式版に上げれば tar と minimatch は消える。glob 7 は 27 でも残るか確かめる（2026-12）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）

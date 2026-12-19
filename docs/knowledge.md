@@ -83,3 +83,5 @@
   古い名前では何も出ないので、コードで使う名前は `lucide-react` の `icons` にあるかを確かめる（サイトのアイコンのテストで確かめている）（由来: [Phase 37](archive/phase37-display-items/PLAN.md)）
 - git は日本語などのファイル名を、既定で引用符とエスケープ（`"\346..."`）つきで返す。
   スクリプトでファイル名を読むときは `git -c core.quotePath=false` を付ける（由来: [Phase 37](archive/phase37-display-items/PLAN.md)）
+- `@typescript/typescript6` が連れてくる `@typescript/old` も `tsc` を持つので、`node_modules/.bin/tsc` が 6 と 7 のどちらを指すかは入れ方で変わる。
+  7 は `node_modules/@typescript/native/bin/tsc` を直接呼ぶ。型チェックは 6 より時間が 1/4 ほど、メモリが半分以下（由来: [Phase 54](archive/phase54-typescript-7/KNOWLEDGE.md)）
