@@ -3,11 +3,12 @@ import os from 'node:os'
 import { app } from 'electron'
 import { handle } from '../ipc'
 import {
-  isUsefulIpv4,
   parseDisplays,
   parseKeyValues,
   parseImageMountPoints,
+  parseDefaultRouteInterface,
   parseMount,
+  selectAddresses,
   selectDrives,
   usedMemoryFromVmStat
 } from '../../core/info/parse'
@@ -63,14 +64,6 @@ function withSizes(drives: Omit<DriveInfo, 'totalBytes' | 'freeBytes'>[]): Promi
   )
 }
 
-function addresses(): SystemInfo['addresses'] {
-  return Object.entries(os.networkInterfaces()).flatMap(([name, list]) =>
-    (list ?? [])
-      .filter((a) => a.family === 'IPv4' && !a.internal && isUsefulIpv4(a.address))
-      .map((a) => ({ name, address: a.address }))
-  )
-}
-
 async function windowsInfo(
   drives: boolean,
   registry: InfoConfig['registry']
@@ -90,17 +83,28 @@ type PlatformInfo = Pick<SystemInfo, 'os' | 'computerName' | 'gpus' | 'drives' |
   memoryModules?: SystemInfo['memory']['modules']
   systemLocale?: SystemInfo['language']['systemLocale']
   registry?: SystemInfo['registry']
+  /** 外へ出るときに使うネットワーク部品の名前 */
+  gatewayInterface?: string
 }
 
 async function macPlatformInfo(drives: boolean): Promise<PlatformInfo> {
-  const [osInfo, computerName, usedBytes, gpus, driveList] = await Promise.all([
+  const [osInfo, computerName, usedBytes, gpus, driveList, gatewayInterface] = await Promise.all([
     macOs(),
     macComputerName(),
     run('vm_stat', []).then((r) => usedMemoryFromVmStat(r.text)),
     run('system_profiler', ['SPDisplaysDataType', '-json']).then((r) => parseDisplays(r.text)),
-    drives ? macDrives() : Promise.resolve([])
+    drives ? macDrives() : Promise.resolve([]),
+    run('route', ['-n', 'get', 'default']).then((r) => parseDefaultRouteInterface(r.text))
   ])
-  return { os: osInfo, computerName, usedBytes, gpus, drives: driveList, problems: [] }
+  return {
+    os: osInfo,
+    computerName,
+    usedBytes,
+    gpus,
+    drives: driveList,
+    gatewayInterface,
+    problems: []
+  }
 }
 
 async function windowsPlatformInfo(config: InfoConfig): Promise<PlatformInfo> {
@@ -112,6 +116,7 @@ async function windowsPlatformInfo(config: InfoConfig): Promise<PlatformInfo> {
     usedBytes: os.totalmem() - os.freemem(),
     memoryModules: w?.memoryModules,
     systemLocale: w?.systemLocale,
+    gatewayInterface: w?.gatewayInterface,
     gpus: w?.gpus ?? [],
     drives: w ? await withSizes(w.drives) : [],
     problems: w ? [] : [t().info.psFailed]
@@ -161,7 +166,7 @@ export async function collectInfo(view: ProjectView | undefined): Promise<System
     },
     gpus: platform.gpus,
     drives: platform.drives,
-    addresses: addresses(),
+    addresses: selectAddresses(os.networkInterfaces(), platform.gatewayInterface),
     env: config.env.map((name) => ({ name, value: process.env[name] })),
     registry: platform.registry,
     tools,

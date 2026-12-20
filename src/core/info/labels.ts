@@ -92,7 +92,12 @@ export function systemGroups(info: SystemInfo): InfoGroup[] {
       rows: [
         row(t().info.computerName, info.computerName),
         row(t().info.userName, info.userName),
-        ...info.addresses.map((a) => row('IP', a.address + t().paren(a.name)))
+        ...info.addresses.map((a) =>
+          row(
+            'IP',
+            a.address + t().paren(t().list(a.gateway ? [a.name, t().info.gateway] : [a.name]))
+          )
+        )
       ]
     },
     {

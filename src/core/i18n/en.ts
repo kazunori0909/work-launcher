@@ -266,6 +266,7 @@ export const en: Messages = {
     noDrive: 'Not available',
     free: (free, total) => `${free} free / ${total}`,
     network: ' (network)',
+    gateway: 'default gateway',
     tools: 'Tools',
     drives: 'Drives',
     env: 'Environment variables',

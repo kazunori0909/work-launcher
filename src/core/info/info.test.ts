@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
   extractVersion,
-  isUsefulIpv4,
+  parseDefaultRouteInterface,
   parseDisplays,
   parseKeyValues,
   parseImageMountPoints,
   parseMount,
+  selectAddresses,
   selectDrives,
   toolResult,
   usedMemoryFromVmStat
@@ -221,7 +222,10 @@ it('infoText: 貼り付け用のテキスト', () => {
     },
     gpus: [{ model: 'Apple M3 Pro', cores: '18', metal: 'Metal 4' }],
     drives: [{ name: 'share', mountPoint: '/Volumes/share', network: true }],
-    addresses: [{ name: 'en0', address: '192.0.2.10' }],
+    addresses: [
+      { name: 'en0', address: '192.0.2.10', gateway: true },
+      { name: 'en1', address: '169.254.1.2' }
+    ],
     env: [{ name: 'JAVA_HOME' }],
     registry: [
       { name: 'LongPathsEnabled', path: 'HKLM\\X\\LongPathsEnabled', value: '1' },
@@ -236,7 +240,8 @@ it('infoText: 貼り付け用のテキスト', () => {
 [PC]
 コンピュータ名: my-mac
 ユーザー名: user
-IP: 192.0.2.10（en0）
+IP: 192.0.2.10（en0・既定のゲートウェイ）
+IP: 169.254.1.2（en1）
 
 [OS]
 OS: macOS 26.6.2 (25G83) arm64
@@ -353,6 +358,14 @@ describe('Windows', () => {
     })
   })
 
+  it('parseWindowsInfo: 外へ出るネットワーク部品の名前', () => {
+    expect(parseWindowsInfo(JSON.stringify({ gateway: 'イーサネット 2' }))).toMatchObject({
+      gatewayInterface: 'イーサネット 2'
+    })
+    // 既定のゲートウェイが無いと Find-NetRoute は何も返さない
+    expect(parseWindowsInfo(JSON.stringify({ gateway: null }))?.gatewayInterface).toBe(undefined)
+  })
+
   it('memoryModulesLabel: 同じ容量はまとめ、違えば + で並べる', () => {
     const gb = 1024 ** 3
     expect(memoryModulesLabel({ sizes: [8 * gb, 4 * gb], type: 'DDR4', speedMHz: 2667 })).toBe(
@@ -426,7 +439,57 @@ describe('Windows', () => {
   })
 })
 
-it('isUsefulIpv4: リンクローカルは除く', () => {
-  expect(isUsefulIpv4('192.0.2.10')).toBe(true)
-  expect(isUsefulIpv4('169.254.1.2')).toBe(false)
+describe('IP', () => {
+  const v4 = (
+    address: string,
+    internal = false
+  ): { family: string; address: string; internal: boolean } => ({
+    family: 'IPv4',
+    address,
+    internal
+  })
+
+  it('parseDefaultRouteInterface: route -n get default の interface を読む', () => {
+    const text = [
+      '   route to: default',
+      'destination: default',
+      '       mask: default',
+      '    gateway: 192.0.2.1',
+      '  interface: en0',
+      '      flags: <UP,GATEWAY,DONE,STATIC,PRCLONING,GLOBAL>'
+    ].join('\n')
+    expect(parseDefaultRouteInterface(text)).toBe('en0')
+    expect(parseDefaultRouteInterface('route: writing to routing socket: not in table')).toBe(
+      undefined
+    )
+  })
+
+  it('selectAddresses: IPv4 を並べ、リンクローカルも出す', () => {
+    const list = selectAddresses(
+      {
+        lo0: [v4('127.0.0.1', true)],
+        en0: [v4('192.0.2.10'), { family: 'IPv6', address: 'fe80::1', internal: false }],
+        en1: [v4('169.254.1.2')]
+      },
+      undefined
+    )
+    expect(list).toEqual([
+      { name: 'en0', address: '192.0.2.10' },
+      { name: 'en1', address: '169.254.1.2' }
+    ])
+  })
+
+  it('selectAddresses: 2つ以上あれば、外へ出る部品に印を付ける', () => {
+    const interfaces = { イーサネット: [v4('192.0.2.10')], 'イーサネット 2': [v4('198.51.100.5')] }
+    expect(selectAddresses(interfaces, 'イーサネット 2')).toEqual([
+      { name: 'イーサネット', address: '192.0.2.10' },
+      { name: 'イーサネット 2', address: '198.51.100.5', gateway: true }
+    ])
+  })
+
+  it('selectAddresses: 1つだけなら印を付けない', () => {
+    expect(selectAddresses({ en0: [v4('192.0.2.10')] }, 'en0')).toEqual([
+      { name: 'en0', address: '192.0.2.10' }
+    ])
+  })
 })

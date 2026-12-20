@@ -19,6 +19,8 @@ export function windowsInfoScript(drives: boolean): string {
     '  memory = @(Get-CimInstance Win32_PhysicalMemory | ForEach-Object { @{ capacity = $_.Capacity; type = $_.SMBIOSMemoryType; speed = $_.ConfiguredClockSpeed } })',
     '  slots = (Get-CimInstance Win32_PhysicalMemoryArray | Measure-Object MemoryDevices -Sum).Sum',
     '  locale = & { $l = Get-WinSystemLocale; @{ name = $l.Name; codePage = $l.TextInfo.OEMCodePage } }',
+    // 外のアドレス（文書用の 192.0.2.1）への経路を調べるだけで、通信はしない
+    "  gateway = Find-NetRoute -RemoteIPAddress '192.0.2.1' | Select-Object -First 1 -ExpandProperty InterfaceAlias",
     // 渡した順に1つずつ返す。バイナリは16進、複数行の文字列は改行でつなぐ
     `  registry = @(if ($env:${REGISTRY_ENV}) { ($env:${REGISTRY_ENV} | ConvertFrom-Json) | ForEach-Object {`,
     "    $v = (Get-ItemProperty -LiteralPath ('Registry::' + $_.key) -Name $_.value).($_.value)",
@@ -157,7 +159,15 @@ export function parseWindowsInfo(json: string): WindowsInfo | undefined {
     r.value === null || r.value === undefined ? undefined : String(r.value)
   )
 
-  return { os, gpus, drives, memoryModules, systemLocale, registry }
+  return {
+    os,
+    gpus,
+    drives,
+    memoryModules,
+    systemLocale,
+    registry,
+    gatewayInterface: str(data.gateway)
+  }
 }
 
 /** NVIDIA のドライバーのバージョンを NVIDIA の表記にする（32.0.15.7216 → 572.16） */

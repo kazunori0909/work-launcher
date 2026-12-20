@@ -1,7 +1,7 @@
 // Mac と共通のコマンド出力の読み取り（Windows は windows.ts）
 
 import { t } from '../i18n'
-import type { DriveInfo, GpuInfo, Mount, ToolInfo } from './types'
+import type { AddressInfo, DriveInfo, GpuInfo, Mount, ToolInfo } from './types'
 
 /** `Key: value` の行を読む（sw_vers など） */
 export function parseKeyValues(text: string): Record<string, string> {
@@ -102,9 +102,33 @@ export function parseDisplays(json: string): GpuInfo[] {
   })
 }
 
-/** つながっていないアダプターに付くリンクローカル（169.254.x.x）は除く */
-export function isUsefulIpv4(address: string): boolean {
-  return !address.startsWith('169.254.')
+/** `route -n get default`（Mac）の出力から、外へ出るときに使うネットワーク部品の名前を読む */
+export function parseDefaultRouteInterface(text: string): string | undefined {
+  return /^\s*interface:\s*(\S+)/m.exec(text)?.[1]
+}
+
+/** os.networkInterfaces() の1件のうち、ここで使うもの */
+interface NetworkAddress {
+  family: string
+  address: string
+  internal: boolean
+}
+
+/**
+ * ネットワーク部品ごとの IPv4。IPv4 が2つ以上あるときは、外へ出るときに使う部品に印を付ける
+ * （1つだけなら見分ける必要が無い）
+ */
+export function selectAddresses(
+  interfaces: Record<string, NetworkAddress[] | undefined>,
+  gatewayInterface: string | undefined
+): AddressInfo[] {
+  const list = Object.entries(interfaces).flatMap(([name, entries]) =>
+    (entries ?? [])
+      .filter((a) => a.family === 'IPv4' && !a.internal)
+      .map((a) => ({ name, address: a.address }))
+  )
+  if (list.length < 2 || !gatewayInterface) return list
+  return list.map((a) => (a.name === gatewayInterface ? { ...a, gateway: true } : a))
 }
 
 /** コマンドの結果からバージョンを取る。出力が空なら未インストールとみなす */

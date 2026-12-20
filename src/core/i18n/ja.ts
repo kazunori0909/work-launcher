@@ -269,6 +269,8 @@ export const ja = {
     noDrive: '取得できません',
     free: (free: string, total: string) => `空き ${free} / ${total}`,
     network: '（ネットワーク）',
+    /** IP の行で、外へ出るときに使うネットワーク部品に付ける印 */
+    gateway: '既定のゲートウェイ',
     tools: 'ツール',
     drives: 'ドライブ',
     env: '環境変数',

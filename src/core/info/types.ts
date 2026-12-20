@@ -76,6 +76,14 @@ export interface LanguageInfo {
   systemLocale?: { name: string; codePage?: number }
 }
 
+export interface AddressInfo {
+  /** ネットワーク部品の名前（OS の表記） */
+  name: string
+  address: string
+  /** 外へ出るときに OS が使うネットワーク部品（IPv4 が2つ以上あるときだけ付ける） */
+  gateway?: boolean
+}
+
 export interface SystemInfo {
   os: { name: string; version: string; build?: string; arch: string }
   language: LanguageInfo
@@ -87,7 +95,7 @@ export interface SystemInfo {
   gpus: GpuInfo[]
   drives: DriveInfo[]
   /** ネットワーク部品ごとの IPv4 */
-  addresses: { name: string; address: string }[]
+  addresses: AddressInfo[]
   env: { name: string; value?: string }[]
   /** Windows だけ（ほかの OS では undefined）。値が無ければ value は undefined */
   registry?: { name: string; path: string; value?: string }[]
@@ -112,6 +120,8 @@ export interface WindowsInfo {
   systemLocale?: LanguageInfo['systemLocale']
   /** 渡したパスの順の値。無ければ undefined */
   registry: (string | undefined)[]
+  /** 外へ出るときに使うネットワーク部品の名前 */
+  gatewayInterface?: string
 }
 
 export interface InfoRow {
