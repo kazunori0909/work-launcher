@@ -1,5 +1,4 @@
-import { createHash } from 'node:crypto'
-import { createWriteStream, existsSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { app, BrowserWindow, net, shell } from 'electron'
@@ -21,6 +20,7 @@ import type {
 import { t } from '../../core/i18n'
 import { handle, send } from '../ipc'
 import { isPortable } from '../config/project'
+import { saveWithDigest } from './save'
 
 // アプリのアップデート。新しいバージョンを知らせ、インストーラー・dmg を落として開く
 // （決め方は docs/design.md「配布とリリース」）
@@ -89,30 +89,14 @@ async function download(
   const res = await net.fetch(asset.url)
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`)
   const total = Number(res.headers.get('content-length')) || asset.size
-  const hash = createHash('sha256')
-  const out = createWriteStream(dest)
-  let received = 0
   let last = 0
-  try {
-    const reader = res.body.getReader()
-    for (;;) {
-      const { done, value } = await reader.read()
-      if (done) break
-      hash.update(value)
-      if (!out.write(value)) await new Promise<void>((r) => out.once('drain', () => r()))
-      received += value.length
-      const now = Date.now()
-      if (total > 0 && now - last > 200) {
-        last = now
-        onProgress(Math.min(received / total, 1))
-      }
+  return saveWithDigest(res.body, dest, (received) => {
+    const now = Date.now()
+    if (total > 0 && now - last > 200) {
+      last = now
+      onProgress(Math.min(received / total, 1))
     }
-  } finally {
-    await new Promise<void>((resolve, reject) =>
-      out.end((err?: Error | null) => (err ? reject(err) : resolve()))
-    )
-  }
-  return `sha256:${hash.digest('hex')}`
+  })
 }
 
 /** 落として digest と照らした配布物（開くのは、画面で終了を確かめてから） */

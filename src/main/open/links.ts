@@ -42,7 +42,9 @@ export function handleFileScheme(ses: Session, currentView: () => ProjectView | 
     const view = currentView()
     const imageId = imageIdFromUrl(request.url)
     if (imageId !== undefined) {
-      const image = Object.values(view?.images ?? {}).find((i) => i.id === imageId)
+      const image = Object.values(view?.images ?? {})
+        .flatMap((files) => Object.values(files))
+        .find((i) => i.id === imageId)
       if (!image) return new Response(null, { status: 404 })
       return sendFile(image.file, request)
     }

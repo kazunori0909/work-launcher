@@ -83,8 +83,10 @@ function App(): React.JSX.Element {
     (message: string) => reportError(`■ ${message}`),
     [reportError]
   )
-  const mdfiles = view?.mdfiles
-  const images = view?.images
+  const layout = view?.project && pageLayout(view.project, pageId)
+  const currentId = layout?.current?.id ?? ''
+  const mdfiles = view?.mdfiles[currentId]
+  const images = view?.images[currentId]
   const galleries = view?.galleries
   const openSchemes = view?.project?.openSchemes ?? DEFAULT_OPEN_SCHEMES
   const embed = useMemo<EmbedContextValue>(
@@ -104,7 +106,7 @@ function App(): React.JSX.Element {
 
   const { project, diagnostics, platform } = view
   if (!view.launcherDir) return <StartScreen appVersion={view.appVersion} />
-  if (!project) {
+  if (!project || !layout) {
     return (
       <div className="fatal">
         <h1>{t().ui.cannotLoad}</h1>
@@ -118,7 +120,7 @@ function App(): React.JSX.Element {
     )
   }
 
-  const { pages, userHelp, userInfo, helpOpen, infoOpen, current } = pageLayout(project, pageId)
+  const { pages, userHelp, userInfo, helpOpen, infoOpen, current } = layout
 
   const activate = async (path: number[]): Promise<void> => {
     const item = current && itemAt(current.items, path)
