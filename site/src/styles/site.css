@@ -314,6 +314,13 @@ img {
   color: transparent;
 }
 
+/* WebKit は background-clip: text を inline-block の子の文字に当てないので、子にも当てる */
+.s-grad .s-sentence {
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
 .s-lead {
   max-width: 680px;
   margin: 24px auto 0;
