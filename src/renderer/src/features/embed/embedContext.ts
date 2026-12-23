@@ -5,9 +5,9 @@ import type { GalleryFile, GalleryListing, ImageFile } from '../../../../core/me
 import type { MarkdownFile } from '../../../../core/config/types'
 
 export interface EmbedContextValue {
-  /** mdfile に書いたパスごとの中身 */
+  /** いまのページの、mdfile に書いたパスごとの中身 */
   mdfiles: Record<string, MarkdownFile>
-  /** image に書いたパスごとのファイル（ヘルプの見本・体験ページでは空） */
+  /** いまのページの、image に書いたパスごとのファイル（ヘルプの見本・体験ページでは空） */
   images: Record<string, ImageFile>
   /** gallery 項目の中身（鍵は galleryKey） */
   galleries: Record<string, GalleryListing>

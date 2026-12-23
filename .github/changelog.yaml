@@ -6,6 +6,13 @@
 # - breaking には、直し方まで書く
 # - ja は1行で書く（>- で行を分けると、つなぎ目に半角スペースが入る）
 
+- version: unreleased
+  fixed:
+    - ja: 'ページごとに `cwd` が違う案件で、`image`・`md` に `${workDir}` を使って同じパスを書くと、別のページの画像や文章が出ることがあったのを直しました。'
+      en: 'Fixed `image` and `md` items showing another page’s file when pages with different `cwd` settings used the same path with `${workDir}`.'
+    - ja: アップデートのダウンロード中にファイルへ書き込めなくなると、ダウンロード中の表示のまま止まっていたのを直しました。
+      en: Fixed updates getting stuck on "downloading" when the file could not be written.
+
 - version: 0.12.0
   date: 2026-12-19
   summary:
