@@ -54,10 +54,10 @@ export interface ProjectView {
   theme?: Theme
   /** remember: true の select で記憶している値（ID → 値。アプリのユーザーデータから読む） */
   remembered?: Record<string, string>
-  /** mdfile に書いたパス（未展開）ごとの中身 */
-  mdfiles: Record<string, MarkdownFile>
-  /** image に書いたパス（未展開）ごとのファイル。URL は含めない */
-  images: Record<string, ImageFile>
+  /** ページ ID → mdfile に書いたパス（未展開）ごとの中身。同じパスでも、ページの cwd で指す先が変わる */
+  mdfiles: Record<string, Record<string, MarkdownFile>>
+  /** ページ ID → image に書いたパス（未展開）ごとのファイル。URL は含めない */
+  images: Record<string, Record<string, ImageFile>>
   /** gallery・sounds 項目の中身（鍵は core/media/gallery.ts の galleryKey） */
   galleries: Record<string, GalleryListing>
   diagnostics: Diagnostic[]

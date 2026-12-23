@@ -121,11 +121,12 @@ async function readMdfiles(
   launcherDir: string,
   read: ReadFile,
   diagnostics: Diagnostic[]
-): Promise<Record<string, MarkdownFile>> {
-  const mdfiles: Record<string, MarkdownFile> = {}
+): Promise<ProjectView['mdfiles']> {
+  const mdfiles: ProjectView['mdfiles'] = {}
   for (const page of project.pages) {
+    const files: Record<string, MarkdownFile> = (mdfiles[page.id] = {})
     for (const item of walkItems(page.items)) {
-      if (item.kind !== 'mdfile' || item.path in mdfiles) continue
+      if (item.kind !== 'mdfile' || item.path in files) continue
       const ctx = variableContext(project, launcherDir, process.env, page, item)
       const { value } = expandVariables(item.path, ctx)
       const abs = resolveConfigPath(value, launcherDir)
@@ -137,7 +138,7 @@ async function readMdfiles(
           message: t().load.mdMissing(item.path)
         })
       }
-      mdfiles[item.path] = { path: relativePath(abs, launcherDir), text }
+      files[item.path] = { path: relativePath(abs, launcherDir), text }
     }
   }
   return mdfiles
@@ -151,11 +152,13 @@ async function readImages(
   project: Project,
   launcherDir: string,
   watched: Set<string>
-): Promise<Record<string, ImageFile>> {
-  const images: Record<string, ImageFile> = {}
+): Promise<ProjectView['images']> {
+  const images: ProjectView['images'] = {}
+  let nextId = 0
   for (const page of project.pages) {
+    const files: Record<string, ImageFile> = (images[page.id] = {})
     for (const item of walkItems(page.items)) {
-      if (item.kind !== 'image' || item.path in images || isUrl(item.path)) continue
+      if (item.kind !== 'image' || item.path in files || isUrl(item.path)) continue
       const ctx = variableContext(project, launcherDir, process.env, page, item)
       const file = resolveConfigPath(expandVariables(item.path, ctx).value, launcherDir)
       watched.add(file)
@@ -163,7 +166,7 @@ async function readImages(
         (s) => (s.isFile() ? s.mtimeMs : 0),
         () => 0
       )
-      images[item.path] = { id: Object.keys(images).length, file, mtime }
+      files[item.path] = { id: nextId++, file, mtime }
     }
   }
   return images

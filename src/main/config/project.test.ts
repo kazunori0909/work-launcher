@@ -49,8 +49,14 @@ pages:
   it('style・md を読み、読もうとしたファイルを返す。無い md は警告', async () => {
     const { view, files } = await loadProjectView(dir)
     expect(view.css).toEqual(['.app { color: red }'])
-    expect(view.mdfiles['launcher/notes.md']).toEqual({ path: 'launcher/notes.md', text: '# メモ' })
-    expect(view.mdfiles['launcher/none.md']).toEqual({ path: 'launcher/none.md', text: undefined })
+    expect(view.mdfiles.top['launcher/notes.md']).toEqual({
+      path: 'launcher/notes.md',
+      text: '# メモ'
+    })
+    expect(view.mdfiles.top['launcher/none.md']).toEqual({
+      path: 'launcher/none.md',
+      text: undefined
+    })
     expect(view.diagnostics).toMatchObject([
       { level: 'warning', message: expect.stringContaining('launcher/none.md') }
     ])
@@ -149,7 +155,7 @@ pages:
 
   it('相対は launcherDir 起点、絶対パス・変数も使え、フォルダの外も指せる。URL は含めない', async () => {
     const { view, files } = await loadProjectView(dir)
-    const images = view.images
+    const images = view.images.top
     expect(Object.keys(images)).toEqual([
       'launcher/a.png',
       '../outside.png',
@@ -166,5 +172,37 @@ pages:
     expect(new Set(Object.values(images).map((i) => i.id)).size).toBe(5)
     expect(files).toContain(outside)
     expect(files).toContain(path.join(dir, 'launcher/none.png'))
+  })
+})
+
+describe('cwd の違うページ', () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'project-cwd-'))
+  mkdirSync(path.join(dir, 'launcher'))
+  writeFileSync(path.join(dir, 'work.launcher'), '')
+  for (const name of ['a', 'b']) {
+    mkdirSync(path.join(dir, name))
+    writeFileSync(path.join(dir, name, 'x.md'), name)
+    writeFileSync(path.join(dir, name, 'x.png'), name)
+  }
+  const page = (id: string): string => `  - id: ${id}
+    cwd: ${id}
+    items:
+      - md: \${workDir}/x.md
+      - image: \${workDir}/x.png
+`
+  writeFileSync(
+    path.join(dir, 'launcher/config.yaml'),
+    `version: 1\npages:\n${page('a')}${page('b')}`
+  )
+
+  it('同じ書き方の md・image でも、それぞれのページのファイルになる', async () => {
+    const { view } = await loadProjectView(dir)
+    const md = '${workDir}/x.md'
+    const png = '${workDir}/x.png'
+    expect(view.mdfiles.a[md].text).toBe('a')
+    expect(view.mdfiles.b[md].text).toBe('b')
+    expect(view.images.a[png].file).toBe(path.join(dir, 'a/x.png'))
+    expect(view.images.b[png].file).toBe(path.join(dir, 'b/x.png'))
+    expect(view.images.a[png].id).not.toBe(view.images.b[png].id)
   })
 })
