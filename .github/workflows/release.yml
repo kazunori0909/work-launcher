@@ -40,7 +40,7 @@ jobs:
           fi
 
       # Node は mise.toml のバージョンに揃える
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
 
       - run: npm ci
       - run: npm test
@@ -112,7 +112,7 @@ jobs:
           subject-checksums: dist/SHA256SUMS.txt
 
       # scripts/release-notes.mjs が型を外して読む changelog.ts のため（yaml を使う）
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: npm ci --ignore-scripts
 
       - name: 下書きの Release を作る
