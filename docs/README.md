@@ -96,6 +96,8 @@
 - TypeScript を 6 と 7 の並べる形から 7 だけにする。typescript-eslint の peer が TS 7 を含んでから。やり方は Phase 54 の「並べる形をやめるとき」（→ phase54）
 - Dependabot のアラート（tar・minimatch・glob、開発用の依存のみ）。どれも electron-builder 26 が連れてくる。27 alpha.17 は tar 8・minimatch 11 に上がったので、27 の正式版に上げれば tar と minimatch は消える。glob 7 は 27 でも残るか確かめる（2026-12）
 - Dependabot の css-what（開発用の依存のみ）。astro → svgo 4.1.0 → css-select 6 の下にある。svgo が css-select 7 に上がれば消える（2026-12）
+- Dependabot の domutils（開発用の依存のみ）。astro → svgo → css-select と、budoux → linkedom → htmlparser2 の下にある。両方が domutils 4.0.3 以降に上がれば消える（2026-12）
+- `npm audit` の semver（開発用の依存のみ）。electron-builder の app-builder-lib の下にある。7.8.6 以降に上がれば消える（2026-12）
 - 署名を入れる。Win は SignPath Foundation（無償・審査あり）、mac は Apple Developer Program。使う人が出てから（2026-11 に見送り）（→ phase8）
 - Windows の antigravity で、更新のあとアンインストール情報に古いキーと新しいキーが並ぶか確かめる。並べば DisplayVersion の大きい方を取る（→ phase33）
 - `function` の `wait: true` で受け取る出力に上限が無い。大量に出すコマンドで困る例が出たら考える（→ phase36）
